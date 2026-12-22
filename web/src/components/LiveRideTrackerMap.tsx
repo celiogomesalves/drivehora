@@ -203,7 +203,7 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
         const originIcon = L.divIcon({
           className: 'origin-marker',
           html: `
-            <div style="background: #6366f1; color: #fff; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; border: 2.5px solid #fff; box-shadow: 0 4px 14px rgba(99, 102, 241, 0.75);">
+            <div style="background: #181D27; color: #fff; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; border: 2.5px solid #fff; box-shadow: 0 4px 14px rgba(24,29,39, 0.75);">
               📍
             </div>
           `,
@@ -224,7 +224,7 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
         const destIcon = L.divIcon({
           className: 'dest-marker',
           html: `
-            <div style="background: #10b981; color: #fff; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; border: 2.5px solid #fff; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.75);">
+            <div style="background: #12B76A; color: #fff; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; border: 2.5px solid #fff; box-shadow: 0 4px 14px rgba(18,183,106, 0.75);">
               🏁
             </div>
           `,
@@ -253,8 +253,8 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
       : null;
 
     if (effectiveDriverCoords) {
-      const carBg = isToPickup ? 'linear-gradient(135deg, #f59e0b, #d97706)' : isArrived ? 'linear-gradient(135deg, #6366f1, #4f46e5)' : 'linear-gradient(135deg, #10b981, #059669)';
-      const carGlow = isToPickup ? 'rgba(245, 158, 11, 0.95)' : isArrived ? 'rgba(99, 102, 241, 0.95)' : 'rgba(16, 185, 129, 0.95)';
+      const carBg = isToPickup ? '#F79009' : isArrived ? '#181D27' : '#12B76A';
+      const carGlow = isToPickup ? 'rgba(247,144,9, 0.95)' : isArrived ? 'rgba(24,29,39, 0.95)' : 'rgba(18,183,106, 0.95)';
 
       const carIcon = L.divIcon({
         className: 'live-driver-car',
@@ -381,7 +381,7 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
     if (!map) return;
 
     if (routeCoordinates.length > 0) {
-      const lineColor = isToPickup ? '#f59e0b' : '#3b82f6';
+      const lineColor = isToPickup ? '#F79009' : '#0069E0';
 
       if (!routeLineRef.current) {
         routeLineRef.current = L.polyline(routeCoordinates, {
@@ -444,12 +444,12 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
       {/* Banner de Viagem em Tempo Real */}
       <div style={{
         background: isToPickup 
-          ? 'linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.15))' 
+          ? 'rgba(247,144,9, 0.18)' 
           : isArrived
-          ? 'linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(79, 70, 229, 0.15))'
-          : 'linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(16, 185, 129, 0.15))',
-        border: `1px solid ${isToPickup ? 'rgba(245, 158, 11, 0.4)' : isArrived ? 'rgba(99, 102, 241, 0.4)' : 'rgba(59, 130, 246, 0.3)'}`,
-        borderRadius: '16px',
+          ? 'rgba(24,29,39, 0.18)'
+          : 'rgba(0,105,224, 0.15)',
+        border: `1px solid ${isToPickup ? 'rgba(247,144,9, 0.4)' : isArrived ? 'rgba(24,29,39, 0.4)' : 'rgba(0,105,224, 0.3)'}`,
+        borderRadius: '6px',
         padding: '16px',
         display: 'flex',
         justifyContent: 'space-between',
@@ -459,17 +459,17 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div style={{
-            background: isToPickup ? '#f59e0b' : isArrived ? '#6366f1' : '#3b82f6',
+            background: isToPickup ? '#F79009' : isArrived ? '#181D27' : '#0069E0',
             color: '#fff',
             padding: '10px',
-            borderRadius: '12px'
+            borderRadius: '6px'
           }}>
             <Car size={22} className="animate-car" />
           </div>
           <div>
             <span style={{
               fontSize: '0.75rem',
-              color: isToPickup ? '#fbbf24' : isArrived ? '#a5b4fc' : '#60a5fa',
+              color: isToPickup ? '#fbbf24' : isArrived ? '#646A75' : '#60a5fa',
               fontWeight: 800,
               textTransform: 'uppercase',
               letterSpacing: '0.05em'
@@ -498,7 +498,7 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
             <div style={{
               fontSize: '1.1rem',
               fontWeight: 800,
-              color: isToPickup ? '#f59e0b' : isArrived ? '#818cf8' : '#10b981',
+              color: isToPickup ? '#F79009' : isArrived ? '#535862' : '#12B76A',
               display: 'flex',
               alignItems: 'center',
               gap: '4px'
@@ -525,7 +525,7 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
 
       {/* Mapa do Leaflet com Controles Interativos e Indicador de GPS Ao Vivo */}
       <div style={{
-        borderRadius: '16px',
+        borderRadius: '6px',
         overflow: 'hidden',
         border: '1px solid rgba(255, 255, 255, 0.1)',
         height: '360px',
@@ -545,10 +545,10 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
           alignItems: 'center'
         }}>
           <div style={{
-            background: 'rgba(15, 23, 42, 0.92)',
+            background: 'rgba(10,13,18, 0.92)',
             backdropFilter: 'blur(8px)',
-            border: secondsSincePing !== null && secondsSincePing < 20 ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid rgba(245, 158, 11, 0.4)',
-            borderRadius: '20px',
+            border: secondsSincePing !== null && secondsSincePing < 20 ? '1px solid rgba(18,183,106, 0.4)' : '1px solid rgba(247,144,9, 0.4)',
+            borderRadius: '6px',
             padding: '6px 14px',
             fontSize: '0.75rem',
             fontWeight: 700,
@@ -562,8 +562,8 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
               width: '8px',
               height: '8px',
               borderRadius: '50%',
-              background: secondsSincePing !== null && secondsSincePing < 20 ? '#10b981' : '#f59e0b',
-              boxShadow: secondsSincePing !== null && secondsSincePing < 20 ? '0 0 10px #10b981' : '0 0 10px #f59e0b',
+              background: secondsSincePing !== null && secondsSincePing < 20 ? '#12B76A' : '#F79009',
+              boxShadow: secondsSincePing !== null && secondsSincePing < 20 ? '0 0 10px #12B76A' : '0 0 10px #F79009',
               display: 'inline-block'
             }} />
             <span>
@@ -578,10 +578,10 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
             onClick={handleFocusOnCar}
             title="Seguir e centralizar no veículo do motorista"
             style={{
-              background: isAutoFollow ? 'rgba(59, 130, 246, 0.9)' : 'rgba(15, 23, 42, 0.85)',
+              background: isAutoFollow ? 'rgba(0,105,224, 0.9)' : 'rgba(10,13,18, 0.85)',
               color: '#fff',
               border: '1px solid rgba(255,255,255,0.2)',
-              borderRadius: '20px',
+              borderRadius: '6px',
               padding: '6px 12px',
               fontSize: '0.75rem',
               fontWeight: 700,
@@ -603,10 +603,10 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
             onClick={handleFitRouteBounds}
             title="Ver o trajeto completo no mapa"
             style={{
-              background: 'rgba(15, 23, 42, 0.85)',
+              background: 'rgba(10,13,18, 0.85)',
               color: '#fff',
               border: '1px solid rgba(255,255,255,0.2)',
-              borderRadius: '20px',
+              borderRadius: '6px',
               padding: '6px 12px',
               fontSize: '0.75rem',
               fontWeight: 700,
@@ -629,10 +629,10 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
           position: 'absolute',
           bottom: '12px',
           left: '12px',
-          background: 'rgba(15, 23, 42, 0.92)',
+          background: 'rgba(10,13,18, 0.92)',
           backdropFilter: 'blur(8px)',
           border: '1px solid rgba(255, 255, 255, 0.1)',
-          borderRadius: '10px',
+          borderRadius: '4px',
           padding: '8px 14px',
           fontSize: '0.75rem',
           color: '#fff',
@@ -645,11 +645,11 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
             width: '8px',
             height: '8px',
             borderRadius: '50%',
-            background: isToPickup ? '#f59e0b' : isArrived ? '#6366f1' : '#10b981'
+            background: isToPickup ? '#F79009' : isArrived ? '#181D27' : '#12B76A'
           }}></span>
           <span>Motorista: <strong>{ride.driverName || 'Motorista Parceiro'}</strong></span>
           <span style={{ color: 'var(--text-muted)' }}>•</span>
-          <span style={{ color: isToPickup ? '#fbbf24' : isArrived ? '#a5b4fc' : '#10b981', fontWeight: 700 }}>
+          <span style={{ color: isToPickup ? '#fbbf24' : isArrived ? '#646A75' : '#12B76A', fontWeight: 700 }}>
             {isArrived 
               ? 'No ponto de embarque'
               : isToPickup 

@@ -161,15 +161,15 @@ export const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
         {/* Cabeçalho */}
         <div style={{ textAlign: 'center', marginBottom: '28px' }}>
           <div style={{
-            background: 'rgba(99, 102, 241, 0.15)',
+            background: 'rgba(24,29,39, 0.15)',
             width: '56px',
             height: '56px',
-            borderRadius: '16px',
+            borderRadius: '6px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 12px',
-            color: '#818cf8'
+            color: '#535862'
           }}>
             <MapPin size={30} />
           </div>
@@ -181,11 +181,11 @@ export const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
 
         {errorMessage && (
           <div style={{
-            background: 'rgba(239, 68, 68, 0.15)',
-            border: '1px solid rgba(239, 68, 68, 0.4)',
+            background: 'rgba(217,45,32, 0.15)',
+            border: '1px solid rgba(217,45,32, 0.4)',
             color: '#fca5a5',
             padding: '14px 16px',
-            borderRadius: '12px',
+            borderRadius: '6px',
             fontSize: '0.85rem',
             marginBottom: '16px',
             display: 'flex',
@@ -232,12 +232,12 @@ export const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <label>CEP (Busca Automática de Endereço) *</label>
               {isLoadingCep && (
-                <span style={{ fontSize: '0.75rem', color: '#818cf8', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ fontSize: '0.75rem', color: '#535862', display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <RefreshCw size={12} className="animate-spin" /> Buscando no ViaCEP...
                 </span>
               )}
               {cepSuccess && (
-                <span style={{ fontSize: '0.75rem', color: '#10b981', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.75rem', color: '#12B76A', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
                   <CheckCircle2 size={12} /> Endereço Localizado!
                 </span>
               )}

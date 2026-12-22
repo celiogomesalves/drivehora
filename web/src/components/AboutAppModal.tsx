@@ -49,13 +49,13 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
           maxWidth: '460px',
           maxHeight: '90vh',
           overflowY: 'auto',
-          borderRadius: '20px',
+          borderRadius: '6px',
           padding: '24px',
-          background: theme === 'light' ? '#ffffff' : '#0f172a',
-          border: theme === 'light' ? '1px solid #cbd5e1' : '1px solid rgba(99, 102, 241, 0.25)',
+          background: theme === 'light' ? '#ffffff' : '#0A0D12',
+          border: theme === 'light' ? '1px solid #D5D9E0' : '1px solid rgba(24,29,39, 0.25)',
           boxShadow: theme === 'light' 
             ? '0 20px 40px -10px rgba(0, 0, 0, 0.18)' 
-            : '0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 30px rgba(99, 102, 241, 0.15)',
+            : '0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 30px rgba(24,29,39, 0.15)',
           display: 'flex',
           flexDirection: 'column',
           gap: '20px',
@@ -71,8 +71,8 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
             position: 'absolute',
             top: '16px',
             right: '16px',
-            background: theme === 'light' ? '#f1f5f9' : 'rgba(255, 255, 255, 0.08)',
-            border: theme === 'light' ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.12)',
+            background: theme === 'light' ? '#F1F3F6' : 'rgba(255, 255, 255, 0.08)',
+            border: theme === 'light' ? '1px solid #E6E8EC' : '1px solid rgba(255, 255, 255, 0.12)',
             borderRadius: '50%',
             width: '34px',
             height: '34px',
@@ -80,7 +80,7 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
             alignItems: 'center',
             justifyContent: 'center',
             cursor: 'pointer',
-            color: theme === 'light' ? '#475569' : '#94a3b8',
+            color: theme === 'light' ? '#535862' : '#9AA0AB',
             transition: 'all 0.2s'
           }}
         >
@@ -109,7 +109,7 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
               width: '130px',
               height: '130px',
               borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(99, 102, 241, 0.35) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(24,29,39, 0.35) 0%, transparent 70%)',
               filter: 'blur(12px)',
               pointerEvents: 'none'
             }} />
@@ -117,11 +117,11 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
             {/* Logo em Zoom */}
             <div style={{
               padding: '6px',
-              borderRadius: '24px',
+              borderRadius: '8px',
               background: theme === 'light' 
-                ? 'linear-gradient(135deg, #ffffff, #f1f5f9)' 
-                : 'linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02))',
-              border: theme === 'light' ? '2px solid #e2e8f0' : '2px solid rgba(99, 102, 241, 0.3)',
+                ? '#ffffff' 
+                : 'rgba(255, 255, 255, 0.1)',
+              border: theme === 'light' ? '2px solid #E6E8EC' : '2px solid rgba(24,29,39, 0.3)',
               boxShadow: theme === 'light' 
                 ? '0 10px 25px rgba(0, 0, 0, 0.08)' 
                 : '0 12px 30px rgba(0, 0, 0, 0.4)'
@@ -134,7 +134,7 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
             <h3 style={{
               fontSize: '1.4rem',
               fontWeight: 800,
-              color: theme === 'light' ? '#0f172a' : '#ffffff',
+              color: theme === 'light' ? '#0A0D12' : '#ffffff',
               letterSpacing: '-0.02em',
               margin: 0
             }}>
@@ -145,10 +145,10 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
               fontWeight: 800,
               textTransform: 'uppercase',
               letterSpacing: '0.06em',
-              background: 'linear-gradient(135deg, #6366f1, #3b82f6)',
+              background: '#181D27',
               color: '#ffffff',
               padding: '2px 8px',
-              borderRadius: '8px'
+              borderRadius: '4px'
             }}>
               Oficial
             </span>
@@ -157,7 +157,7 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
           <p style={{
             fontSize: '0.85rem',
             fontWeight: 600,
-            color: theme === 'light' ? '#2563eb' : '#818cf8',
+            color: theme === 'light' ? '#0069E0' : '#535862',
             margin: '0 0 12px 0'
           }}>
             Mobilidade Inteligente por Hora
@@ -167,10 +167,10 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
           <div style={{
             fontSize: '0.85rem',
             lineHeight: 1.55,
-            color: theme === 'light' ? '#334155' : '#cbd5e1',
-            background: theme === 'light' ? '#f8fafc' : 'rgba(255, 255, 255, 0.03)',
-            border: theme === 'light' ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.06)',
-            borderRadius: '14px',
+            color: theme === 'light' ? '#414651' : '#D5D9E0',
+            background: theme === 'light' ? '#F7F8FA' : 'rgba(255, 255, 255, 0.03)',
+            border: theme === 'light' ? '1px solid #E6E8EC' : '1px solid rgba(255, 255, 255, 0.06)',
+            borderRadius: '6px',
             padding: '14px 16px',
             textAlign: 'left'
           }}>
@@ -187,80 +187,80 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
         }}>
           <div style={{
             padding: '12px',
-            borderRadius: '12px',
-            background: theme === 'light' ? '#f8fafc' : 'rgba(255, 255, 255, 0.02)',
-            border: theme === 'light' ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.05)',
+            borderRadius: '6px',
+            background: theme === 'light' ? '#F7F8FA' : 'rgba(255, 255, 255, 0.02)',
+            border: theme === 'light' ? '1px solid #E6E8EC' : '1px solid rgba(255, 255, 255, 0.05)',
             display: 'flex',
             flexDirection: 'column',
             gap: '4px'
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#10b981' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#12B76A' }}>
               <Clock size={16} />
-              <strong style={{ fontSize: '0.78rem', color: theme === 'light' ? '#0f172a' : '#f1f5f9' }}>
+              <strong style={{ fontSize: '0.78rem', color: theme === 'light' ? '#0A0D12' : '#F1F3F6' }}>
                 Valor por Hora
               </strong>
             </div>
-            <span style={{ fontSize: '0.72rem', color: theme === 'light' ? '#475569' : '#94a3b8', lineHeight: 1.35 }}>
+            <span style={{ fontSize: '0.72rem', color: theme === 'light' ? '#535862' : '#9AA0AB', lineHeight: 1.35 }}>
               Sem taxas dinâmicas abusivas ou surpresas no final.
             </span>
           </div>
 
           <div style={{
             padding: '12px',
-            borderRadius: '12px',
-            background: theme === 'light' ? '#f8fafc' : 'rgba(255, 255, 255, 0.02)',
-            border: theme === 'light' ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.05)',
+            borderRadius: '6px',
+            background: theme === 'light' ? '#F7F8FA' : 'rgba(255, 255, 255, 0.02)',
+            border: theme === 'light' ? '1px solid #E6E8EC' : '1px solid rgba(255, 255, 255, 0.05)',
             display: 'flex',
             flexDirection: 'column',
             gap: '4px'
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#3b82f6' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#0069E0' }}>
               <MapPin size={16} />
-              <strong style={{ fontSize: '0.78rem', color: theme === 'light' ? '#0f172a' : '#f1f5f9' }}>
+              <strong style={{ fontSize: '0.78rem', color: theme === 'light' ? '#0A0D12' : '#F1F3F6' }}>
                 Múltiplas Paradas
               </strong>
             </div>
-            <span style={{ fontSize: '0.72rem', color: theme === 'light' ? '#475569' : '#94a3b8', lineHeight: 1.35 }}>
+            <span style={{ fontSize: '0.72rem', color: theme === 'light' ? '#535862' : '#9AA0AB', lineHeight: 1.35 }}>
               Vários destinos e espera flexível no mesmo pedido.
             </span>
           </div>
 
           <div style={{
             padding: '12px',
-            borderRadius: '12px',
-            background: theme === 'light' ? '#f8fafc' : 'rgba(255, 255, 255, 0.02)',
-            border: theme === 'light' ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.05)',
+            borderRadius: '6px',
+            background: theme === 'light' ? '#F7F8FA' : 'rgba(255, 255, 255, 0.02)',
+            border: theme === 'light' ? '1px solid #E6E8EC' : '1px solid rgba(255, 255, 255, 0.05)',
             display: 'flex',
             flexDirection: 'column',
             gap: '4px'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#8b5cf6' }}>
               <ShieldCheck size={16} />
-              <strong style={{ fontSize: '0.78rem', color: theme === 'light' ? '#0f172a' : '#f1f5f9' }}>
+              <strong style={{ fontSize: '0.78rem', color: theme === 'light' ? '#0A0D12' : '#F1F3F6' }}>
                 Embarque com PIN
               </strong>
             </div>
-            <span style={{ fontSize: '0.72rem', color: theme === 'light' ? '#475569' : '#94a3b8', lineHeight: 1.35 }}>
+            <span style={{ fontSize: '0.72rem', color: theme === 'light' ? '#535862' : '#9AA0AB', lineHeight: 1.35 }}>
               Validação segura de 4 dígitos antes da partida.
             </span>
           </div>
 
           <div style={{
             padding: '12px',
-            borderRadius: '12px',
-            background: theme === 'light' ? '#f8fafc' : 'rgba(255, 255, 255, 0.02)',
-            border: theme === 'light' ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.05)',
+            borderRadius: '6px',
+            background: theme === 'light' ? '#F7F8FA' : 'rgba(255, 255, 255, 0.02)',
+            border: theme === 'light' ? '1px solid #E6E8EC' : '1px solid rgba(255, 255, 255, 0.05)',
             display: 'flex',
             flexDirection: 'column',
             gap: '4px'
           }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#f59e0b' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#F79009' }}>
               <Star size={16} />
-              <strong style={{ fontSize: '0.78rem', color: theme === 'light' ? '#0f172a' : '#f1f5f9' }}>
+              <strong style={{ fontSize: '0.78rem', color: theme === 'light' ? '#0A0D12' : '#F1F3F6' }}>
                 Favoritos & Notas
               </strong>
             </div>
-            <span style={{ fontSize: '0.72rem', color: theme === 'light' ? '#475569' : '#94a3b8', lineHeight: 1.35 }}>
+            <span style={{ fontSize: '0.72rem', color: theme === 'light' ? '#535862' : '#9AA0AB', lineHeight: 1.35 }}>
               Priorize condutores de alta pontuação e confiança.
             </span>
           </div>
@@ -270,14 +270,14 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
         {insurance && insurance.enabled && insurance.providerName && (
           <div
             style={{
-              borderRadius: '14px',
+              borderRadius: '6px',
               padding: '14px 16px',
               background: theme === 'light'
-                ? 'linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%)'
-                : 'linear-gradient(135deg, rgba(6, 78, 59, 0.35) 0%, rgba(15, 23, 42, 0.6) 100%)',
-              border: theme === 'light' ? '1px solid #86efac' : '1px solid rgba(16, 185, 129, 0.4)',
+                ? '#f0fdf4'
+                : 'rgba(6,118,71, 0.35)',
+              border: theme === 'light' ? '1px solid #86efac' : '1px solid rgba(18,183,106, 0.4)',
               boxShadow: theme === 'light'
-                ? '0 4px 12px rgba(16, 185, 129, 0.08)'
+                ? '0 4px 12px rgba(18,183,106, 0.08)'
                 : '0 4px 16px rgba(0, 0, 0, 0.25)',
               display: 'flex',
               flexDirection: 'column',
@@ -289,13 +289,13 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
                 <div style={{
                   width: '28px',
                   height: '28px',
-                  borderRadius: '8px',
-                  backgroundColor: '#10b981',
+                  borderRadius: '4px',
+                  backgroundColor: '#12B76A',
                   color: '#ffffff',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  boxShadow: '0 2px 8px rgba(16, 185, 129, 0.4)'
+                  boxShadow: '0 2px 8px rgba(18,183,106, 0.4)'
                 }}>
                   <ShieldCheck size={18} />
                 </div>
@@ -304,13 +304,13 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
                     fontSize: '0.84rem',
                     fontWeight: 800,
                     margin: 0,
-                    color: theme === 'light' ? '#065f46' : '#6ee7b7'
+                    color: theme === 'light' ? '#067647' : '#A6F4C5'
                   }}>
                     Viagem 100% Assegurada
                   </h4>
                   <span style={{
                     fontSize: '0.68rem',
-                    color: theme === 'light' ? '#047857' : '#a7f3d0',
+                    color: theme === 'light' ? '#067647' : '#D3F6E3',
                     display: 'block'
                   }}>
                     Seguro APP • Lei Federal nº 13.640/2018
@@ -321,11 +321,11 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
                 fontSize: '0.62rem',
                 fontWeight: 800,
                 textTransform: 'uppercase',
-                background: theme === 'light' ? '#dcfce7' : 'rgba(16, 185, 129, 0.25)',
-                color: theme === 'light' ? '#15803d' : '#34d399',
+                background: theme === 'light' ? '#dcfce7' : 'rgba(18,183,106, 0.25)',
+                color: theme === 'light' ? '#15803d' : '#32D583',
                 padding: '3px 8px',
-                borderRadius: '6px',
-                border: theme === 'light' ? '1px solid #bbf7d0' : '1px solid rgba(16, 185, 129, 0.4)'
+                borderRadius: '4px',
+                border: theme === 'light' ? '1px solid #bbf7d0' : '1px solid rgba(18,183,106, 0.4)'
               }}>
                 Ativo
               </span>
@@ -334,7 +334,7 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
             {/* Companhia e Apólice */}
             <div style={{
               background: theme === 'light' ? 'rgba(255, 255, 255, 0.8)' : 'rgba(0, 0, 0, 0.25)',
-              borderRadius: '10px',
+              borderRadius: '4px',
               padding: '8px 10px',
               border: theme === 'light' ? '1px solid #d1fae5' : '1px solid rgba(255, 255, 255, 0.05)',
               display: 'flex',
@@ -342,18 +342,18 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
               gap: '4px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem' }}>
-                <span style={{ color: theme === 'light' ? '#64748b' : '#94a3b8' }}>Seguradora:</span>
-                <strong style={{ color: theme === 'light' ? '#0f172a' : '#f8fafc', fontWeight: 700 }}>
+                <span style={{ color: theme === 'light' ? '#646A75' : '#9AA0AB' }}>Seguradora:</span>
+                <strong style={{ color: theme === 'light' ? '#0A0D12' : '#F7F8FA', fontWeight: 700 }}>
                   {insurance.providerName}
                 </strong>
               </div>
               {insurance.policyNumber && (
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.74rem' }}>
-                  <span style={{ color: theme === 'light' ? '#64748b' : '#94a3b8' }}>Nº da Apólice:</span>
+                  <span style={{ color: theme === 'light' ? '#646A75' : '#9AA0AB' }}>Nº da Apólice:</span>
                   <span style={{
                     fontFamily: 'monospace',
                     fontWeight: 700,
-                    color: theme === 'light' ? '#065f46' : '#34d399',
+                    color: theme === 'light' ? '#067647' : '#32D583',
                     fontSize: '0.72rem'
                   }}>
                     {insurance.policyNumber}
@@ -367,7 +367,7 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
               <span style={{
                 fontSize: '0.68rem',
                 fontWeight: 700,
-                color: theme === 'light' ? '#047857' : '#a7f3d0',
+                color: theme === 'light' ? '#067647' : '#D3F6E3',
                 display: 'block',
                 marginBottom: '6px'
               }}>
@@ -381,12 +381,12 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
                 <div style={{
                   background: theme === 'light' ? '#ffffff' : 'rgba(255, 255, 255, 0.04)',
                   padding: '6px',
-                  borderRadius: '8px',
+                  borderRadius: '4px',
                   textAlign: 'center',
                   border: theme === 'light' ? '1px solid #d1fae5' : '1px solid rgba(255, 255, 255, 0.05)'
                 }}>
-                  <div style={{ fontSize: '0.62rem', color: theme === 'light' ? '#64748b' : '#94a3b8' }}>Morte Acid.</div>
-                  <div style={{ fontSize: '0.72rem', fontWeight: 800, color: theme === 'light' ? '#0f172a' : '#f1f5f9' }}>
+                  <div style={{ fontSize: '0.62rem', color: theme === 'light' ? '#646A75' : '#9AA0AB' }}>Morte Acid.</div>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 800, color: theme === 'light' ? '#0A0D12' : '#F1F3F6' }}>
                     R$ {(insurance.coverageAmountMA || 100000).toLocaleString('pt-BR')}
                   </div>
                 </div>
@@ -394,12 +394,12 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
                 <div style={{
                   background: theme === 'light' ? '#ffffff' : 'rgba(255, 255, 255, 0.04)',
                   padding: '6px',
-                  borderRadius: '8px',
+                  borderRadius: '4px',
                   textAlign: 'center',
                   border: theme === 'light' ? '1px solid #d1fae5' : '1px solid rgba(255, 255, 255, 0.05)'
                 }}>
-                  <div style={{ fontSize: '0.62rem', color: theme === 'light' ? '#64748b' : '#94a3b8' }}>Invalidez Perm.</div>
-                  <div style={{ fontSize: '0.72rem', fontWeight: 800, color: theme === 'light' ? '#0f172a' : '#f1f5f9' }}>
+                  <div style={{ fontSize: '0.62rem', color: theme === 'light' ? '#646A75' : '#9AA0AB' }}>Invalidez Perm.</div>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 800, color: theme === 'light' ? '#0A0D12' : '#F1F3F6' }}>
                     R$ {(insurance.coverageAmountIPA || 100000).toLocaleString('pt-BR')}
                   </div>
                 </div>
@@ -407,12 +407,12 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
                 <div style={{
                   background: theme === 'light' ? '#ffffff' : 'rgba(255, 255, 255, 0.04)',
                   padding: '6px',
-                  borderRadius: '8px',
+                  borderRadius: '4px',
                   textAlign: 'center',
                   border: theme === 'light' ? '1px solid #d1fae5' : '1px solid rgba(255, 255, 255, 0.05)'
                 }}>
-                  <div style={{ fontSize: '0.62rem', color: theme === 'light' ? '#64748b' : '#94a3b8' }}>Desp. Médicas</div>
-                  <div style={{ fontSize: '0.72rem', fontWeight: 800, color: theme === 'light' ? '#0f172a' : '#f1f5f9' }}>
+                  <div style={{ fontSize: '0.62rem', color: theme === 'light' ? '#646A75' : '#9AA0AB' }}>Desp. Médicas</div>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 800, color: theme === 'light' ? '#0A0D12' : '#F1F3F6' }}>
                     R$ {(insurance.coverageAmountDMHO || 10000).toLocaleString('pt-BR')}
                   </div>
                 </div>
@@ -426,7 +426,7 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
                 alignItems: 'center',
                 gap: '6px',
                 fontSize: '0.7rem',
-                color: theme === 'light' ? '#065f46' : '#6ee7b7',
+                color: theme === 'light' ? '#067647' : '#A6F4C5',
                 paddingTop: '2px'
               }}>
                 <PhoneCall size={13} />
@@ -450,7 +450,7 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
               padding: '10px',
               fontSize: '0.8rem',
               fontWeight: 600,
-              borderRadius: '12px',
+              borderRadius: '6px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -473,7 +473,7 @@ export const AboutAppModal: React.FC<AboutAppModalProps> = ({
             padding: '12px',
             fontSize: '0.88rem',
             fontWeight: 700,
-            borderRadius: '12px',
+            borderRadius: '6px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
