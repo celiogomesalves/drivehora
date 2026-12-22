@@ -425,7 +425,7 @@ export function App() {
           setCurrentRideId(null);
         }
 
-        // 3. Registra flag opcional no Appwrite se suportado, sem deletar a linha de registro financeiro
+        // 3. Registra flag opcional no banco de dados se suportado, sem deletar a linha de registro financeiro
         const sb = getDb();
         if (sb) {
           try {
@@ -512,7 +512,7 @@ export function App() {
 
   const [showDriverProfileEdit, setShowDriverProfileEdit] = useState(false);
 
-  // Appwrite state & modal
+  // banco de dados state & modal
   const [dbConfig, setDbConfig] = useState(getDbCredentials());
   const [showConfigModal, setShowConfigModal] = useState(false);
   const [showSoundAuditionModal, setShowSoundAuditionModal] = useState(false);
@@ -638,7 +638,7 @@ export function App() {
     // 2. Atualiza a lista de corridas na memória
     setRides(prev => prev.map(r => r.id === rideId ? { ...r, driverAcknowledgedAt: Date.now() } : r));
 
-    // 3. Persistência definitiva no banco de dados (Appwrite + Backend)
+    // 3. Persistência definitiva no banco de dados (banco de dados + Backend)
     try {
       await dbAcknowledgeRide(rideId);
     } catch (e) {
@@ -795,7 +795,7 @@ export function App() {
     }));
   };
 
-  // Verificação de Sessão Única Concorrente (Appwrite Realtime + Polling a cada 5s com Grace Period)
+  // Verificação de Sessão Única Concorrente (Realtime + Polling a cada 5s com Grace Period)
   useEffect(() => {
     if (!currentUser?.id) return;
 
@@ -836,7 +836,7 @@ export function App() {
     // Verificação periódica contínua
     const pollInterval = setInterval(verifySession, 5000);
 
-    // Verificação Realtime Appwrite
+    // Verificação Realtime
     const sb = getDb();
     let sessionChannel: any = null;
     if (sb) {
@@ -910,7 +910,7 @@ export function App() {
       }
     });
 
-    // Listener de notificações manuais disparadas pelo Administrador em tempo real via Appwrite Broadcast
+    // Listener de notificações manuais disparadas pelo Administrador em tempo real via Broadcast
     let manualNotifChannel: any = null;
     try {
       const sb = getDb();
@@ -1221,9 +1221,9 @@ export function App() {
     }
   }, [isDriverOnline, incomingRide?.id, dismissedRideId, isMuted, driverSecondsRemaining > 0]);
 
-  // Carregar configurações atualizadas do sistema (Appwrite + LocalStorage) com sincronização em tempo real
+  // Carregar configurações atualizadas do sistema (banco de dados + LocalStorage) com sincronização em tempo real
   useEffect(() => {
-    // 1. Busca inicial imediata do Appwrite
+    // 1. Busca inicial imediata do banco de dados
     fetchSystemSettingsFromDb().then(async (settings) => {
       setSystemSettings(settings);
       await checkGatewayHealth(settings);
@@ -1239,7 +1239,7 @@ export function App() {
     window.addEventListener('drivehora_settings_updated', handleSettingsUpdated);
     window.addEventListener('storage', handleSettingsUpdated);
 
-    // 3. Ouvir atualizações remotas em tempo real via Appwrite (quando Admin salva de qualquer dispositivo)
+    // 3. Ouvir atualizações remotas em tempo real via banco de dados (quando Admin salva de qualquer dispositivo)
     const sb = getDb();
     let channel: any = null;
     if (sb) {
@@ -1430,7 +1430,7 @@ export function App() {
     return () => clearInterval(interval);
   }, []);
 
-  // Verificar conexão Appwrite
+  // Verificar conexão banco de dados
   const checkDbConnection = async () => {
     const sb = getDb();
     if (!sb) {
@@ -1445,7 +1445,7 @@ export function App() {
     }
   };
 
-  // Buscar corridas (do Appwrite ou do Backend/Memória)
+  // Buscar corridas (do banco de dados ou do Backend/Memória)
   const fetchRides = async () => {
     const sb = getDb();
     if (sb) {
@@ -1682,7 +1682,7 @@ export function App() {
     };
   }, [dbConnected]);
 
-  // Salvar credenciais Appwrite globalmente para todos os usuários
+  // Salvar credenciais banco de dados globalmente para todos os usuários
   const handleSaveConfig = async () => {
     await saveDbCredentials(inputDbUrl, inputDbKey);
     const updated = getDbCredentials();
@@ -1690,7 +1690,7 @@ export function App() {
     setShowConfigModal(false);
     await checkDbConnection();
     fetchRides();
-    showToast('Credenciais do Appwrite configuradas com sucesso!', 'success');
+    showToast('Credenciais do banco de dados configuradas com sucesso!', 'success');
   };
 
   // Logout do Usuário -> Volta imediatamente para a Página de Login
@@ -1952,11 +1952,11 @@ export function App() {
       showToast('Corrida contratada e paga com 100% de saldo em créditos!', 'success');
     }
 
-    // 3. Gravação no Appwrite
+    // 3. Gravação no banco de dados
     try {
       await dbCreateRide(newRide);
     } catch (err) {
-      console.warn('Erro ao criar corrida no Appwrite:', err);
+      console.warn('Erro ao criar corrida no banco de dados:', err);
     }
 
     await fetchRides();
@@ -2278,7 +2278,7 @@ export function App() {
     showToast('Corrida cancelada com sucesso. O passageiro foi notificado da justificativa e ressarcido.', 'info');
   };
 
-  // Alternar modo online do motorista aguardando validação e gravação no Appwrite
+  // Alternar modo online do motorista aguardando validação e gravação no banco de dados
   const handleToggleDriverOnline = async () => {
     if (isTogglingOnline) return;
 
@@ -2744,7 +2744,7 @@ export function App() {
           flexDirection: 'column',
           gap: '10px'
         }}>
-          {/* Linha 1: Logo & Marca na Esquerda + Usuário / Appwrite na Direita */}
+          {/* Linha 1: Logo & Marca na Esquerda + Usuário / banco de dados na Direita */}
           <div style={{
             display: 'flex',
             alignItems: 'center',
@@ -2808,7 +2808,7 @@ export function App() {
               </div>
             </div>
 
-            {/* Usuário & Logout & Appwrite */}
+            {/* Usuário & Logout & banco de dados */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               {isUserAdmin && (
                 <button
@@ -2829,7 +2829,7 @@ export function App() {
                   }}
                 >
                   <Database size={13} />
-                  <span>{dbConnected ? 'Appwrite ✅' : 'Appwrite'}</span>
+                  <span>{dbConnected ? 'Banco ✅' : 'Banco'}</span>
                 </button>
               )}
 
@@ -3099,7 +3099,7 @@ export function App() {
         </div>
       </header>
 
-      {/* Appwrite Config Modal */}
+      {/* banco de dados Config Modal */}
       {showConfigModal && (
         <div style={{
           position: 'fixed',
@@ -3127,33 +3127,33 @@ export function App() {
               <div style={{ background: 'rgba(16, 185, 129, 0.2)', padding: '8px', borderRadius: '10px', color: '#10b981' }}>
                 <Database size={20} />
               </div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 700 }}>Conectar Banco Appwrite</h3>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700 }}>Conectar banco de dados</h3>
             </div>
 
             <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '20px' }}>
-              Informe o endereço e o ID do seu projeto Appwrite abaixo para sincronização em tempo real:
+              Informe o endereço e o ID do seu projeto abaixo para sincronização em tempo real:
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div className="input-group">
-                <label>Endpoint do Appwrite</label>
+                <label>Endereço do servidor</label>
                 <input
                   type="text"
                   className="custom-input"
                   value={inputDbUrl}
                   onChange={(e) => setInputDbUrl(e.target.value)}
-                  placeholder="https://appwrite.agenc-ia.net/v1"
+                  placeholder="https://servidor.exemplo.com/v1"
                 />
               </div>
 
               <div className="input-group">
-                <label>ID do Projeto Appwrite</label>
+                <label>ID do projeto</label>
                 <input
                   type="text"
                   className="custom-input"
                   value={inputDbKey}
                   onChange={(e) => setInputDbKey(e.target.value)}
-                  placeholder="6afc487f000271f31bd1"
+                  placeholder="id-do-projeto"
                 />
               </div>
 

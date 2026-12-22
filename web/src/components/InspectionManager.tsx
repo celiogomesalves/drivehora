@@ -400,7 +400,7 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
             {/* TABELA DE VISTORIAS REGISTRADAS */}
             <h3 style={{ margin: '0 0 12px 0', fontSize: 16, color: '#f1f5f9' }}>📋 Histórico de Vistorias e Laudos</h3>
             {loading ? (
-                <p style={{ color: '#94a3b8' }}>Carregando dados do Appwrite...</p>
+                <p style={{ color: '#94a3b8' }}>Carregando dados do banco de dados...</p>
             ) : inspections.length === 0 ? (
                 <p style={{ color: '#94a3b8' }}>Nenhuma vistoria registrada no momento.</p>
             ) : (

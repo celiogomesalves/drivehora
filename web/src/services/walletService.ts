@@ -20,14 +20,14 @@ export interface UserWallet {
 const WALLET_STORAGE_PREFIX = 'drivehora_wallet_';
 
 /**
- * Obtém os dados de carteira do usuário (localStorage com sincronização no Appwrite)
+ * Obtém os dados de carteira do usuário (localStorage com sincronização no banco de dados)
  */
 export async function getUserWallet(userId: string): Promise<UserWallet> {
   if (!userId) {
     return { userId: '', balance: 0, transactions: [], hasPendingDebt: false };
   }
 
-  // 1. Tentar ler do Appwrite na tabela system_settings (ou legado de transição)
+  // 1. Tentar ler do banco de dados na tabela system_settings (ou legado de transição)
   const sb = getDb();
   let remoteWallet: UserWallet | null = null;
 
@@ -58,7 +58,7 @@ export async function getUserWallet(userId: string): Promise<UserWallet> {
         }
       }
     } catch (e) {
-      console.warn('Aviso: falha ao buscar carteira no Appwrite:', e);
+      console.warn('Aviso: falha ao buscar carteira no banco de dados:', e);
     }
   }
 
@@ -81,7 +81,7 @@ export async function getUserWallet(userId: string): Promise<UserWallet> {
 }
 
 /**
- * Salva e sincroniza a carteira do usuário no Appwrite e localStorage
+ * Salva e sincroniza a carteira do usuário no banco de dados e localStorage
  */
 export async function saveUserWallet(wallet: UserWallet): Promise<void> {
   wallet.hasPendingDebt = (wallet.balance || 0) < 0;

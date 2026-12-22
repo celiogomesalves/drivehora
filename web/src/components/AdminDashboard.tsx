@@ -243,7 +243,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   const [isRegisteringDevice, setIsRegisteringDevice] = useState(false);
 
-  // Registro Manual Imediato do Aparelho Atual no Appwrite com Diagnóstico Completo
+  // Registro Manual Imediato do Aparelho Atual no banco de dados com Diagnóstico Completo
   const handleRegisterCurrentDevice = async () => {
     setIsRegisteringDevice(true);
     try {
@@ -257,9 +257,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           'admin@drivehora.app'
         );
         await loadRecentTokens();
-        showToast('Aparelho registrado com sucesso no Hub de Tokens do Appwrite!', 'success');
+        showToast('Aparelho registrado com sucesso no Hub de Tokens do banco de dados!', 'success');
         showAlert(
-          `Excelente! O Token FCM deste aparelho foi gerado e salvo no Appwrite com sucesso:\n\n${detailed.token.substring(0, 32)}...\n\nO aparelho agora receberá notificações push mesmo com o aplicativo fechado.`,
+          `Excelente! O Token FCM deste aparelho foi gerado e salvo no banco de dados com sucesso:\n\n${detailed.token.substring(0, 32)}...\n\nO aparelho agora receberá notificações push mesmo com o aplicativo fechado.`,
           'success',
           'Aparelho Registrado com Sucesso'
         );
@@ -3548,7 +3548,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       Device Tokens Recentes ({recentTokens.length})
                     </h4>
                     <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                      Dispositivos com Push FCM ativo registrados no Appwrite
+                      Dispositivos com Push FCM ativo registrados no banco de dados
                     </p>
                   </div>
                 </div>
@@ -4053,7 +4053,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </div>
             </div>
 
-            {/* CARD 4: TARIFAS, COMISSÕES & APPWRITE */}
+            {/* CARD 4: TARIFAS, COMISSÕES & BANCO DE DADOS */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               
               {/* Tarifas */}
@@ -4186,7 +4186,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
               </div>
 
-              {/* Conexão com Appwrite */}
+              {/* Conexão com banco de dados */}
               <div className="glass-panel" style={{ padding: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <div style={{
@@ -4198,7 +4198,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <Database size={20} />
                   </div>
                   <div>
-                    <h5 style={{ fontSize: '0.9rem', fontWeight: 700 }}>Conexão com Banco de Dados Appwrite</h5>
+                    <h5 style={{ fontSize: '0.9rem', fontWeight: 700 }}>Conexão com Banco de Dados</h5>
                     <p style={{ fontSize: '0.75rem', color: dbConnected ? '#10b981' : '#ef4444' }}>
                       {dbConnected ? '● Banco em Nuvem Conectado & Operando' : '○ Banco desconectado (Modo local)'}
                     </p>
@@ -4210,7 +4210,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   className="btn-outline"
                   style={{ fontSize: '0.75rem', padding: '6px 14px' }}
                 >
-                  Gerenciar Chaves Appwrite
+                  Gerenciar conexão do banco
                 </button>
               </div>
 

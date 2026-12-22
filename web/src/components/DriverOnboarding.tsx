@@ -409,7 +409,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
     });
   };
 
-  // Função de Gravação no Banco de Dados Appwrite
+  // Função de Gravação no Banco de Dados
   const saveToDatabase = async (status: DriverVerificationStatus): Promise<{ success: boolean; error?: string }> => {
     const profile: DriverProfile = {
       id: 'driver_' + user.id,
@@ -576,7 +576,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
       const dbStatus = await dbCheckStatus();
       if (!dbStatus.connected) {
         setIsDbError(true);
-        setErrorMessage(`⚠️ Não foi possível salvar: Banco Appwrite desconectado (${dbStatus.message || 'Erro de conexão'}).`);
+        setErrorMessage(`⚠️ Não foi possível salvar: banco de dados desconectado (${dbStatus.message || 'Erro de conexão'}).`);
         return;
       }
 
@@ -771,7 +771,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                   className="btn-primary"
                   style={{ fontSize: '0.75rem', padding: '6px 14px' }}
                 >
-                  <Database size={13} /> Conectar Banco Appwrite
+                  <Database size={13} /> Conectar banco de dados
                 </button>
               </div>
             )}

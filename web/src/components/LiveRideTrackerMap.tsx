@@ -65,7 +65,7 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
     return () => clearInterval(interval);
   }, [lastGpsPingTime]);
 
-  // 3. Monitoramento em Tempo Real do GPS Real do Motorista (Eventos Locais + Appwrite Realtime + Polling Rápido)
+  // 3. Monitoramento em Tempo Real do GPS Real do Motorista (Eventos Locais + Realtime + Polling Rápido)
   useEffect(() => {
     const targetDriverId = ride.driverId;
     if (!targetDriverId) return;
@@ -86,7 +86,7 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
       }
     } catch {}
 
-    // Função de busca no banco Appwrite
+    // Função de busca no banco de dados
     const fetchDriverGps = async () => {
       try {
         const dp = await dbGetDriverProfile(targetDriverId);
@@ -135,7 +135,7 @@ export function LiveRideTrackerMap({ ride }: LiveRideTrackerMapProps) {
     };
     window.addEventListener('storage', handleStorageChange);
 
-    // D) Appwrite Realtime Channel na tabela 'drivers'
+    // D) Canal Realtime na tabela 'drivers'
     const unsubscribeDb = dbSubscribeToDrivers(() => {
       if (isMounted) fetchDriverGps();
     });

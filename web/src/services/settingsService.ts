@@ -241,7 +241,7 @@ export const getSystemSettings = (): SystemSettings => {
 };
 
 /**
- * Busca configurações diretamente do Appwrite e sincroniza o cache local
+ * Busca configurações diretamente do banco de dados e sincroniza o cache local
  */
 export const fetchSystemSettingsFromDb = async (): Promise<SystemSettings> => {
   const local = getSystemSettings();
@@ -274,13 +274,13 @@ export const fetchSystemSettingsFromDb = async (): Promise<SystemSettings> => {
     }
     return local;
   } catch (e) {
-    console.warn('[Settings] Erro ao buscar configurações no Appwrite:', e);
+    console.warn('[Settings] Erro ao buscar configurações no banco de dados:', e);
     return local;
   }
 };
 
 /**
- * Salva as configurações localmente no cache e na nuvem no Appwrite
+ * Salva as configurações localmente no cache e na nuvem no banco de dados
  */
 export const saveSystemSettings = async (settings: SystemSettings): Promise<void> => {
   try {
@@ -323,6 +323,6 @@ export const saveSystemSettingsToDb = async (settings: SystemSettings): Promise<
       );
     }
   } catch (e) {
-    console.warn('[Settings] Falha ao sincronizar configurações no Appwrite:', e);
+    console.warn('[Settings] Falha ao sincronizar configurações no banco de dados:', e);
   }
 };

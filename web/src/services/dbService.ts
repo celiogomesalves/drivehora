@@ -74,16 +74,16 @@ export const generateUserIdFromEmail = (email: string): string => {
   return `usr_${safeStr}_${Math.abs(hash).toString(36)}`;
 };
 
-// 0. Testar status da conexão com o banco Appwrite
+// 0. Testar status da conexão com o banco de dados
 export const dbCheckStatus = async (): Promise<{ connected: boolean; message?: string }> => {
   const sb = getDb();
   if (!sb) {
-    return { connected: false, message: 'Credenciais do Appwrite não configuradas no sistema.' };
+    return { connected: false, message: 'Credenciais do banco de dados não configuradas no sistema.' };
   }
   try {
     const res: any = await withTimeout(sb.from('profiles').select('id').limit(1), 6000);
     if (res?.error) {
-      return { connected: false, message: `Erro ao conectar com Appwrite: ${res.error.message}` };
+      return { connected: false, message: `Erro ao conectar com banco de dados: ${res.error.message}` };
     }
     return { connected: true };
   } catch (e: any) {
@@ -178,7 +178,7 @@ export const dbSaveProfile = async (profile: UserProfile): Promise<{ success: bo
 
       return { success: true };
     } catch (e: any) {
-      console.warn('Erro ao salvar profile no Appwrite:', e);
+      console.warn('Erro ao salvar profile no banco de dados:', e);
       return { success: false, error: e.message };
     }
   }
@@ -207,12 +207,12 @@ export const dbUpdateUserSession = async (
     );
     return true;
   } catch (err) {
-    console.warn('Erro ao atualizar sessão no Appwrite:', err);
+    console.warn('Erro ao atualizar sessão no banco de dados:', err);
     return false;
   }
 };
 
-// 1.1b Limpar sessão no Appwrite ao realizar Logout
+// 1.1b Limpar sessão no banco de dados ao realizar Logout
 export const dbClearUserSession = async (userId: string): Promise<boolean> => {
   if (!userId) return false;
   const sb = getDb();
@@ -301,7 +301,7 @@ export const dbForceDisconnectOtherSessions = async (
 
     return true;
   } catch (err) {
-    console.warn('Erro ao forçar desconexão no Appwrite:', err);
+    console.warn('Erro ao forçar desconexão no banco de dados:', err);
     return false;
   }
 };
@@ -367,7 +367,7 @@ export const dbSaveClientProfile = async (
     }), 8000);
 
     if (cRes?.error) {
-      console.warn('Erro ao salvar client no Appwrite:', cRes.error);
+      console.warn('Erro ao salvar client no banco de dados:', cRes.error);
     }
 
     // 3. Se o usuário também for motorista cadastrado, sincronizar cpf e telefone na tabela drivers
@@ -393,7 +393,7 @@ export const dbSaveClientProfile = async (
 
     return { success: true };
   } catch (e: any) {
-    console.warn('Erro ao sincronizar client no Appwrite (salvo localmente):', e);
+    console.warn('Erro ao sincronizar client no banco de dados (salvo localmente):', e);
     return { success: true };
   }
 };
@@ -472,7 +472,7 @@ export const dbSaveDriverProfile = async (
 
   const sb = getDb();
   if (!sb) {
-    return { success: false, error: 'Banco de dados Appwrite desconectado.' };
+    return { success: false, error: 'Banco de dados desconectado.' };
   }
 
   try {
@@ -592,12 +592,12 @@ export const dbSaveDriverProfile = async (
     } catch (e) {}
 
     if (res?.error) {
-      console.warn('Erro ao salvar driver no Appwrite:', res.error);
-      return { success: false, error: `Erro no Appwrite: ${res.error.message}` };
+      console.warn('Erro ao salvar driver no banco de dados:', res.error);
+      return { success: false, error: `Erro no banco de dados: ${res.error.message}` };
     }
     return { success: true };
   } catch (e: any) {
-    console.warn('Erro ao salvar driver no Appwrite:', e);
+    console.warn('Erro ao salvar driver no banco de dados:', e);
     return { success: false, error: e.message || 'Falha ao salvar no banco de dados.' };
   }
 };
@@ -762,12 +762,12 @@ export const dbCreateRide = async (ride: DbRide): Promise<{ success: boolean; er
       });
 
       if (res?.error) {
-        console.warn('Erro ao inserir corrida no Appwrite:', res.error);
+        console.warn('Erro ao inserir corrida no banco de dados:', res.error);
         return { success: false, error: res.error.message };
       }
       return { success: true };
     } catch (e: any) {
-      console.warn('Erro ao inserir corrida no Appwrite:', e);
+      console.warn('Erro ao inserir corrida no banco de dados:', e);
       return { success: false, error: e.message };
     }
   }
@@ -999,7 +999,7 @@ export const dbUpdateRide = async (
   if (sb) {
     try {
       const payload: any = {};
-      // Para o Appwrite, se status for to_pickup ou arrived_at_pickup, gravamos 'accepted' para não violar a constraint rides_status_check
+      // Para o banco de dados, se status for to_pickup ou arrived_at_pickup, gravamos 'accepted' para não violar a constraint rides_status_check
       if (updates.status) {
         payload.status = isExtendedSubstatus ? 'accepted' : updates.status;
       }
@@ -1012,13 +1012,13 @@ export const dbUpdateRide = async (
       if (updates.cancellationReason) payload.cancellation_reason = updates.cancellationReason;
 
       let res = await sb.from('rides').update(payload).eq('id', rideId);
-      // Fallback: se a constraint de status no Appwrite não aceitar status estendido
+      // Fallback: se a constraint de status no banco de dados não aceitar status estendido
       if (res?.error && res.error.code === '23514' && isExtendedSubstatus) {
         payload.status = 'accepted';
         await sb.from('rides').update(payload).eq('id', rideId);
       }
     } catch (e) {
-      console.warn('Erro ao atualizar corrida no Appwrite:', e);
+      console.warn('Erro ao atualizar corrida no banco de dados:', e);
     }
   }
 
@@ -1062,7 +1062,7 @@ export const dbCancelRide = async (
         await sb.from('rides').update(updatePayload).eq('id', rideId);
       }
     } catch (e) {
-      console.warn('Erro ao cancelar corrida no Appwrite:', e);
+      console.warn('Erro ao cancelar corrida no banco de dados:', e);
     }
   }
 
@@ -1082,7 +1082,7 @@ export const dbAcknowledgeRide = async (rideId: string): Promise<void> => {
     try {
       await sb.from('rides').update({ driver_acknowledged_at: new Date().toISOString() }).eq('id', rideId);
     } catch (e) {
-      console.warn('Erro ao atualizar driver_acknowledged_at no Appwrite:', e);
+      console.warn('Erro ao atualizar driver_acknowledged_at no banco de dados:', e);
     }
   }
 
@@ -1114,7 +1114,7 @@ export const dbSubmitRating = async (rating: DbRating): Promise<{ success: boole
     localStorage.setItem(RATINGS_STORAGE_KEY, JSON.stringify([rating, ...list.filter(r => r.id !== rating.id)]));
   } catch (e) {}
 
-  // 2. Gravação no Appwrite
+  // 2. Gravação no banco de dados
   const sb = getDb();
   if (sb) {
     try {
@@ -1128,7 +1128,7 @@ export const dbSubmitRating = async (rating: DbRating): Promise<{ success: boole
       }]);
 
       if (res?.error) {
-        console.warn('Aviso ao inserir rating no Appwrite:', res.error);
+        console.warn('Aviso ao inserir rating no banco de dados:', res.error);
       }
 
       // Recalcula média se o usuário avaliado for motorista
@@ -1177,7 +1177,7 @@ export const dbGetRatings = async (): Promise<DbRating[]> => {
         }));
       }
     } catch (e) {
-      console.warn('Erro ao buscar ratings no Appwrite:', e);
+      console.warn('Erro ao buscar ratings no banco de dados:', e);
     }
   }
 
@@ -1196,12 +1196,12 @@ export const dbDeleteRide = async (rideId: string): Promise<{ success: boolean; 
     try {
       const res: any = await sb.from('rides').delete().eq('id', rideId);
       if (res?.error) {
-        console.warn('Erro ao excluir corrida no Appwrite:', res.error);
+        console.warn('Erro ao excluir corrida no banco de dados:', res.error);
         return { success: false, error: res.error.message };
       }
       return { success: true };
     } catch (e: any) {
-      console.warn('Erro ao excluir corrida no Appwrite:', e);
+      console.warn('Erro ao excluir corrida no banco de dados:', e);
       return { success: false, error: e.message };
     }
   }
@@ -1249,7 +1249,7 @@ export const dbGetAllDrivers = async (): Promise<DriverProfile[]> => {
           }
         });
       } catch (errStats) {
-        console.warn('Aviso ao consultar estatísticas de rides/ratings no Appwrite:', errStats);
+        console.warn('Aviso ao consultar estatísticas de rides/ratings no banco de dados:', errStats);
       }
 
       // Sincronizar com cache local de corridas e avaliações para testes offline
@@ -1365,7 +1365,7 @@ export const dbGetAllDrivers = async (): Promise<DriverProfile[]> => {
 
       return list;
     } catch (e) {
-      console.warn('Erro ao buscar motoristas no Appwrite:', e);
+      console.warn('Erro ao buscar motoristas no banco de dados:', e);
     }
   }
   return [];
@@ -1477,7 +1477,7 @@ export const dbGetAllClients = async (): Promise<ClientProfile[]> => {
 
       return list;
     } catch (e) {
-      console.warn('Erro ao buscar clientes no Appwrite:', e);
+      console.warn('Erro ao buscar clientes no banco de dados:', e);
     }
   }
   return [];
@@ -1618,7 +1618,7 @@ export const dbAdminUpdateDriverStatus = async (
         .update({ verification_status: status })
         .or(`id.eq.${driverId},user_id.eq.${driverId}`);
       if (res?.error) {
-        console.warn('Erro ao atualizar status do motorista no Appwrite:', res.error);
+        console.warn('Erro ao atualizar status do motorista no banco de dados:', res.error);
         return { success: false, error: res.error.message };
       }
     } catch (e: any) {
@@ -1664,7 +1664,7 @@ export const dbAdminDeleteDriver = async (
       }
       const res: any = await query;
       if (res?.error) {
-        console.warn('Erro ao excluir motorista do Appwrite:', res.error);
+        console.warn('Erro ao excluir motorista do banco de dados:', res.error);
         return { success: false, error: res.error.message };
       }
     } catch (e: any) {
@@ -1723,7 +1723,7 @@ export const dbAdminDeleteClient = async (
           sb.from('profiles').update({ is_hidden: true }).eq('id', targetUserId)
         ]);
       } catch (e) {
-        console.warn('Aviso ao registrar ocultação no Appwrite (prosseguindo com registro local):', e);
+        console.warn('Aviso ao registrar ocultação no banco de dados (prosseguindo com registro local):', e);
       }
     }
 
@@ -1741,7 +1741,7 @@ export const dbAdminDeleteClient = async (
         .delete()
         .or(`client_id.eq.${targetUserId},client_id.eq.${clientId}`);
       if (ridesRes?.error) {
-        console.warn('Aviso ao expurgar corridas do Appwrite:', ridesRes.error);
+        console.warn('Aviso ao expurgar corridas do banco de dados:', ridesRes.error);
       }
 
       // 2. Excluir da tabela clients
@@ -1750,7 +1750,7 @@ export const dbAdminDeleteClient = async (
         .delete()
         .or(`user_id.eq.${targetUserId},id.eq.${clientId}`);
       if (clientRes?.error) {
-        console.warn('Aviso ao excluir de clients no Appwrite:', clientRes.error);
+        console.warn('Aviso ao excluir de clients no banco de dados:', clientRes.error);
       }
 
       // 3. Excluir da tabela profiles
@@ -1759,7 +1759,7 @@ export const dbAdminDeleteClient = async (
         .delete()
         .eq('id', targetUserId);
       if (profileRes?.error) {
-        console.warn('Aviso ao excluir de profiles no Appwrite:', profileRes.error);
+        console.warn('Aviso ao excluir de profiles no banco de dados:', profileRes.error);
       }
 
       // 4. Excluir relatórios / chamados criados por este passageiro se existirem
@@ -1767,7 +1767,7 @@ export const dbAdminDeleteClient = async (
         await sb.from('issue_reports').delete().or(`reporter_id.eq.${targetUserId},reporter_id.eq.${clientId}`);
       } catch (e) {}
     } catch (e: any) {
-      console.warn('Erro durante purga definitiva no Appwrite:', e);
+      console.warn('Erro durante purga definitiva no banco de dados:', e);
     }
   }
 
@@ -1821,14 +1821,14 @@ export const dbAdminRestoreClient = async (
         sb.from('profiles').update({ is_hidden: false }).eq('id', targetUserId)
       ]);
     } catch (e) {
-      console.warn('Aviso ao reativar passageiro no Appwrite:', e);
+      console.warn('Aviso ao reativar passageiro no banco de dados:', e);
     }
   }
 
   return { success: true };
 };
 
-// 11. Atualizar Status Online/Offline do Motorista no Banco Appwrite
+// 11. Atualizar Status Online/Offline do Motorista no banco de dados
 export const dbUpdateDriverOnlineStatus = async (
   userId: string,
   isOnline: boolean
@@ -1852,7 +1852,7 @@ export const dbUpdateDriverOnlineStatus = async (
         8000
       );
       if (res?.error) {
-        console.warn('Erro ao atualizar status online no Appwrite:', res.error);
+        console.warn('Erro ao atualizar status online no banco de dados:', res.error);
         return { success: false, error: res.error.message };
       }
       return { success: true };
@@ -1890,7 +1890,7 @@ export const dbUpdateDriverPaymentPrefs = async (
         pix_key: prefs.pixKey
       }).eq('user_id', userId);
     } catch (e) {
-      // Falha silenciosa caso as colunas ainda não existam no Appwrite
+      // Falha silenciosa caso as colunas ainda não existam no banco de dados
     }
   }
   return { success: true };
@@ -1932,7 +1932,7 @@ export const dbUpdateDriverLocation = async (
   return { success: true };
 };
 
-// 13. Assinar Atualizações em Tempo Real de Motoristas (Realtime Appwrite)
+// 13. Assinar Atualizações em Tempo Real de Motoristas (Realtime)
 export const dbSubscribeToDrivers = (onUpdate: () => void) => {
   const sb = getDb();
   if (!sb) return () => {};
@@ -1971,7 +1971,7 @@ export const dbGetFavoriteDriverIds = async (clientId: string): Promise<string[]
         return res.data.map((item: any) => item.driver_id);
       }
     } catch (e) {
-      console.warn('Erro ao buscar favoritos no Appwrite:', e);
+      console.warn('Erro ao buscar favoritos no banco de dados:', e);
     }
   }
 
@@ -2024,7 +2024,7 @@ export const dbToggleFavoriteDriver = async (
           }]);
       }
     } catch (e) {
-      console.warn('Erro ao sincronizar favorito no Appwrite:', e);
+      console.warn('Erro ao sincronizar favorito no banco de dados:', e);
     }
   }
 
@@ -2201,7 +2201,7 @@ export const dbSaveUserDeviceToken = async (
     console.log(`[FCM] Device token registrado com sucesso para o usuário ${userId}`);
     return true;
   } catch (err) {
-    console.warn('Erro ao salvar device token no Appwrite:', err);
+    console.warn('Erro ao salvar device token no banco de dados:', err);
     return false;
   }
 };
@@ -2287,7 +2287,7 @@ export const dbSendManualNotification = async (payload: ManualNotificationPayloa
   try {
     const sb = getDb();
     if (!sb) {
-      return { success: false, sentCount: 0, message: 'Banco Appwrite não conectado.' };
+      return { success: false, sentCount: 0, message: 'banco de dados não conectado.' };
     }
 
     const allTokens = await dbGetRecentDeviceTokens();
@@ -2305,7 +2305,7 @@ export const dbSendManualNotification = async (payload: ManualNotificationPayloa
       targetTokens = allTokens.filter(t => t.userId === payload.target);
     }
 
-    // 1. Broadcast em tempo real via Appwrite Realtime para todos os navegadores/apps abertos
+    // 1. Broadcast em tempo real via Realtime para todos os navegadores/apps abertos
     const channel = sb.channel('drivehora_manual_notifications');
     await channel.send({
       type: 'broadcast',
@@ -2425,7 +2425,7 @@ export const dbGetRideReports = async (): Promise<RideReport[]> => {
         return merged;
       }
     } catch (e) {
-      console.warn('Erro ao buscar ocorrências no Appwrite:', e);
+      console.warn('Erro ao buscar ocorrências no banco de dados:', e);
     }
   }
   return localReports;
