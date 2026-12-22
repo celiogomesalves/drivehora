@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { AppIcon } from './AppIcon';
 import type { UserProfile, DriverProfile, DriverVerificationStatus } from '../types/auth';
 import { 
   ShieldCheck, Camera, CheckCircle2, 
   UploadCloud, Check, AlertCircle, Eye, Database, Edit3, X,
-  ArrowRight, ArrowLeft, Lock, Send, MessageSquare, CreditCard, Save, Sparkles
-} from 'lucide-react';
+  ArrowRight, ArrowLeft, Lock, Send, MessageSquare, CreditCard, Save, Sparkles, Banknote as IcBanknote, Car as IcCar, CircleCheck as IcCircleCheck, Download as IcDownload, FileText as IcFileText, IdCard as IcIdCard, Key as IcKey, Lightbulb as IcLightbulb, Smartphone as IcSmartphone, Zap as IcZap } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { formatPhone, formatCpf, formatPlate, validateCpf, validateCnh, validatePlate, validatePhone } from '../utils/formatters';
 import { dbSaveDriverProfile, dbCheckStatus, dbUpdateDriverPaymentPrefs } from '../services/dbService';
@@ -21,17 +21,17 @@ interface DriverOnboardingProps {
 
 // Lista de comodidades padrão com ícones e descrições
 const AVAILABLE_AMENITIES = [
-  { id: 'acessibilidade_pcd', label: 'Adaptado PCD / Acessibilidade', icon: '♿', desc: 'Carro adaptado ou suporte a passageiros com deficiência / mobilidade reduzida' },
-  { id: 'ar_condicionado', label: 'Ar-Condicionado', icon: '❄️', desc: 'Climatização sempre ligada' },
-  { id: 'carregador_usb', label: 'Carregador USB / Tipo-C', icon: '🔌', desc: 'Cabos para Android e iPhone' },
-  { id: 'wifi', label: 'Wi-Fi 5G a Bordo', icon: '📶', desc: 'Internet rápida para o passageiro' },
-  { id: 'agua_mineral', label: 'Água Mineral Fresca', icon: '💧', desc: 'Garrafinhas lacradas' },
-  { id: 'balas_mimos', label: 'Balas / Mimos VIP', icon: '🍬', desc: 'Snacks e doces para a viagem' },
-  { id: 'porta_malas', label: 'Porta-Malas Grande', icon: '🧳', desc: 'Espaço para malas e compras' },
-  { id: 'pet_friendly', label: 'Aceita Pets (Pet Friendly)', icon: '🐾', desc: 'Transporte seguro de animais' },
-  { id: 'cadeirinha', label: 'Cadeirinha / Assento Infantil', icon: '👶', desc: 'Segurança para crianças' },
-  { id: 'musica_spotify', label: 'Escolha de Som / Spotify', icon: '🎵', desc: 'Passageiro escolhe a playlist' },
-  { id: 'blindado', label: 'Blindagem Certificada', icon: '🛡️', desc: 'Proteção Nível III-A' }
+  { id: 'acessibilidade_pcd', label: 'Adaptado PCD / Acessibilidade', icon: 'Accessibility', desc: 'Carro adaptado ou suporte a passageiros com deficiência / mobilidade reduzida' },
+  { id: 'ar_condicionado', label: 'Ar-Condicionado', icon: 'Snowflake', desc: 'Climatização sempre ligada' },
+  { id: 'carregador_usb', label: 'Carregador USB / Tipo-C', icon: 'Plug', desc: 'Cabos para Android e iPhone' },
+  { id: 'wifi', label: 'Wi-Fi 5G a Bordo', icon: 'Wifi', desc: 'Internet rápida para o passageiro' },
+  { id: 'agua_mineral', label: 'Água Mineral Fresca', icon: 'Droplets', desc: 'Garrafinhas lacradas' },
+  { id: 'balas_mimos', label: 'Balas / Mimos VIP', icon: 'Candy', desc: 'Snacks e doces para a viagem' },
+  { id: 'porta_malas', label: 'Porta-Malas Grande', icon: 'Luggage', desc: 'Espaço para malas e compras' },
+  { id: 'pet_friendly', label: 'Aceita Pets (Pet Friendly)', icon: 'PawPrint', desc: 'Transporte seguro de animais' },
+  { id: 'cadeirinha', label: 'Cadeirinha / Assento Infantil', icon: 'Baby', desc: 'Segurança para crianças' },
+  { id: 'musica_spotify', label: 'Escolha de Som / Spotify', icon: 'Music', desc: 'Passageiro escolhe a playlist' },
+  { id: 'blindado', label: 'Blindagem Certificada', icon: 'ShieldCheck', desc: 'Proteção Nível III-A' }
 ];
 
 // Compressor de imagem no cliente (reduz fotos pesadas para ~120KB)
@@ -576,7 +576,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
       const dbStatus = await dbCheckStatus();
       if (!dbStatus.connected) {
         setIsDbError(true);
-        setErrorMessage(`⚠️ Não foi possível salvar: banco de dados desconectado (${dbStatus.message || 'Erro de conexão'}).`);
+        setErrorMessage(`Não foi possível salvar: banco de dados desconectado (${dbStatus.message || 'Erro de conexão'}).`);
         return;
       }
 
@@ -642,9 +642,9 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
       {/* BANNER: MOTORISTA APROVADO — EDIÇÃO BLOQUEADA */}
       {isApproved && (
         <div style={{
-          background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(5, 150, 105, 0.08))',
-          border: '1px solid rgba(16, 185, 129, 0.35)',
-          borderRadius: '16px',
+          background: 'rgba(62,142,90, 0.12)',
+          border: '1px solid rgba(62,142,90, 0.35)',
+          borderRadius: '6px',
           padding: '16px 20px',
           display: 'flex',
           alignItems: 'center',
@@ -655,14 +655,14 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div style={{
               width: '42px', height: '42px', borderRadius: '50%',
-              background: 'rgba(16, 185, 129, 0.2)',
+              background: 'rgba(62,142,90, 0.2)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
             }}>
-              <Lock size={20} color="#10b981" />
+              <Lock size={20} color="#3E8E5A" />
             </div>
             <div>
-              <p style={{ fontSize: '0.95rem', fontWeight: 800, color: '#10b981', margin: 0 }}>
-                ✅ Cadastro Aprovado e Protegido
+              <p style={{ fontSize: '0.95rem', fontWeight: 800, color: '#3E8E5A', margin: 0 }}>
+                <IcCircleCheck size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Cadastro Aprovado e Protegido
               </p>
               <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '2px 0 0' }}>
                 Dados do veículo e documentos são protegidos após a homologação. Você pode navegar livremente pelas abas e editar comodidades e formas de recebimento.
@@ -674,10 +674,10 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
             onClick={() => { setShowChangeRequest(true); setChangeRequestSent(false); setChangeRequestText(''); }}
             style={{
               display: 'flex', alignItems: 'center', gap: '8px',
-              padding: '10px 18px', borderRadius: '12px',
-              background: 'rgba(16, 185, 129, 0.2)',
-              border: '1px solid rgba(16, 185, 129, 0.4)',
-              color: '#10b981', fontWeight: 700, fontSize: '0.85rem',
+              padding: '10px 18px', borderRadius: '6px',
+              background: 'rgba(62,142,90, 0.2)',
+              border: '1px solid rgba(62,142,90, 0.4)',
+              color: '#3E8E5A', fontWeight: 700, fontSize: '0.85rem',
               cursor: 'pointer', flexShrink: 0
             }}
           >
@@ -721,7 +721,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                   justifyContent: 'center',
                   gap: '6px',
                   padding: '8px 12px',
-                  borderRadius: '10px',
+                  borderRadius: '4px',
                   whiteSpace: 'nowrap',
                   flexShrink: 0,
                   flexGrow: 0,
@@ -733,8 +733,8 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
               >
                 <span style={{
                   width: '20px', height: '20px', borderRadius: '50%',
-                  background: isActive ? '#fff' : isDone ? '#10b981' : 'rgba(100, 116, 139, 0.25)',
-                  color: isActive ? '#2563eb' : isDone ? '#fff' : 'inherit',
+                  background: isActive ? '#fff' : isDone ? '#3E8E5A' : 'rgba(100, 116, 139, 0.25)',
+                  color: isActive ? '#22506B' : isDone ? '#fff' : 'inherit',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: '0.68rem', fontWeight: 800, flexShrink: 0
                 }}>
@@ -750,9 +750,9 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
       {/* MENSAGEM DE ERRO GERAL */}
       {errorMessage && (
         <div style={{
-          background: 'rgba(239, 68, 68, 0.15)',
-          border: '1px solid rgba(239, 68, 68, 0.4)',
-          borderRadius: '12px',
+          background: 'rgba(179,38,30, 0.15)',
+          border: '1px solid rgba(179,38,30, 0.4)',
+          borderRadius: '6px',
           padding: '14px 16px',
           display: 'flex',
           alignItems: 'flex-start',
@@ -798,9 +798,9 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
               alignItems: 'center',
               gap: '16px',
               padding: '14px 16px',
-              background: 'rgba(99, 102, 241, 0.08)',
-              border: '1px solid rgba(99, 102, 241, 0.25)',
-              borderRadius: '14px',
+              background: 'rgba(28,28,30, 0.08)',
+              border: '1px solid rgba(28,28,30, 0.25)',
+              borderRadius: '6px',
               marginBottom: '6px'
             }}>
               <div
@@ -809,8 +809,8 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                   width: '64px',
                   height: '64px',
                   borderRadius: '50%',
-                  background: (profilePhotoUrl || selfieUrl) ? 'transparent' : 'linear-gradient(135deg, #6366f1, #4f46e5)',
-                  border: '2px solid rgba(99, 102, 241, 0.5)',
+                  background: (profilePhotoUrl || selfieUrl) ? 'transparent' : '#1C1C1E',
+                  border: '2px solid rgba(28,28,30, 0.5)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -948,7 +948,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
             </div>
 
             <div className="info-banner-blue">
-              💡 <strong>Requisito Legal:</strong> Sua CNH deve conter a observação <em>"Exerce Atividade Remunerada" (EAR)</em> para prestação de serviços como motorista parceiro.
+              <IcLightbulb size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> <strong>Requisito Legal:</strong> Sua CNH deve conter a observação <em>"Exerce Atividade Remunerada" (EAR)</em> para prestação de serviços como motorista parceiro.
             </div>
 
             {isApproved ? (
@@ -972,7 +972,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                   className="btn-outline"
                   style={{ flex: 1, padding: '14px', fontSize: '0.9rem' }}
                 >
-                  {isSaving ? 'Salvando...' : '💾 Salvar'}
+                  {isSaving ? 'Salvando...' : 'Salvar'}
                 </button>
                 <button
                   type="submit"
@@ -1003,9 +1003,9 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
           {isApproved && (
             <div style={{
               display: 'flex', alignItems: 'center', gap: '10px',
-              padding: '12px 16px', borderRadius: '10px',
-              background: 'rgba(234, 179, 8, 0.1)', border: '1px solid rgba(234, 179, 8, 0.3)',
-              color: '#eab308', fontSize: '0.85rem', marginBottom: '16px'
+              padding: '12px 16px', borderRadius: '4px',
+              background: 'rgba(255,199,0, 0.1)', border: '1px solid rgba(255,199,0, 0.3)',
+              color: '#FFC700', fontSize: '0.85rem', marginBottom: '16px'
             }}>
               <Lock size={18} style={{ flexShrink: 0 }} />
               <span>
@@ -1031,8 +1031,8 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                       style={{ opacity: isApproved && !isSelected ? 0.5 : 1 }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontSize: '1.4rem' }}>{cat.icon}</span>
-                        {isSelected && <Check size={16} color="#2563eb" />}
+                        <AppIcon name={cat.icon} size={22} />
+                        {isSelected && <Check size={16} color="#22506B" />}
                       </div>
                       <strong>{cat.name}</strong>
                       <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', lineHeight: 1.3 }}>{cat.description}</span>
@@ -1160,7 +1160,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                   className="btn-outline"
                   style={{ flex: 1, padding: '14px', fontSize: '0.9rem' }}
                 >
-                  {isSaving ? 'Salvando...' : '💾 Salvar'}
+                  {isSaving ? 'Salvando...' : 'Salvar'}
                 </button>
                 <button
                   type="submit"
@@ -1190,7 +1190,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
 
           {isApproved && (
             <div className="info-banner-green">
-              <Sparkles size={18} color="#10b981" style={{ flexShrink: 0 }} />
+              <Sparkles size={18} color="#3E8E5A" style={{ flexShrink: 0 }} />
               <span>
                 <strong>Edição Livre:</strong> Você pode atualizar suas comodidades e apresentação a qualquer momento para personalizar seu atendimento aos passageiros.
               </span>
@@ -1213,7 +1213,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                       className={`driver-amenity-card ${isChecked ? 'checked' : ''}`}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontSize: '1.2rem' }}>{amenity.icon}</span>
+                        <AppIcon name={amenity.icon} size={20} />
                         <div>
                           <strong style={{ fontSize: '0.85rem', display: 'block' }}>{amenity.label}</strong>
                           <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>{amenity.desc}</span>
@@ -1223,7 +1223,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                         type="checkbox"
                         checked={isChecked}
                         onChange={() => {}}
-                        style={{ width: '18px', height: '18px', accentColor: '#10b981', cursor: 'pointer' }}
+                        style={{ width: '18px', height: '18px', accentColor: '#3E8E5A', cursor: 'pointer' }}
                       />
                     </div>
                   );
@@ -1250,11 +1250,11 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
 
             {amenitiesSavedNotice && (
               <div style={{
-                background: 'rgba(16, 185, 129, 0.2)',
-                border: '1px solid #10b981',
-                borderRadius: '10px',
+                background: 'rgba(62,142,90, 0.2)',
+                border: '1px solid #3E8E5A',
+                borderRadius: '4px',
                 padding: '10px 14px',
-                color: '#10b981',
+                color: '#3E8E5A',
                 fontSize: '0.85rem',
                 fontWeight: 600,
                 display: 'flex',
@@ -1280,7 +1280,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                 onClick={() => handleSaveAmenities(true)}
                 disabled={isSaving}
                 className="btn-outline"
-                style={{ flex: 1, padding: '14px', fontSize: '0.9rem', borderColor: '#10b981', color: '#10b981' }}
+                style={{ flex: 1, padding: '14px', fontSize: '0.9rem', borderColor: '#3E8E5A', color: '#3E8E5A' }}
               >
                 <Save size={16} /> {isSaving ? 'Salvando...' : 'Salvar Alterações'}
               </button>
@@ -1304,7 +1304,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
         <div className="glass-panel" style={{ padding: '24px' }}>
           <div style={{ marginBottom: '20px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <CreditCard size={22} color="#818cf8" />
+              <CreditCard size={22} color="#5E5E63" />
               <h3 className="driver-step-title" style={{ margin: 0 }}>
                 4. Formas de Recebimento & Chave Pix
               </h3>
@@ -1315,7 +1315,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
           </div>
 
           <div className="info-banner-green">
-            <Sparkles size={18} color="#10b981" style={{ flexShrink: 0 }} />
+            <Sparkles size={18} color="#3E8E5A" style={{ flexShrink: 0 }} />
             <span>
               <strong>Acesso Livre:</strong> Suas preferências de recebimento e chave Pix podem ser atualizadas a qualquer momento, mesmo após a homologação da sua conta.
             </span>
@@ -1336,7 +1336,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
               className={`driver-payment-card ${driverAcceptsCash ? 'active' : ''}`}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <span style={{ fontSize: '1.8rem' }}>💵</span>
+                <span style={{ fontSize: '1.8rem' }}><IcBanknote size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /></span>
                 <div>
                   <strong style={{ fontSize: '0.95rem', display: 'block' }}>
                     Aceito receber corridas em Dinheiro
@@ -1350,7 +1350,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                 type="checkbox"
                 checked={driverAcceptsCash}
                 onChange={() => {}}
-                style={{ width: '20px', height: '20px', accentColor: '#10b981', cursor: 'pointer' }}
+                style={{ width: '20px', height: '20px', accentColor: '#3E8E5A', cursor: 'pointer' }}
               />
             </div>
 
@@ -1368,7 +1368,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
               className={`driver-payment-card ${driverHasCardMachine ? 'active' : ''}`}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <span style={{ fontSize: '1.8rem' }}>📱</span>
+                <span style={{ fontSize: '1.8rem' }}><IcSmartphone size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /></span>
                 <div>
                   <strong style={{ fontSize: '0.95rem', display: 'block' }}>
                     Possuo maquininha própria de cartão
@@ -1382,14 +1382,14 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                 type="checkbox"
                 checked={driverHasCardMachine}
                 onChange={() => {}}
-                style={{ width: '20px', height: '20px', accentColor: '#10b981', cursor: 'pointer' }}
+                style={{ width: '20px', height: '20px', accentColor: '#3E8E5A', cursor: 'pointer' }}
               />
             </div>
 
             {/* Opção 3: Chave Pix */}
             <div className="driver-pix-card">
               <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem', fontWeight: 700, marginBottom: '8px' }}>
-                <span>🔑</span>
+                <span><IcKey size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /></span>
                 <span>Minha Chave Pix (para conferência e repasses da plataforma):</span>
               </label>
               <input
@@ -1415,11 +1415,11 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
 
             {payPrefsSavedNotice && (
               <div style={{
-                background: 'rgba(16, 185, 129, 0.2)',
-                border: '1px solid #10b981',
-                borderRadius: '10px',
+                background: 'rgba(62,142,90, 0.2)',
+                border: '1px solid #3E8E5A',
+                borderRadius: '4px',
                 padding: '10px 14px',
-                color: '#10b981',
+                color: '#3E8E5A',
                 fontSize: '0.85rem',
                 fontWeight: 600,
                 display: 'flex',
@@ -1445,7 +1445,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                 type="button"
                 onClick={() => handleSavePaymentPrefs(true)}
                 className="btn-outline"
-                style={{ flex: 1, padding: '14px', fontSize: '0.9rem', borderColor: '#10b981', color: '#10b981' }}
+                style={{ flex: 1, padding: '14px', fontSize: '0.9rem', borderColor: '#3E8E5A', color: '#3E8E5A' }}
                 disabled={isSavingPayPrefs}
               >
                 <Save size={16} /> {isSavingPayPrefs ? 'Salvando...' : 'Salvar Preferências'}
@@ -1480,9 +1480,9 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
           {isApproved && (
             <div style={{
               display: 'flex', alignItems: 'center', gap: '10px',
-              padding: '12px 16px', borderRadius: '10px',
-              background: 'rgba(234, 179, 8, 0.1)', border: '1px solid rgba(234, 179, 8, 0.3)',
-              color: '#eab308', fontSize: '0.85rem'
+              padding: '12px 16px', borderRadius: '4px',
+              background: 'rgba(255,199,0, 0.1)', border: '1px solid rgba(255,199,0, 0.3)',
+              color: '#FFC700', fontSize: '0.85rem'
             }}>
               <Lock size={18} style={{ flexShrink: 0 }} />
               <span>
@@ -1497,11 +1497,11 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
             <div className={`driver-doc-card ${cnhUrl ? 'attached' : ''}`}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <strong style={{ fontSize: '0.95rem' }}>🪪 CNH (Carteira de Habilitação)</strong>
+                  <strong style={{ fontSize: '0.95rem' }}><IcIdCard size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> CNH (Carteira de Habilitação)</strong>
                   {cnhUrl ? (
-                    <span style={{ fontSize: '0.75rem', color: '#10b981', fontWeight: 700 }}>✅ Anexada</span>
+                    <span style={{ fontSize: '0.75rem', color: '#3E8E5A', fontWeight: 700 }}><IcCircleCheck size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Anexada</span>
                   ) : (
-                    <span style={{ fontSize: '0.75rem', color: '#ef4444', fontWeight: 700 }}>* Obrigatório</span>
+                    <span style={{ fontSize: '0.75rem', color: '#B3261E', fontWeight: 700 }}>* Obrigatório</span>
                   )}
                 </div>
                 <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
@@ -1538,11 +1538,11 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
             <div className={`driver-doc-card ${crlvUrl ? 'attached' : ''}`}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <strong style={{ fontSize: '0.95rem' }}>🚗 Documento do Veículo (CRLV)</strong>
+                  <strong style={{ fontSize: '0.95rem' }}><IcCar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Documento do Veículo (CRLV)</strong>
                   {crlvUrl ? (
-                    <span style={{ fontSize: '0.75rem', color: '#10b981', fontWeight: 700 }}>✅ Anexado</span>
+                    <span style={{ fontSize: '0.75rem', color: '#3E8E5A', fontWeight: 700 }}><IcCircleCheck size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Anexado</span>
                   ) : (
-                    <span style={{ fontSize: '0.75rem', color: '#ef4444', fontWeight: 700 }}>* Obrigatório</span>
+                    <span style={{ fontSize: '0.75rem', color: '#B3261E', fontWeight: 700 }}>* Obrigatório</span>
                   )}
                 </div>
                 <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
@@ -1580,11 +1580,11 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <strong style={{ fontSize: '0.95rem' }}>🤳 Selfie de Identificação Facial</strong>
+                    <strong style={{ fontSize: '0.95rem' }}>Selfie de Identificação Facial</strong>
                     {selfieUrl ? (
-                      <span style={{ fontSize: '0.75rem', color: '#10b981', fontWeight: 700 }}>✅ Foto Pronta</span>
+                      <span style={{ fontSize: '0.75rem', color: '#3E8E5A', fontWeight: 700 }}><IcCircleCheck size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Foto Pronta</span>
                     ) : (
-                      <span style={{ fontSize: '0.75rem', color: '#ef4444', fontWeight: 700 }}>* Obrigatório</span>
+                      <span style={{ fontSize: '0.75rem', color: '#B3261E', fontWeight: 700 }}>* Obrigatório</span>
                     )}
                   </div>
                   <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
@@ -1609,7 +1609,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                       type="button"
                       onClick={startLiveCamera}
                       className="btn-outline"
-                      style={{ fontSize: '0.75rem', padding: '8px 12px', borderColor: '#6366f1', color: '#818cf8' }}
+                      style={{ fontSize: '0.75rem', padding: '8px 12px', borderColor: '#1C1C1E', color: '#5E5E63' }}
                     >
                       <Camera size={14} /> Câmera ao Vivo
                     </button>
@@ -1633,7 +1633,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
               {!isApproved && isCameraOpen && (
                 <div style={{
                   background: '#000',
-                  borderRadius: '12px',
+                  borderRadius: '6px',
                   padding: '12px',
                   display: 'flex',
                   flexDirection: 'column',
@@ -1644,7 +1644,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                     ref={videoRef}
                     autoPlay
                     playsInline
-                    style={{ width: '100%', maxWidth: '380px', borderRadius: '8px', transform: 'scaleX(-1)' }}
+                    style={{ width: '100%', maxWidth: '380px', borderRadius: '4px', transform: 'scaleX(-1)' }}
                   />
                   {cameraError && <span style={{ fontSize: '0.75rem', color: '#f87171' }}>{cameraError}</span>}
                   <div style={{ display: 'flex', gap: '10px' }}>
@@ -1722,12 +1722,12 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
             height: '64px',
             borderRadius: '50%',
             background: verificationStatus === 'approved' 
-              ? 'rgba(16, 185, 129, 0.2)' 
-              : 'rgba(245, 158, 11, 0.2)',
+              ? 'rgba(62,142,90, 0.2)' 
+              : 'rgba(185,134,0, 0.2)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: verificationStatus === 'approved' ? '#10b981' : '#f59e0b',
+            color: verificationStatus === 'approved' ? '#3E8E5A' : '#B98600',
             boxShadow: '0 8px 24px rgba(0,0,0,0.3)'
           }}>
             {verificationStatus === 'approved' ? <CheckCircle2 size={36} /> : <ShieldCheck size={36} />}
@@ -1762,7 +1762,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                 .filter(a => !AVAILABLE_AMENITIES.some(m => m.id === a))
                 .map(a => (
                   <span key={a} className="amenity-badge-tag">
-                    ✓ {a}
+                    {a}
                   </span>
                 ))}
             </div>
@@ -1822,7 +1822,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                 title="Aprovação imediata para testes e demonstração"
                 style={{ flex: 1, padding: '12px' }}
               >
-                ⚡ Homologar Agora (Aprovação Demo)
+                <IcZap size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Homologar Agora (Aprovação Demo)
               </button>
             )}
           </div>
@@ -1847,9 +1847,9 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
           padding: '20px'
         }}>
           <div style={{
-            background: 'var(--bg-card, #1e293b)',
+            background: 'var(--bg-card, #2A2A2D)',
             border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '20px',
+            borderRadius: '6px',
             maxWidth: '600px',
             width: '100%',
             maxHeight: '90vh',
@@ -1895,12 +1895,12 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                       <object
                         data={pdfSrc}
                         type="application/pdf"
-                        style={{ width: '100%', height: '65vh', border: 'none', borderRadius: '8px', background: '#fff' }}
+                        style={{ width: '100%', height: '65vh', border: 'none', borderRadius: '4px', background: '#fff' }}
                       >
                         <iframe
                           src={pdfSrc}
                           title={previewDoc.title}
-                          style={{ width: '100%', height: '65vh', border: 'none', borderRadius: '8px', background: '#fff' }}
+                          style={{ width: '100%', height: '65vh', border: 'none', borderRadius: '4px', background: '#fff' }}
                         />
                       </object>
                       <a
@@ -1917,7 +1917,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                           gap: '6px'
                         }}
                       >
-                        📥 Baixar PDF
+                        <IcDownload size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Baixar PDF
                       </a>
                     </>
                   );
@@ -1926,7 +1926,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                     <img
                       src={previewDoc.url}
                       alt={previewDoc.title}
-                      style={{ maxWidth: '100%', maxHeight: '60vh', objectFit: 'contain', borderRadius: '8px' }}
+                      style={{ maxWidth: '100%', maxHeight: '60vh', objectFit: 'contain', borderRadius: '4px' }}
                     />
                   );
                 }
@@ -1971,7 +1971,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
           <div style={{
             background: 'var(--bg-secondary)',
             border: '1px solid var(--border-subtle)',
-            borderRadius: '24px',
+            borderRadius: '8px',
             padding: '28px 24px',
             maxWidth: '500px',
             width: '100%',
@@ -1983,7 +1983,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <div>
                 <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0 }}>
-                  📝 Solicitar Alteração de Dados
+                  <IcFileText size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Solicitar Alteração de Dados
                 </h3>
                 <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
                   Informe quais dados precisam ser alterados. O administrador irá avaliar e atualizar seu cadastro.
@@ -2000,14 +2000,14 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
 
             {changeRequestSent ? (
               <div style={{
-                background: 'rgba(16, 185, 129, 0.12)',
-                border: '1px solid rgba(16, 185, 129, 0.3)',
-                borderRadius: '14px',
+                background: 'rgba(62,142,90, 0.12)',
+                border: '1px solid rgba(62,142,90, 0.3)',
+                borderRadius: '6px',
                 padding: '20px',
                 textAlign: 'center'
               }}>
-                <CheckCircle2 size={36} color="#10b981" style={{ margin: '0 auto 12px' }} />
-                <p style={{ fontWeight: 700, color: '#10b981', margin: 0 }}>Solicitação enviada!</p>
+                <CheckCircle2 size={36} color="#3E8E5A" style={{ margin: '0 auto 12px' }} />
+                <p style={{ fontWeight: 700, color: '#3E8E5A', margin: 0 }}>Solicitação enviada!</p>
                 <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '6px' }}>
                   O administrador foi notificado e entrará em contato em breve.
                 </p>
@@ -2031,7 +2031,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
                     minHeight: '130px',
                     background: 'var(--bg-primary)',
                     border: '1px solid var(--border-subtle)',
-                    borderRadius: '12px',
+                    borderRadius: '6px',
                     padding: '12px',
                     color: 'var(--text-primary)',
                     fontSize: '0.875rem',

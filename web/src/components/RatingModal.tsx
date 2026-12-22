@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Star, ShieldAlert, CheckCircle2, MessageSquare, Heart, ThumbsUp, AlertCircle } from 'lucide-react';
+import { Star, ShieldAlert, CheckCircle2, MessageSquare, Heart, ThumbsUp, AlertCircle, Check as IcCheck, Star as IcStar } from 'lucide-react';
 import { dbSubmitRating, type DbRide } from '../services/dbService';
 import { triggerHaptic } from '../utils/haptics';
 
@@ -29,12 +29,12 @@ export function RatingModal({
   const [wantsToFavorite, setWantsToFavorite] = useState<boolean>(false);
 
   const positiveChips = [
-    '🚗 Carro Super Limpo',
-    '💬 Ótima Conversa',
-    '🛡️ Direção Segura',
+    'Carro Super Limpo',
+    'Ótima Conversa',
+    'Direção Segura',
     '⏱️ Pontualidade 100%',
-    '❄️ Clima Perfeito',
-    '🎶 Música Agradável'
+    'Clima Perfeito',
+    'Música Agradável'
   ];
 
   const negativeChips = [
@@ -120,7 +120,7 @@ export function RatingModal({
         position: 'fixed',
         inset: 0,
         zIndex: 999999,
-        background: 'rgba(3, 7, 18, 0.88)',
+        background: 'rgba(28,28,30, 0.88)',
         backdropFilter: 'blur(12px)',
         display: 'flex',
         alignItems: 'center',
@@ -133,11 +133,11 @@ export function RatingModal({
         style={{
           width: '100%',
           maxWidth: '460px',
-          background: 'linear-gradient(145deg, #0b1120 0%, #171d33 100%)',
-          border: '1.5px solid rgba(99, 102, 241, 0.4)',
-          borderRadius: '24px',
+          background: '#0b1120',
+          border: '1.5px solid rgba(28,28,30, 0.4)',
+          borderRadius: '8px',
           padding: '28px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(99, 102, 241, 0.25)',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(28,28,30, 0.25)',
           position: 'relative'
         }}
       >
@@ -146,17 +146,17 @@ export function RatingModal({
             style={{
               width: '60px',
               height: '60px',
-              borderRadius: '20px',
-              background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(99, 102, 241, 0.25))',
-              border: '1px solid rgba(245, 158, 11, 0.4)',
+              borderRadius: '6px',
+              background: 'rgba(185,134,0, 0.25)',
+              border: '1px solid rgba(185,134,0, 0.4)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 12px',
-              color: '#f59e0b'
+              color: '#B98600'
             }}
           >
-            <Star size={32} fill="#f59e0b" />
+            <Star size={32} fill="#B98600" />
           </div>
 
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', margin: 0 }}>
@@ -170,14 +170,14 @@ export function RatingModal({
               display: 'inline-block',
               marginTop: '8px',
               padding: '4px 12px',
-              borderRadius: '20px',
+              borderRadius: '6px',
               background: 'rgba(255, 255, 255, 0.05)',
               fontSize: '0.8rem',
-              color: '#a5b4fc',
+              color: '#9A9A9F',
               border: '1px solid rgba(255, 255, 255, 0.1)'
             }}
           >
-            {isClient ? '🚗 Motorista: ' : '👤 Passageiro: '} <strong>{targetUserName}</strong>
+            {isClient ? 'Motorista: ' : 'Passageiro: '} <strong>{targetUserName}</strong>
           </div>
         </div>
 
@@ -205,8 +205,8 @@ export function RatingModal({
                 >
                   <Star
                     size={38}
-                    fill={active ? '#f59e0b' : 'none'}
-                    color={active ? '#f59e0b' : 'rgba(255, 255, 255, 0.25)'}
+                    fill={active ? '#B98600' : 'none'}
+                    color={active ? '#B98600' : 'rgba(255, 255, 255, 0.25)'}
                     style={{ transition: 'all 0.2s ease' }}
                   />
                 </button>
@@ -215,11 +215,11 @@ export function RatingModal({
           </div>
 
           <div style={{ textAlign: 'center', fontSize: '0.85rem', fontWeight: 700 }}>
-            {score === 5 && <span style={{ color: '#10b981' }}>⭐ Excelente! Superou as expectativas</span>}
-            {score === 4 && <span style={{ color: '#38bdf8' }}>⭐ Muito bom! Atendimento de qualidade</span>}
-            {score === 3 && <span style={{ color: '#f59e0b' }}>⭐ Regular (Justificativa obrigatória)</span>}
-            {score === 2 && <span style={{ color: '#fb923c' }}>⭐ Ruim (Justificativa obrigatória)</span>}
-            {score === 1 && <span style={{ color: '#ef4444' }}>⭐ Péssimo (A equipe avaliará o caso)</span>}
+            {score === 5 && <span style={{ color: '#3E8E5A' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Excelente! Superou as expectativas</span>}
+            {score === 4 && <span style={{ color: '#7FAAC0' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Muito bom! Atendimento de qualidade</span>}
+            {score === 3 && <span style={{ color: '#B98600' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Regular (Justificativa obrigatória)</span>}
+            {score === 2 && <span style={{ color: '#fb923c' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Ruim (Justificativa obrigatória)</span>}
+            {score === 1 && <span style={{ color: '#B3261E' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Péssimo (A equipe avaliará o caso)</span>}
           </div>
 
           {/* Chips Interativos de Elogios e Motivos Rápidos */}
@@ -231,7 +231,7 @@ export function RatingModal({
                 gap: '6px',
                 fontSize: '0.78rem',
                 fontWeight: 600,
-                color: score >= 4 ? '#34d399' : '#fca5a5',
+                color: score >= 4 ? '#6DB889' : '#fca5a5',
                 marginBottom: '8px'
               }}
             >
@@ -260,22 +260,22 @@ export function RatingModal({
                       fontSize: '0.76rem',
                       fontWeight: isSelected ? 700 : 500,
                       padding: '6px 12px',
-                      borderRadius: '999px',
+                      borderRadius: '8px',
                       border: isSelected
                         ? score >= 4
-                          ? '1px solid #10b981'
-                          : '1px solid #ef4444'
+                          ? '1px solid #3E8E5A'
+                          : '1px solid #B3261E'
                         : '1px solid rgba(255, 255, 255, 0.12)',
                       background: isSelected
                         ? score >= 4
-                          ? 'rgba(16, 185, 129, 0.22)'
-                          : 'rgba(239, 68, 68, 0.22)'
+                          ? 'rgba(62,142,90, 0.22)'
+                          : 'rgba(179,38,30, 0.22)'
                         : 'rgba(255, 255, 255, 0.05)',
                       color: isSelected
                         ? score >= 4
-                          ? '#6ee7b7'
+                          ? '#A9D7BC'
                           : '#fca5a5'
-                        : 'var(--text-secondary, #94a3b8)',
+                        : 'var(--text-secondary, #9A9A9F)',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
                       display: 'inline-flex',
@@ -283,7 +283,7 @@ export function RatingModal({
                       gap: '5px'
                     }}
                   >
-                    {isSelected && <span>✓</span>}
+                    {isSelected && <span><IcCheck size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /></span>}
                     <span>{chip}</span>
                   </button>
                 );
@@ -326,8 +326,8 @@ export function RatingModal({
                 resize: 'none',
                 fontSize: '0.85rem',
                 padding: '10px 12px',
-                borderRadius: '12px',
-                borderColor: score <= 3 && !comment.trim() ? '#f59e0b' : undefined
+                borderRadius: '6px',
+                borderColor: score <= 3 && !comment.trim() ? '#B98600' : undefined
               }}
             />
           </div>
@@ -337,9 +337,9 @@ export function RatingModal({
             <div
               style={{
                 padding: '10px 14px',
-                borderRadius: '12px',
-                background: isFavorite ? 'rgba(239, 68, 68, 0.08)' : 'rgba(255, 255, 255, 0.04)',
-                border: isFavorite ? '1px solid rgba(239, 68, 68, 0.3)' : '1px solid rgba(255, 255, 255, 0.08)',
+                borderRadius: '6px',
+                background: isFavorite ? 'rgba(179,38,30, 0.08)' : 'rgba(255, 255, 255, 0.04)',
+                border: isFavorite ? '1px solid rgba(179,38,30, 0.3)' : '1px solid rgba(255, 255, 255, 0.08)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
@@ -354,7 +354,7 @@ export function RatingModal({
             >
               {isFavorite ? (
                 <>
-                  <Heart size={20} fill="#ef4444" color="#ef4444" style={{ flexShrink: 0 }} />
+                  <Heart size={20} fill="#B3261E" color="#B3261E" style={{ flexShrink: 0 }} />
                   <div style={{ fontSize: '0.82rem', color: '#fca5a5', lineHeight: 1.3 }}>
                     <strong>Motorista Favorito!</strong> Este parceiro já está na sua lista prioritária.
                   </div>
@@ -366,7 +366,7 @@ export function RatingModal({
                     id="favorite-driver-check"
                     checked={wantsToFavorite}
                     onChange={(e) => setWantsToFavorite(e.target.checked)}
-                    style={{ width: '18px', height: '18px', accentColor: '#ef4444', cursor: 'pointer' }}
+                    style={{ width: '18px', height: '18px', accentColor: '#B3261E', cursor: 'pointer' }}
                   />
                   <label
                     htmlFor="favorite-driver-check"
@@ -377,8 +377,8 @@ export function RatingModal({
                       lineHeight: 1.3
                     }}
                   >
-                    <span style={{ fontWeight: 700, color: wantsToFavorite ? '#f87171' : '#e2e8f0' }}>
-                      ⭐ Adicionar aos meus Motoristas Favoritos
+                    <span style={{ fontWeight: 700, color: wantsToFavorite ? '#f87171' : '#E4E3DE' }}>
+                      <IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Adicionar aos meus Motoristas Favoritos
                     </span>
                     <br />
                     Ele terá prioridade na busca das suas próximas corridas!
@@ -395,9 +395,9 @@ export function RatingModal({
                 alignItems: 'center',
                 gap: '8px',
                 padding: '10px 12px',
-                borderRadius: '10px',
-                background: 'rgba(239, 68, 68, 0.15)',
-                border: '1px solid rgba(239, 68, 68, 0.35)',
+                borderRadius: '4px',
+                background: 'rgba(179,38,30, 0.15)',
+                border: '1px solid rgba(179,38,30, 0.35)',
                 color: '#fca5a5',
                 fontSize: '0.78rem'
               }}
@@ -416,7 +416,7 @@ export function RatingModal({
               padding: '14px',
               fontSize: '0.95rem',
               fontWeight: 800,
-              background: 'linear-gradient(135deg, #10b981, #059669)',
+              background: '#3E8E5A',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

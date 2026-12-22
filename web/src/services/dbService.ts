@@ -2068,7 +2068,7 @@ export const dbGetDriverPublicProfile = async (
     currentLng: driver.currentLng,
     bio: driver.bio || 'Motorista executivo dedicado a viagens confortáveis, pontuais e seguras.',
     languages: driver.languages || ['Português (Nativo)', 'Inglês (Básico)'],
-    amenities: driver.amenities || ['❄️ Ar-condicionado', '📶 Wi-Fi 5G', '🔌 Carregador USB-C', '🍬 Água mineral'],
+    amenities: driver.amenities || ['Ar-condicionado', 'Wi-Fi 5G', 'Carregador USB-C', 'Água mineral'],
     memberSince: driver.memberSince || 'Membro desde 2025',
     isFavorite
   };
@@ -2106,7 +2106,7 @@ export const dbGetFavoriteDrivers = async (clientId: string): Promise<DriverPubl
         currentLng: driver.currentLng,
         bio: driver.bio || 'Motorista executivo experiente focado em conforto e segurança.',
         languages: driver.languages || ['Português (Nativo)'],
-        amenities: driver.amenities || ['❄️ Ar-condicionado', '🔌 Carregador', '🍬 Água'],
+        amenities: driver.amenities || ['Ar-condicionado', 'Carregador', 'Água'],
         memberSince: driver.memberSince || 'Membro desde 2025',
         isFavorite: true
       });

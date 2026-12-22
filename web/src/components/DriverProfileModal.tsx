@@ -49,7 +49,7 @@ export function DriverProfileModal({
       left: 0,
       right: 0,
       bottom: 0,
-      background: 'rgba(5, 8, 16, 0.85)',
+      background: 'rgba(28,28,30, 0.85)',
       backdropFilter: 'blur(16px)',
       display: 'flex',
       alignItems: 'center',
@@ -64,18 +64,18 @@ export function DriverProfileModal({
           maxWidth: '520px',
           maxHeight: '90vh',
           overflowY: 'auto',
-          borderRadius: '24px',
+          borderRadius: '8px',
           padding: '0',
-          background: isLight ? '#ffffff' : '#0f172a',
-          color: isLight ? '#0f172a' : '#f8fafc',
-          border: isLight ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.12)',
+          background: isLight ? '#ffffff' : '#1C1C1E',
+          color: isLight ? '#1C1C1E' : '#FAF9F4',
+          border: isLight ? '1px solid #E4E3DE' : '1px solid rgba(255, 255, 255, 0.12)',
           boxShadow: isLight ? '0 25px 50px -12px rgba(0, 0, 0, 0.25)' : '0 25px 50px -12px rgba(0, 0, 0, 0.7)'
         }}
       >
         {/* Banner Superior & Ações (Favoritar e Fechar) */}
         <div style={{
           position: 'relative',
-          background: 'linear-gradient(135deg, #4f46e5 0%, #059669 100%)',
+          background: '#1C1C1E',
           padding: '20px 24px 45px 24px',
           borderTopLeftRadius: '24px',
           borderTopRightRadius: '24px',
@@ -89,13 +89,13 @@ export function DriverProfileModal({
             background: 'rgba(0, 0, 0, 0.3)',
             color: '#ffffff',
             padding: '4px 12px',
-            borderRadius: '20px',
+            borderRadius: '6px',
             border: '1px solid rgba(255, 255, 255, 0.3)',
             display: 'inline-flex',
             alignItems: 'center',
             gap: '5px'
           }}>
-            <ShieldCheck size={14} color="#34d399" />
+            <ShieldCheck size={14} color="#6DB889" />
             <span>MOTORISTA CREDENCIADO</span>
           </span>
 
@@ -106,7 +106,7 @@ export function DriverProfileModal({
               disabled={isFavoriting}
               title={isFav ? 'Remover dos favoritos' : 'Favoritar este motorista'}
               style={{
-                background: isFav ? 'rgba(239, 68, 68, 0.85)' : 'rgba(0, 0, 0, 0.3)',
+                background: isFav ? 'rgba(179,38,30, 0.85)' : 'rgba(0, 0, 0, 0.3)',
                 border: '1px solid rgba(255, 255, 255, 0.25)',
                 color: '#fff',
                 width: '36px',
@@ -157,9 +157,9 @@ export function DriverProfileModal({
             <div style={{
               width: '72px',
               height: '72px',
-              borderRadius: '18px',
-              background: '#0f172a',
-              border: isLight ? '2px solid #e2e8f0' : '2px solid rgba(255, 255, 255, 0.15)',
+              borderRadius: '6px',
+              background: '#1C1C1E',
+              border: isLight ? '2px solid #E4E3DE' : '2px solid rgba(255, 255, 255, 0.15)',
               boxShadow: '0 6px 16px rgba(0, 0, 0, 0.2)',
               overflow: 'hidden',
               display: 'flex',
@@ -178,7 +178,7 @@ export function DriverProfileModal({
                   title="Clique para ampliar"
                 />
               ) : (
-                '🚗'
+                ''
               )}
             </div>
 
@@ -188,17 +188,17 @@ export function DriverProfileModal({
                   fontSize: '1.05rem',
                   fontWeight: 800,
                   margin: 0,
-                  color: isLight ? '#0f172a' : '#ffffff',
+                  color: isLight ? '#1C1C1E' : '#ffffff',
                   whiteSpace: 'nowrap'
                 }}>
                   {driver.displayName ? driver.displayName.trim().split(/\s+/).slice(0, 2).join(' ') : 'Motorista'}
                 </h3>
-                <CheckCircle2 size={16} color="#10b981" style={{ flexShrink: 0 }} />
+                <CheckCircle2 size={16} color="#3E8E5A" style={{ flexShrink: 0 }} />
               </div>
 
               <p style={{
                 fontSize: '0.78rem',
-                color: isLight ? '#64748b' : '#94a3b8',
+                color: isLight ? '#77777C' : '#9A9A9F',
                 margin: '2px 0 5px',
                 fontWeight: 500
               }}>
@@ -206,12 +206,12 @@ export function DriverProfileModal({
               </p>
               
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.78rem' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '3px', color: '#f59e0b', fontWeight: 800 }}>
-                  <Star size={14} fill="#f59e0b" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '3px', color: '#B98600', fontWeight: 800 }}>
+                  <Star size={14} fill="#B98600" />
                   <span>{driver.rating ? Number(driver.rating).toFixed(1) : '5.0'}</span>
                 </div>
-                <span style={{ color: isLight ? '#cbd5e1' : '#475569' }}>•</span>
-                <span style={{ color: isLight ? '#475569' : '#cbd5e1' }}>
+                <span style={{ color: isLight ? '#D4D3CE' : '#5E5E63' }}>•</span>
+                <span style={{ color: isLight ? '#5E5E63' : '#D4D3CE' }}>
                   <strong>{driver.totalRides || 0}</strong> corridas
                 </span>
               </div>
@@ -221,14 +221,14 @@ export function DriverProfileModal({
           {/* Bio do Motorista (Contraste adaptativo garantido) */}
           {driver.bio && (
             <div style={{
-              background: isLight ? '#f8fafc' : 'rgba(255, 255, 255, 0.04)',
-              borderRadius: '14px',
+              background: isLight ? '#FAF9F4' : 'rgba(255, 255, 255, 0.04)',
+              borderRadius: '6px',
               padding: '12px 16px',
               fontSize: '0.85rem',
-              color: isLight ? '#334155' : '#e2e8f0',
+              color: isLight ? '#444449' : '#E4E3DE',
               lineHeight: '1.5',
               marginBottom: '18px',
-              border: isLight ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.08)',
+              border: isLight ? '1px solid #E4E3DE' : '1px solid rgba(255, 255, 255, 0.08)',
               fontStyle: 'italic'
             }}>
               "{driver.bio}"
@@ -237,17 +237,17 @@ export function DriverProfileModal({
 
           {/* Ficha do Veículo */}
           <div style={{
-            background: isLight ? '#f8fafc' : 'rgba(15, 23, 42, 0.6)',
-            borderRadius: '16px',
+            background: isLight ? '#FAF9F4' : 'rgba(28,28,30, 0.6)',
+            borderRadius: '6px',
             padding: '16px',
-            border: isLight ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.08)',
+            border: isLight ? '1px solid #E4E3DE' : '1px solid rgba(255, 255, 255, 0.08)',
             marginBottom: '18px'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
               <h4 style={{
                 fontSize: '0.82rem',
                 textTransform: 'uppercase',
-                color: isLight ? '#475569' : '#94a3b8',
+                color: isLight ? '#5E5E63' : '#9A9A9F',
                 letterSpacing: '0.05em',
                 fontWeight: 800,
                 margin: 0,
@@ -255,15 +255,15 @@ export function DriverProfileModal({
                 alignItems: 'center',
                 gap: '6px'
               }}>
-                <Car size={15} color="#6366f1" /> Detalhes do Veículo
+                <Car size={15} color="#1C1C1E" /> Detalhes do Veículo
               </h4>
               {driver.vehicleCategory && (
                 <span style={{
                   fontSize: '0.75rem',
                   padding: '3px 10px',
-                  borderRadius: '8px',
-                  background: isLight ? '#e0e7ff' : 'rgba(99, 102, 241, 0.2)',
-                  color: isLight ? '#3730a3' : '#a5b4fc',
+                  borderRadius: '4px',
+                  background: isLight ? '#e0e7ff' : 'rgba(28,28,30, 0.2)',
+                  color: isLight ? '#3730a3' : '#9A9A9F',
                   fontWeight: 700,
                   textTransform: 'capitalize'
                 }}>
@@ -274,30 +274,30 @@ export function DriverProfileModal({
             
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
               <div>
-                <span style={{ fontSize: '0.72rem', color: isLight ? '#64748b' : '#94a3b8', display: 'block', marginBottom: '2px' }}>Modelo</span>
-                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: isLight ? '#0f172a' : '#ffffff' }}>
+                <span style={{ fontSize: '0.72rem', color: isLight ? '#77777C' : '#9A9A9F', display: 'block', marginBottom: '2px' }}>Modelo</span>
+                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: isLight ? '#1C1C1E' : '#ffffff' }}>
                   {driver.vehicleBrand} {driver.vehicleModel}
                 </div>
               </div>
 
               <div>
-                <span style={{ fontSize: '0.72rem', color: isLight ? '#64748b' : '#94a3b8', display: 'block', marginBottom: '2px' }}>Ano / Cor</span>
-                <div style={{ fontSize: '0.9rem', fontWeight: 600, color: isLight ? '#1e293b' : '#e2e8f0' }}>
+                <span style={{ fontSize: '0.72rem', color: isLight ? '#77777C' : '#9A9A9F', display: 'block', marginBottom: '2px' }}>Ano / Cor</span>
+                <div style={{ fontSize: '0.9rem', fontWeight: 600, color: isLight ? '#2A2A2D' : '#E4E3DE' }}>
                   {driver.vehicleYear} • {driver.vehicleColor}
                 </div>
               </div>
 
               <div>
-                <span style={{ fontSize: '0.72rem', color: isLight ? '#64748b' : '#94a3b8', display: 'block', marginBottom: '2px' }}>Placa</span>
-                <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#10b981' }}>
+                <span style={{ fontSize: '0.72rem', color: isLight ? '#77777C' : '#9A9A9F', display: 'block', marginBottom: '2px' }}>Placa</span>
+                <div style={{ fontSize: '0.9rem', fontWeight: 800, color: '#3E8E5A' }}>
                   {driver.vehiclePlate}
                 </div>
               </div>
 
               <div>
-                <span style={{ fontSize: '0.72rem', color: isLight ? '#64748b' : '#94a3b8', display: 'block', marginBottom: '2px' }}>Status GPS</span>
-                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: driver.isOnline ? '#10b981' : (isLight ? '#64748b' : '#94a3b8') }}>
-                  {driver.isOnline ? '🟢 Online no Radar' : '⚪ Offline no momento'}
+                <span style={{ fontSize: '0.72rem', color: isLight ? '#77777C' : '#9A9A9F', display: 'block', marginBottom: '2px' }}>Status GPS</span>
+                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: driver.isOnline ? '#3E8E5A' : (isLight ? '#77777C' : '#9A9A9F') }}>
+                  {driver.isOnline ? 'Online no Radar' : 'Offline no momento'}
                 </div>
               </div>
             </div>
@@ -309,7 +309,7 @@ export function DriverProfileModal({
               <h4 style={{
                 fontSize: '0.82rem',
                 textTransform: 'uppercase',
-                color: isLight ? '#475569' : '#94a3b8',
+                color: isLight ? '#5E5E63' : '#9A9A9F',
                 letterSpacing: '0.05em',
                 fontWeight: 800,
                 margin: '0 0 10px 0',
@@ -317,7 +317,7 @@ export function DriverProfileModal({
                 alignItems: 'center',
                 gap: '6px'
               }}>
-                <Sparkles size={14} color="#f59e0b" /> Comodidades e Diferenciais
+                <Sparkles size={14} color="#B98600" /> Comodidades e Diferenciais
               </h4>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -325,13 +325,13 @@ export function DriverProfileModal({
                   <span 
                     key={idx}
                     style={{
-                      background: isLight ? '#f1f5f9' : 'rgba(255, 255, 255, 0.05)',
-                      border: isLight ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.1)',
-                      borderRadius: '10px',
+                      background: isLight ? '#F1F0EB' : 'rgba(255, 255, 255, 0.05)',
+                      border: isLight ? '1px solid #E4E3DE' : '1px solid rgba(255, 255, 255, 0.1)',
+                      borderRadius: '4px',
                       padding: '6px 12px',
                       fontSize: '0.75rem',
                       fontWeight: 600,
-                      color: isLight ? '#1e293b' : '#e2e8f0'
+                      color: isLight ? '#2A2A2D' : '#E4E3DE'
                     }}
                   >
                     {item}
@@ -346,14 +346,14 @@ export function DriverProfileModal({
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
-            background: isLight ? '#ecfdf5' : 'rgba(16, 185, 129, 0.08)',
-            border: isLight ? '1px solid #a7f3d0' : '1px solid rgba(16, 185, 129, 0.25)',
-            borderRadius: '14px',
+            background: isLight ? '#EFF7EF' : 'rgba(62,142,90, 0.08)',
+            border: isLight ? '1px solid #DBEDDB' : '1px solid rgba(62,142,90, 0.25)',
+            borderRadius: '6px',
             padding: '12px 14px',
             marginBottom: '20px'
           }}>
-            <UserCheck size={24} color="#059669" style={{ flexShrink: 0 }} />
-            <div style={{ fontSize: '0.78rem', color: isLight ? '#065f46' : '#a7f3d0', lineHeight: 1.4 }}>
+            <UserCheck size={24} color="#2F5D3F" style={{ flexShrink: 0 }} />
+            <div style={{ fontSize: '0.78rem', color: isLight ? '#2F5D3F' : '#DBEDDB', lineHeight: 1.4 }}>
               Documentação e antecedentes rigorosamente verificados pela equipe de segurança <strong>DriveHora</strong>.
             </div>
           </div>
@@ -371,12 +371,12 @@ export function DriverProfileModal({
                 padding: '14px',
                 fontSize: '0.95rem',
                 fontWeight: 800,
-                borderRadius: '14px',
+                borderRadius: '6px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                boxShadow: '0 8px 25px rgba(99, 102, 241, 0.4)'
+                boxShadow: '0 8px 25px rgba(28,28,30, 0.4)'
               }}
             >
               <Car size={18} />
@@ -428,7 +428,7 @@ export function DriverProfileModal({
               maxWidth: '90vw',
               maxHeight: '85vh',
               objectFit: 'contain',
-              borderRadius: '12px',
+              borderRadius: '6px',
               boxShadow: '0 20px 60px rgba(0,0,0,0.6)',
               transform: `scale(${zoomScale})`,
               transition: 'transform 0.3s ease',
@@ -441,7 +441,7 @@ export function DriverProfileModal({
             left: '50%',
             transform: 'translateX(-50%)',
             background: 'rgba(0,0,0,0.6)',
-            borderRadius: '20px',
+            borderRadius: '6px',
             padding: '6px 16px',
             fontSize: '0.8rem',
             color: '#fff',

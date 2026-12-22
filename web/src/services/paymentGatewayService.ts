@@ -372,11 +372,11 @@ export async function processCreditCardPayment(params: {
 export function getGatewayDisplayName(gw: PaymentGatewayType): string {
   switch (gw) {
     case 'asaas':
-      return 'Asaas 🔵';
+      return 'Asaas';
     case 'mercadopago':
-      return 'Mercado Pago 🔷';
+      return 'Mercado Pago';
     case 'stripe':
-      return 'Stripe 🟣';
+      return 'Stripe';
     default:
       return gw;
   }

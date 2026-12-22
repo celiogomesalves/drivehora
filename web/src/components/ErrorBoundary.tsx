@@ -48,24 +48,24 @@ export class ErrorBoundary extends Component<Props, State> {
           <div style={{
             maxWidth: '500px',
             width: '100%',
-            background: 'rgba(15, 23, 42, 0.95)',
-            border: '1px solid rgba(239, 68, 68, 0.4)',
-            borderRadius: '20px',
+            background: 'rgba(28,28,30, 0.95)',
+            border: '1px solid rgba(179,38,30, 0.4)',
+            borderRadius: '6px',
             padding: '32px 24px',
             textAlign: 'center',
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(239, 68, 68, 0.2)'
+            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(179,38,30, 0.2)'
           }}>
             <div style={{
               width: '56px',
               height: '56px',
               borderRadius: '50%',
-              background: 'rgba(239, 68, 68, 0.15)',
-              border: '1px solid rgba(239, 68, 68, 0.3)',
+              background: 'rgba(179,38,30, 0.15)',
+              border: '1px solid rgba(179,38,30, 0.3)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 16px',
-              color: '#ef4444'
+              color: '#B3261E'
             }}>
               <AlertTriangle size={28} />
             </div>
@@ -74,7 +74,7 @@ export class ErrorBoundary extends Component<Props, State> {
               {this.props.fallbackTitle || 'Algo inesperado aconteceu'}
             </h3>
 
-            <p style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '20px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '0.85rem', color: '#9A9A9F', marginBottom: '20px', lineHeight: 1.5 }}>
               Ocorreu um erro ao processar a exibição da tela. Seus dados estão seguros no sistema.
             </p>
 
@@ -82,7 +82,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <div style={{
                 background: 'rgba(0, 0, 0, 0.5)',
                 border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '10px',
+                borderRadius: '4px',
                 padding: '10px',
                 fontSize: '0.75rem',
                 color: '#fca5a5',

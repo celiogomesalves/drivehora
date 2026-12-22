@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AlertTriangle, X, ShieldAlert, Car, DollarSign, Package, AlertCircle, CheckCircle2, UserX, MapPin, Users } from 'lucide-react';
+import { AlertTriangle, X, ShieldAlert, Car, DollarSign, Package, AlertCircle, CheckCircle2, UserX, MapPin, Users, ShieldCheck as IcShieldCheck } from 'lucide-react';
 import type { UserProfile } from '../types/auth';
 import { dbCreateRideReport, type RideReport, type DbRide } from '../services/dbService';
 
@@ -19,35 +19,35 @@ const CLIENT_ISSUE_CATEGORIES = [
     label: 'Esqueci um objeto no veículo',
     desc: 'Celular, carteira, documentos, chaves ou outros pertences esquecidos no carro.',
     icon: Package,
-    color: '#38bdf8'
+    color: '#7FAAC0'
   },
   {
     id: 'safety',
     label: 'Segurança ou Direção Imprudente',
     desc: 'Excesso de velocidade, celular ao volante, manobras arriscadas ou desrespeito ao trânsito.',
     icon: ShieldAlert,
-    color: '#ef4444'
+    color: '#B3261E'
   },
   {
     id: 'driver_behavior',
     label: 'Conduta ou Comportamento Inadequado',
     desc: 'Falta de cordialidade, grosseria, conduta inapropriada ou atitude desrespeitosa.',
     icon: UserX,
-    color: '#f59e0b'
+    color: '#B98600'
   },
   {
     id: 'vehicle_condition',
     label: 'Problema com o Veículo ou Comodidades',
     desc: 'Veículo/placa diferente do aplicativo, falta de limpeza, ar-condicionado ou acessibilidade recusada.',
     icon: Car,
-    color: '#a855f7'
+    color: '#1C1C1E'
   },
   {
     id: 'route_billing',
     label: 'Divergência de Horas ou Cobrança',
     desc: 'Cobrança indevida, discordância sobre o tempo contratado ou rota divergente.',
     icon: DollarSign,
-    color: '#10b981'
+    color: '#3E8E5A'
   },
   {
     id: 'cancellation_issue',
@@ -61,7 +61,7 @@ const CLIENT_ISSUE_CATEGORIES = [
     label: 'Outro Problema',
     desc: 'Qualquer outra situação não listada acima que demande intervenção da moderação.',
     icon: AlertTriangle,
-    color: '#94a3b8'
+    color: '#9A9A9F'
   }
 ] as const;
 
@@ -72,14 +72,14 @@ const DRIVER_ISSUE_CATEGORIES = [
     label: 'Passageiro não compareceu (No-Show)',
     desc: 'Aguardei no ponto de embarque após o tempo regulamentar e o passageiro não compareceu nem atendeu.',
     icon: UserX,
-    color: '#ef4444'
+    color: '#B3261E'
   },
   {
     id: 'passenger_misconduct',
     label: 'Conduta ou Agressividade do Passageiro',
     desc: 'Desrespeito verbal, agressividade, desacato ou passageiro alterado/embriagado.',
     icon: ShieldAlert,
-    color: '#f59e0b'
+    color: '#B98600'
   },
   {
     id: 'vehicle_damage_dirt',
@@ -93,21 +93,21 @@ const DRIVER_ISSUE_CATEGORIES = [
     label: 'Encontrei um objeto esquecido no carro',
     desc: 'Localizei um celular, bolsa, carteira ou documento deixado para trás e desejo registrar a devolução.',
     icon: Package,
-    color: '#38bdf8'
+    color: '#7FAAC0'
   },
   {
     id: 'payment_fraud',
     label: 'Problema no Pagamento / Recusa de Pagar',
     desc: 'Passageiro se recusou a pagar o valor em dinheiro, exigiu desconto indevido ou tentou fraude.',
     icon: DollarSign,
-    color: '#10b981'
+    color: '#3E8E5A'
   },
   {
     id: 'excess_passengers_luggage',
     label: 'Excesso de Passageiros ou Bagagem Imprópria',
     desc: 'Tentativa de embarcar mais pessoas que a lotação legal ou bagagens perigosas/incompatíveis.',
     icon: Users,
-    color: '#a855f7'
+    color: '#1C1C1E'
   },
   {
     id: 'dangerous_area_route',
@@ -121,7 +121,7 @@ const DRIVER_ISSUE_CATEGORIES = [
     label: 'Outra Ocorrência Operacional',
     desc: 'Qualquer outro incidente durante a prestação do serviço que necessite de suporte.',
     icon: AlertTriangle,
-    color: '#94a3b8'
+    color: '#9A9A9F'
   }
 ] as const;
 
@@ -207,14 +207,14 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
         maxHeight: '92vh',
         overflowY: 'auto',
         padding: '24px',
-        borderRadius: '20px',
+        borderRadius: '6px',
         boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)'
       }}>
         {/* Cabeçalho */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
           <div>
             <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <AlertTriangle size={20} color="#ef4444" />
+              <AlertTriangle size={20} color="#B3261E" />
               <span>{isDriver ? 'Reportar Ocorrência (Motorista)' : 'Reportar Problema com a Corrida'}</span>
             </h3>
             <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '3px' }}>
@@ -247,19 +247,19 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
 
         {submittedSuccess ? (
           <div style={{ textAlign: 'center', padding: '36px 16px' }}>
-            <CheckCircle2 size={56} color="#10b981" style={{ margin: '0 auto 16px' }} />
+            <CheckCircle2 size={56} color="#3E8E5A" style={{ margin: '0 auto 16px' }} />
             <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fff' }}>Relato Enviado com Sucesso!</h4>
-            <p style={{ fontSize: '0.85rem', color: '#cbd5e1', marginTop: '8px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '0.85rem', color: '#D4D3CE', marginTop: '8px', lineHeight: 1.5 }}>
               Nossa equipe de moderação e suporte já recebeu os dados desta ocorrência e analisará o caso com prioridade.
             </p>
             <div style={{
               marginTop: '16px',
               padding: '10px 16px',
-              borderRadius: '10px',
-              background: 'rgba(16, 185, 129, 0.1)',
-              border: '1px solid rgba(16, 185, 129, 0.3)',
+              borderRadius: '4px',
+              background: 'rgba(62,142,90, 0.1)',
+              border: '1px solid rgba(62,142,90, 0.3)',
               fontSize: '0.78rem',
-              color: '#6ee7b7'
+              color: '#A9D7BC'
             }}>
               Protocolo registrado no Painel de Moderação.
             </div>
@@ -267,7 +267,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
         ) : (
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div>
-              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#e2e8f0', display: 'block', marginBottom: '8px' }}>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#E4E3DE', display: 'block', marginBottom: '8px' }}>
                 {isDriver ? 'Qual ocorrência deseja registrar?' : 'Qual foi o problema ocorrido?'}
               </label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -280,10 +280,10 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
                       onClick={() => setSelectedCategory(cat.id)}
                       style={{
                         padding: '12px 14px',
-                        borderRadius: '12px',
+                        borderRadius: '6px',
                         cursor: 'pointer',
-                        background: isSelected ? 'rgba(99, 102, 241, 0.15)' : 'rgba(255, 255, 255, 0.04)',
-                        border: `1px solid ${isSelected ? '#6366f1' : 'rgba(255, 255, 255, 0.08)'}`,
+                        background: isSelected ? 'rgba(28,28,30, 0.15)' : 'rgba(255, 255, 255, 0.04)',
+                        border: `1px solid ${isSelected ? '#1C1C1E' : 'rgba(255, 255, 255, 0.08)'}`,
                         display: 'flex',
                         alignItems: 'center',
                         gap: '12px',
@@ -293,7 +293,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
                       <div style={{
                         width: '36px',
                         height: '36px',
-                        borderRadius: '10px',
+                        borderRadius: '4px',
                         background: `${cat.color}20`,
                         display: 'flex',
                         alignItems: 'center',
@@ -303,7 +303,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
                         <Icon size={18} color={cat.color} />
                       </div>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: isSelected ? '#fff' : '#cbd5e1' }}>
+                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: isSelected ? '#fff' : '#D4D3CE' }}>
                           {cat.label}
                         </div>
                         <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '2px', lineHeight: 1.3 }}>
@@ -315,7 +315,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
                         name="issueCategory"
                         checked={isSelected}
                         onChange={() => setSelectedCategory(cat.id)}
-                        style={{ accentColor: '#6366f1' }}
+                        style={{ accentColor: '#1C1C1E' }}
                       />
                     </div>
                   );
@@ -324,7 +324,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
             </div>
 
             <div>
-              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#e2e8f0', display: 'block', marginBottom: '6px' }}>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#E4E3DE', display: 'block', marginBottom: '6px' }}>
                 Descreva detalhadamente o ocorrido:
               </label>
               <textarea
@@ -342,14 +342,14 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
 
             <div style={{
               padding: '10px 14px',
-              borderRadius: '10px',
-              background: 'rgba(239, 68, 68, 0.08)',
-              border: '1px solid rgba(239, 68, 68, 0.25)',
+              borderRadius: '4px',
+              background: 'rgba(179,38,30, 0.08)',
+              border: '1px solid rgba(179,38,30, 0.25)',
               fontSize: '0.74rem',
               color: '#fca5a5',
               lineHeight: 1.4
             }}>
-              🛡️ <strong>Atenção:</strong> Seu relato será encaminhado com prioridade para a central de moderação. O administrador analisará os dados da corrida e tomará as medidas cabíveis.
+              <IcShieldCheck size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> <strong>Atenção:</strong> Seu relato será encaminhado com prioridade para a central de moderação. O administrador analisará os dados da corrida e tomará as medidas cabíveis.
             </div>
 
             <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', marginTop: '4px' }}>
@@ -368,8 +368,8 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
                 style={{
                   padding: '10px 22px',
                   fontSize: '0.85rem',
-                  background: '#ef4444',
-                  borderColor: '#ef4444',
+                  background: '#B3261E',
+                  borderColor: '#B3261E',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px'

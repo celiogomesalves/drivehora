@@ -78,28 +78,28 @@ export const DEFAULT_VEHICLE_CATEGORIES: VehicleCategoryConfig[] = [
     id: 'basico',
     name: 'Básico',
     description: 'Veículos compactos, hatches e sedãs econômicos com ar-condicionado.',
-    icon: '🚗',
+    icon: 'Car',
     rateMultiplier: 1.0
   },
   {
     id: 'classico',
     name: 'Clássico',
     description: 'Sedãs médios e SUVs espaçosos (Corolla, Civic, T-Cross, Renegade).',
-    icon: '🚘',
+    icon: 'Car',
     rateMultiplier: 1.25
   },
   {
     id: 'executivo',
     name: 'Executivo',
     description: 'Veículos premium de alto luxo, motorista com terno e mimos VIP.',
-    icon: '⭐',
+    icon: 'Star',
     rateMultiplier: 1.6
   },
   {
     id: 'blindado',
     name: 'Blindado',
     description: 'Veículos com blindagem certificada Nível III-A para máxima segurança.',
-    icon: '🛡️',
+    icon: 'ShieldCheck',
     rateMultiplier: 2.2
   }
 ];

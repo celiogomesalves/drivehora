@@ -3,8 +3,7 @@ import type { UserRole, UserProfile } from '../types/auth';
 import { isSuperAdminEmail, CURRENT_TERMS_VERSION } from '../types/auth';
 import { 
   Users, Car, LogIn, Mail, Lock, User, Phone, ShieldCheck, 
-  Clock, DollarSign, LogOut, X, ShieldAlert 
-} from 'lucide-react';
+  Clock, DollarSign, LogOut, X, ShieldAlert, Lock as IcLock, TriangleAlert as IcTriangleAlert } from 'lucide-react';
 import { DriveHoraLogo } from './DriveHoraLogo';
 import { formatPhone } from '../utils/formatters';
 import { 
@@ -68,7 +67,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // 🛡️ VALIDAÇÃO RIGOROSA LGPD: Login só permitido se aceitar os Termos e Privacidade
+    // VALIDAÇÃO RIGOROSA LGPD: Login só permitido se aceitar os Termos e Privacidade
     if (!acceptedTerms) {
       setTermsError(true);
       setTermsModalTab('terms');
@@ -81,7 +80,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
     const cleanEmail = email.trim().toLowerCase() || (selectedRole === 'client' ? 'passageiro@drivehora.com' : 'motorista@drivehora.com');
     const isAdmin = isSuperAdminEmail(cleanEmail);
 
-    // 🔍 Buscar se o usuário já possui cadastro prévio no banco
+    // Buscar se o usuário já possui cadastro prévio no banco
     const existingProfile = await dbFindProfileByEmail(cleanEmail);
     const userId = existingProfile?.id || generateUserIdFromEmail(cleanEmail);
     const localToken = getLocalSessionToken();
@@ -99,7 +98,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
       termsVersion: CURRENT_TERMS_VERSION
     };
 
-    // 🛡️ VERIFICAÇÃO DE SESSÃO ÚNICA (Single Device Session):
+    // VERIFICAÇÃO DE SESSÃO ÚNICA (Single Device Session):
     // Só bloqueia se:
     // 1. O perfil já tiver sessão ativa registrada no banco;
     // 2. A sessão registrada NÃO pertencer a este mesmo aparelho;
@@ -177,11 +176,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                 textTransform: 'uppercase',
                 fontWeight: 700,
                 letterSpacing: '0.05em',
-                background: 'rgba(99, 102, 241, 0.12)',
-                color: 'var(--primary-color)',
+                background: 'var(--amarelo)',
+                color: 'var(--tinta)',
                 padding: '2px 8px',
-                borderRadius: '12px',
-                border: '1px solid rgba(99, 102, 241, 0.25)'
+                borderRadius: '6px',
+                border: 'none'
               }}>Oficial</span>
             </div>
             <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>Motorista particular sob demanda por hora</p>
@@ -206,7 +205,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
           <div style={{
             fontSize: '0.85rem',
             fontWeight: 700,
-            color: 'var(--primary-color)',
+            color: 'var(--ouro)',
             textTransform: 'uppercase',
             letterSpacing: '0.06em',
             marginBottom: '16px'
@@ -224,7 +223,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-              <div style={{ background: 'rgba(16, 185, 129, 0.2)', padding: '8px', borderRadius: '10px', color: '#10b981' }}>
+              <div style={{ background: 'var(--caixa)', padding: '8px', borderRadius: '4px', color: 'var(--grafite)' }}>
                 <Clock size={18} />
               </div>
               <div>
@@ -234,7 +233,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-              <div style={{ background: 'rgba(99, 102, 241, 0.2)', padding: '8px', borderRadius: '10px', color: '#818cf8' }}>
+              <div style={{ background: 'var(--caixa)', padding: '8px', borderRadius: '4px', color: 'var(--grafite)' }}>
                 <DollarSign size={18} />
               </div>
               <div>
@@ -244,7 +243,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-              <div style={{ background: 'rgba(245, 158, 11, 0.2)', padding: '8px', borderRadius: '10px', color: '#f59e0b' }}>
+              <div style={{ background: 'var(--caixa)', padding: '8px', borderRadius: '4px', color: 'var(--grafite)' }}>
                 <ShieldCheck size={18} />
               </div>
               <div>
@@ -263,9 +262,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
             gap: '8px',
-            background: 'rgba(15, 23, 42, 0.8)',
+            background: 'var(--caixa)',
             padding: '6px',
-            borderRadius: '16px',
+            borderRadius: '6px',
             marginBottom: '24px',
             border: '1px solid var(--border-subtle)'
           }}>
@@ -278,7 +277,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                 justifyContent: 'center',
                 gap: '8px',
                 padding: '12px',
-                borderRadius: '12px',
+                borderRadius: '6px',
                 border: 'none',
                 cursor: 'pointer',
                 fontWeight: 700,
@@ -301,12 +300,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                 justifyContent: 'center',
                 gap: '8px',
                 padding: '12px',
-                borderRadius: '12px',
+                borderRadius: '6px',
                 border: 'none',
                 cursor: 'pointer',
                 fontWeight: 700,
                 fontSize: '0.9rem',
-                background: selectedRole === 'driver' ? 'var(--secondary-gradient)' : 'transparent',
+                background: selectedRole === 'driver' ? '#1C1C1E' : 'transparent',
                 color: selectedRole === 'driver' ? '#fff' : 'var(--text-secondary)',
                 transition: 'all 0.2s'
               }}
@@ -401,13 +400,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               alignItems: 'flex-start',
               gap: '10px',
               padding: '12px 14px',
-              borderRadius: '12px',
+              borderRadius: '6px',
               background: acceptedTerms 
-                ? (theme === 'light' ? '#eff6ff' : 'rgba(99, 102, 241, 0.12)') 
-                : (termsError ? (theme === 'light' ? '#fef2f2' : 'rgba(239, 68, 68, 0.12)') : (theme === 'light' ? '#f8fafc' : 'rgba(255, 255, 255, 0.03)')),
+                ? (theme === 'light' ? '#EAF3F8' : 'rgba(28,28,30, 0.12)') 
+                : (termsError ? (theme === 'light' ? '#fef2f2' : 'rgba(179,38,30, 0.12)') : (theme === 'light' ? '#FAF9F4' : 'rgba(255, 255, 255, 0.03)')),
               border: acceptedTerms 
-                ? (theme === 'light' ? '1px solid #93c5fd' : '1px solid rgba(99, 102, 241, 0.35)') 
-                : (termsError ? '1px solid #ef4444' : (theme === 'light' ? '1px solid #cbd5e1' : '1px solid var(--border-subtle)')),
+                ? (theme === 'light' ? '1px solid #B7D1DE' : '1px solid rgba(28,28,30, 0.35)') 
+                : (termsError ? '1px solid #B3261E' : (theme === 'light' ? '1px solid #D4D3CE' : '1px solid var(--border-subtle)')),
               fontSize: '0.8rem',
               color: 'var(--text-secondary)',
               transition: 'all 0.2s'
@@ -423,7 +422,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                 style={{
                   width: '18px',
                   height: '18px',
-                  accentColor: '#2563eb',
+                  accentColor: '#22506B',
                   marginTop: '2px',
                   cursor: 'pointer',
                   flexShrink: 0
@@ -442,7 +441,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                     background: 'none',
                     border: 'none',
                     padding: 0,
-                    color: theme === 'light' ? '#1d4ed8' : '#818cf8',
+                    color: theme === 'light' ? '#173A4F' : '#5E5E63',
                     fontWeight: 700,
                     textDecoration: 'underline',
                     cursor: 'pointer'
@@ -461,7 +460,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                     background: 'none',
                     border: 'none',
                     padding: 0,
-                    color: theme === 'light' ? '#1d4ed8' : '#818cf8',
+                    color: theme === 'light' ? '#173A4F' : '#5E5E63',
                     fontWeight: 700,
                     textDecoration: 'underline',
                     cursor: 'pointer'
@@ -470,8 +469,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                   Política de Privacidade & Proteção de Dados (LGPD)
                 </button>.
                 {termsError && (
-                  <span style={{ color: '#ef4444', display: 'block', fontWeight: 700, marginTop: '4px' }}>
-                    ⚠️ O aceite dos termos é obrigatório para acessar o aplicativo.
+                  <span style={{ color: '#B3261E', display: 'block', fontWeight: 700, marginTop: '4px' }}>
+                    <IcTriangleAlert size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> O aceite dos termos é obrigatório para acessar o aplicativo.
                   </span>
                 )}
               </label>
@@ -496,7 +495,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#818cf8',
+                color: '#5E5E63',
                 fontSize: '0.85rem',
                 cursor: 'pointer',
                 fontWeight: 600
@@ -529,8 +528,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
             maxWidth: '480px',
             width: '100%',
             padding: '32px 24px',
-            borderRadius: '24px',
-            border: '1px solid rgba(245, 158, 11, 0.4)',
+            borderRadius: '8px',
+            border: '1px solid rgba(185,134,0, 0.4)',
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8)',
             textAlign: 'center',
             display: 'flex',
@@ -540,10 +539,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
             <div style={{
               width: '64px',
               height: '64px',
-              borderRadius: '20px',
-              background: 'rgba(245, 158, 11, 0.15)',
-              border: '1px solid rgba(245, 158, 11, 0.3)',
-              color: '#f59e0b',
+              borderRadius: '6px',
+              background: 'rgba(185,134,0, 0.15)',
+              border: '1px solid rgba(185,134,0, 0.3)',
+              color: '#B98600',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -556,22 +555,22 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', margin: '0 0 6px' }}>
                 Sessão Ativa em Outro Dispositivo
               </h3>
-              <p style={{ fontSize: '0.85rem', color: '#94a3b8', margin: 0, lineHeight: 1.5 }}>
-                Esta conta já está conectada em <strong style={{ color: '#f59e0b' }}>{concurrentSessionData.existingDevice}</strong>.
+              <p style={{ fontSize: '0.85rem', color: '#9A9A9F', margin: 0, lineHeight: 1.5 }}>
+                Esta conta já está conectada em <strong style={{ color: '#B98600' }}>{concurrentSessionData.existingDevice}</strong>.
               </p>
             </div>
 
             <div style={{
               background: 'rgba(255, 255, 255, 0.03)',
               border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: '12px',
+              borderRadius: '6px',
               padding: '12px 16px',
               fontSize: '0.8rem',
               color: 'var(--text-secondary)',
               textAlign: 'left',
               lineHeight: 1.5
             }}>
-              🔒 <strong>Regra de Segurança:</strong> Para evitar o compartilhamento de contas e garantir a segurança das viagens, o DriveHora permite apenas <strong>1 dispositivo conectado por vez</strong>.
+              <IcLock size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> <strong>Regra de Segurança:</strong> Para evitar o compartilhamento de contas e garantir a segurança das viagens, o DriveHora permite apenas <strong>1 dispositivo conectado por vez</strong>.
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '6px' }}>
@@ -586,7 +585,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                   fontSize: '0.9rem',
                   fontWeight: 700,
                   justifyContent: 'center',
-                  background: 'linear-gradient(135deg, #f59e0b, #d97706)',
+                  background: '#B98600',
                   color: '#000'
                 }}
               >
@@ -641,7 +640,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               border: 'none',
               padding: 0,
               fontSize: '0.78rem',
-              color: theme === 'light' ? '#2563eb' : '#818cf8',
+              color: theme === 'light' ? '#22506B' : '#5E5E63',
               cursor: 'pointer',
               textDecoration: 'underline'
             }}
@@ -660,7 +659,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               border: 'none',
               padding: 0,
               fontSize: '0.78rem',
-              color: theme === 'light' ? '#2563eb' : '#818cf8',
+              color: theme === 'light' ? '#22506B' : '#5E5E63',
               cursor: 'pointer',
               textDecoration: 'underline'
             }}

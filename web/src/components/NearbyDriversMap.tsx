@@ -213,8 +213,8 @@ export function NearbyDriversMap({
       className: 'custom-user-pin',
       html: `
         <div style="position: relative; display: flex; align-items: center; justify-content: center;">
-          <div style="position: absolute; width: 32px; height: 32px; border-radius: 50%; background: rgba(99, 102, 241, 0.35); animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
-          <div style="width: 18px; height: 18px; border-radius: 50%; background: #6366f1; border: 3px solid #fff; box-shadow: 0 0 12px rgba(99, 102, 241, 0.9);"></div>
+          <div style="position: absolute; width: 32px; height: 32px; border-radius: 50%; background: rgba(28,28,30, 0.35); animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;"></div>
+          <div style="width: 18px; height: 18px; border-radius: 50%; background: #1C1C1E; border: 3px solid #fff; box-shadow: 0 0 12px rgba(28,28,30, 0.9);"></div>
         </div>
       `,
       iconSize: [32, 32],
@@ -222,7 +222,7 @@ export function NearbyDriversMap({
     });
 
     const userMarker = L.marker([userLocation.latitude, userLocation.longitude], { icon: userIcon })
-      .bindPopup(`<strong>📍 Sua Localização Atual</strong>`)
+      .bindPopup(`<strong><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Sua Localização Atual</strong>`)
       .addTo(layerGroup);
 
     userMarkerRef.current = userMarker;
@@ -305,26 +305,26 @@ export function NearbyDriversMap({
       const popupHtml = `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 6px; min-width: 210px;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <span style="font-size: 11px; background: #10b981; color: #fff; padding: 2px 7px; border-radius: 6px; font-weight: bold;">
-              🟢 ONLINE ${hasExactGps ? '• GPS REAL' : ''}
+            <span style="font-size: 11px; background: #3E8E5A; color: #fff; padding: 2px 7px; border-radius: 6px; font-weight: bold;">
+              <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#3E8E5A;margin-right:4px"></span> ONLINE ${hasExactGps ? '• GPS REAL' : ''}
             </span>
-            <span style="font-size: 11px; font-weight: bold; color: #10b981;">~${dist} km</span>
+            <span style="font-size: 11px; font-weight: bold; color: #3E8E5A;">~${dist} km</span>
           </div>
-          <div style="font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 5px; display: flex; align-items: center; gap: 8px;">
+          <div style="font-size: 14px; font-weight: 800; color: #1C1C1E; margin-bottom: 5px; display: flex; align-items: center; gap: 8px;">
             ${(driver.profilePhotoUrl || driver.selfieUrl) 
-              ? `<img src="${driver.profilePhotoUrl || driver.selfieUrl}" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1.5px solid #10b981; flex-shrink: 0;" />` 
-              : '<span>👤</span>'}
+              ? `<img src="${driver.profilePhotoUrl || driver.selfieUrl}" style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1.5px solid #3E8E5A; flex-shrink: 0;" />` 
+              : '<span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>'}
             <span>${driverFullName}</span>
           </div>
-          <div style="font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 2px;">
-            🚗 ${driver.vehicleBrand || 'Veículo'} ${driver.vehicleModel || 'Particular'}
+          <div style="font-size: 12px; font-weight: 600; color: #444449; margin-bottom: 2px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg> ${driver.vehicleBrand || 'Veículo'} ${driver.vehicleModel || 'Particular'}
           </div>
-          <div style="font-size: 11px; color: #64748b; margin-bottom: 6px;">
+          <div style="font-size: 11px; color: #77777C; margin-bottom: 6px;">
             Placa: <strong>${driver.vehiclePlate || 'Mercosul'}</strong> (${driver.vehicleColor || 'Prata'})
           </div>
-          <div style="font-size: 11px; color: #333; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 6px;">
-            <span style="font-weight: 700; color: #0f172a;">⭐ ${Number(driver.rating || 5.0).toFixed(1)} <span style="font-weight: 400; color: #64748b;">(${driver.totalRides || 0} ${driver.totalRides === 1 ? 'corrida' : 'corridas'})</span></span>
-            <span style="color: #6366f1; font-weight: bold;">Chegada: ~${etaMin} min</span>
+          <div style="font-size: 11px; color: #333; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #E4E3DE; padding-top: 6px;">
+            <span style="font-weight: 700; color: #1C1C1E;">${Number(driver.rating || 5.0).toFixed(1)} <span style="font-weight: 400; color: #77777C;">(${driver.totalRides || 0} ${driver.totalRides === 1 ? 'corrida' : 'corridas'})</span></span>
+            <span style="color: #1C1C1E; font-weight: bold;">Chegada: ~${etaMin} min</span>
           </div>
         </div>
       `;
@@ -340,7 +340,7 @@ export function NearbyDriversMap({
           className: 'custom-driver-car-icon',
           html: `
             <div style="
-              background: linear-gradient(135deg, #10b981, #059669);
+              background: #3E8E5A;
               color: #fff;
               width: 38px;
               height: 38px;
@@ -348,12 +348,12 @@ export function NearbyDriversMap({
               display: flex;
               align-items: center;
               justify-content: center;
-              box-shadow: 0 4px 14px rgba(16, 185, 129, 0.6);
+              box-shadow: 0 4px 14px rgba(62,142,90, 0.6);
               border: 2px solid #fff;
               font-size: 18px;
               cursor: pointer;
             ">
-              🚗
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
             </div>
           `,
           iconSize: [38, 38],
@@ -390,7 +390,7 @@ export function NearbyDriversMap({
               <h2 className="radar-header-title">
                 Radar de Motoristas
               </h2>
-              <span style={{ fontSize: '0.65rem', background: '#10b981', color: '#fff', padding: '2px 7px', borderRadius: '10px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '3px', whiteSpace: 'nowrap' }}>
+              <span style={{ fontSize: '0.65rem', background: '#3E8E5A', color: '#fff', padding: '2px 7px', borderRadius: '4px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '3px', whiteSpace: 'nowrap' }}>
                 <Zap size={10} /> GPS AO VIVO
               </span>
             </div>
@@ -410,7 +410,7 @@ export function NearbyDriversMap({
             disabled={isSyncing}
             title={`Sincronizar e enquadrar motoristas (última atualização: ${lastSyncTime.toLocaleTimeString()})`}
             className="btn-outline radar-action-btn"
-            style={{ background: 'rgba(99, 102, 241, 0.12)', borderColor: 'rgba(99, 102, 241, 0.4)', color: '#a5b4fc' }}
+            style={{ background: 'rgba(28,28,30, 0.12)', borderColor: 'rgba(28,28,30, 0.4)', color: '#9A9A9F' }}
           >
             {isSyncing ? (
               <RefreshCw size={13} className="animate-spin" />
@@ -452,7 +452,7 @@ export function NearbyDriversMap({
           zIndex: 500
         }}>
           <div className="radar-floating-badge">
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }}></span>
+            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#3E8E5A', display: 'inline-block' }}></span>
             <span className="radar-floating-badge-text">
               <strong style={{ fontWeight: 800 }}>{onlineDrivers.length}</strong> motorista(s) visíveis
             </span>
@@ -475,7 +475,7 @@ export function NearbyDriversMap({
       <div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <ShieldCheck size={20} color="#10b981" />
+            <ShieldCheck size={20} color="#3E8E5A" />
             Motoristas Online no Seu Raio de Atendimento
           </h3>
           <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -547,15 +547,15 @@ export function NearbyDriversMap({
                     cursor: 'pointer',
                     transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
                     borderColor: 'rgba(255, 255, 255, 0.08)',
-                    borderRadius: '18px',
+                    borderRadius: '6px',
                     overflow: 'hidden',
                     boxSizing: 'border-box',
                     position: 'relative'
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(16, 185, 129, 0.45)';
+                    e.currentTarget.style.borderColor = 'rgba(62,142,90, 0.45)';
                     e.currentTarget.style.transform = 'translateY(-2px)';
-                    e.currentTarget.style.boxShadow = '0 8px 24px -6px rgba(16, 185, 129, 0.15)';
+                    e.currentTarget.style.boxShadow = '0 8px 24px -6px rgba(62,142,90, 0.15)';
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.08)';
@@ -574,8 +574,8 @@ export function NearbyDriversMap({
                         height: '46px',
                         minWidth: '46px',
                         flexShrink: 0,
-                        borderRadius: '14px',
-                        background: 'linear-gradient(135deg, #10b981, #059669)',
+                        borderRadius: '6px',
+                        background: '#3E8E5A',
                         color: '#fff',
                         display: 'flex',
                         alignItems: 'center',
@@ -583,7 +583,7 @@ export function NearbyDriversMap({
                         fontWeight: 800,
                         fontSize: '1.2rem',
                         overflow: 'hidden',
-                        boxShadow: '0 4px 12px rgba(16, 185, 129, 0.25)'
+                        boxShadow: '0 4px 12px rgba(62,142,90, 0.25)'
                       }}>
                         {d.selfieUrl ? (
                           <img 
@@ -592,7 +592,7 @@ export function NearbyDriversMap({
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }} 
                           />
                         ) : (
-                          '🚗'
+                          ''
                         )}
                       </div>
 
@@ -620,7 +620,7 @@ export function NearbyDriversMap({
                         <div 
                           style={{ 
                             fontSize: '0.8rem', 
-                            color: '#94a3b8', 
+                            color: '#9A9A9F', 
                             marginTop: '2px', 
                             whiteSpace: 'nowrap', 
                             overflow: 'hidden', 
@@ -628,7 +628,7 @@ export function NearbyDriversMap({
                           }}
                           title={vehicleName}
                         >
-                          🚗 {vehicleName}
+                          {vehicleName}
                         </div>
 
                         <div 
@@ -641,7 +641,7 @@ export function NearbyDriversMap({
                             textOverflow: 'ellipsis' 
                           }}
                         >
-                          Placa: <strong style={{ color: '#cbd5e1' }}>{d.vehiclePlate || 'Mercosul'}</strong> • {d.vehicleColor || 'Executivo'}
+                          Placa: <strong style={{ color: '#D4D3CE' }}>{d.vehiclePlate || 'Mercosul'}</strong> • {d.vehicleColor || 'Executivo'}
                         </div>
                       </div>
                     </div>
@@ -654,9 +654,9 @@ export function NearbyDriversMap({
                             onClick={handleCardFavorite}
                             title={isDriverFav ? 'Remover dos favoritos' : 'Favoritar este motorista'}
                             style={{
-                              background: isDriverFav ? 'rgba(239, 68, 68, 0.2)' : 'rgba(255, 255, 255, 0.06)',
-                              border: isDriverFav ? '1px solid rgba(239, 68, 68, 0.4)' : '1px solid rgba(255, 255, 255, 0.1)',
-                              color: isDriverFav ? '#ef4444' : '#94a3b8',
+                              background: isDriverFav ? 'rgba(179,38,30, 0.2)' : 'rgba(255, 255, 255, 0.06)',
+                              border: isDriverFav ? '1px solid rgba(179,38,30, 0.4)' : '1px solid rgba(255, 255, 255, 0.1)',
+                              color: isDriverFav ? '#B3261E' : '#9A9A9F',
                               width: '28px',
                               height: '28px',
                               borderRadius: '50%',
@@ -667,17 +667,17 @@ export function NearbyDriversMap({
                               transition: 'all 0.15s'
                             }}
                           >
-                            <Heart size={14} fill={isDriverFav ? '#ef4444' : 'none'} />
+                            <Heart size={14} fill={isDriverFav ? '#B3261E' : 'none'} />
                           </button>
                         )}
 
                         <span style={{
                           fontSize: '0.7rem',
-                          background: hasExactGps ? 'rgba(16, 185, 129, 0.15)' : 'rgba(99, 102, 241, 0.15)',
-                          color: hasExactGps ? '#10b981' : '#818cf8',
-                          border: `1px solid ${hasExactGps ? 'rgba(16, 185, 129, 0.3)' : 'rgba(99, 102, 241, 0.3)'}`,
+                          background: hasExactGps ? 'rgba(62,142,90, 0.15)' : 'rgba(28,28,30, 0.15)',
+                          color: hasExactGps ? '#3E8E5A' : '#5E5E63',
+                          border: `1px solid ${hasExactGps ? 'rgba(62,142,90, 0.3)' : 'rgba(28,28,30, 0.3)'}`,
                           padding: '3px 8px',
-                          borderRadius: '8px',
+                          borderRadius: '4px',
                           fontWeight: 700,
                           whiteSpace: 'nowrap',
                           display: 'inline-flex',
@@ -688,8 +688,8 @@ export function NearbyDriversMap({
                             width: '6px', 
                             height: '6px', 
                             borderRadius: '50%', 
-                            background: hasExactGps ? '#10b981' : '#818cf8',
-                            boxShadow: hasExactGps ? '0 0 6px #10b981' : 'none'
+                            background: hasExactGps ? '#3E8E5A' : '#5E5E63',
+                            boxShadow: hasExactGps ? '0 0 6px #3E8E5A' : 'none'
                           }}></span>
                           {hasExactGps ? 'GPS Real' : 'Online'}
                         </span>
@@ -707,13 +707,13 @@ export function NearbyDriversMap({
                     borderTop: '1px solid rgba(255,255,255,0.06)', 
                     paddingTop: '10px' 
                   }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#f59e0b', fontWeight: 700 }}>
-                      <Star size={14} fill="#f59e0b" />
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#B98600', fontWeight: 700 }}>
+                      <Star size={14} fill="#B98600" />
                       <span>{Number(d.rating || 5.0).toFixed(1)}</span>
                       <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>({d.totalRides || 0} {d.totalRides === 1 ? 'corrida' : 'corridas'})</span>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#10b981', fontWeight: 600 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#3E8E5A', fontWeight: 600 }}>
                       <Navigation size={13} />
                       <span>~{calculatedKm} km ({estimatedMins} min)</span>
                     </div>
@@ -730,7 +730,7 @@ export function NearbyDriversMap({
                           padding: '8px 12px', 
                           fontSize: '0.78rem', 
                           justifyContent: 'center',
-                          borderRadius: '10px',
+                          borderRadius: '4px',
                           background: 'rgba(255, 255, 255, 0.04)'
                         }}
                       >

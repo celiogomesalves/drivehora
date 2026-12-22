@@ -58,12 +58,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onLoginSu
             background: 'var(--primary-gradient)',
             width: '52px',
             height: '52px',
-            borderRadius: '16px',
+            borderRadius: '6px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 12px',
-            boxShadow: '0 6px 20px rgba(99, 102, 241, 0.4)'
+            boxShadow: '0 6px 20px rgba(28,28,30, 0.4)'
           }}>
             <Car size={28} color="#fff" />
           </div>
@@ -78,9 +78,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onLoginSu
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
           gap: '8px',
-          background: 'rgba(15, 23, 42, 0.8)',
+          background: 'rgba(28,28,30, 0.8)',
           padding: '6px',
-          borderRadius: '16px',
+          borderRadius: '6px',
           marginBottom: '20px',
           border: '1px solid var(--border-subtle)'
         }}>
@@ -93,7 +93,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onLoginSu
               justifyContent: 'center',
               gap: '8px',
               padding: '12px',
-              borderRadius: '12px',
+              borderRadius: '6px',
               border: 'none',
               cursor: 'pointer',
               fontWeight: 700,
@@ -116,7 +116,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onLoginSu
               justifyContent: 'center',
               gap: '8px',
               padding: '12px',
-              borderRadius: '12px',
+              borderRadius: '6px',
               border: 'none',
               cursor: 'pointer',
               fontWeight: 700,

@@ -260,7 +260,7 @@ export async function testLocalPushNotification(vapidKey?: string): Promise<Push
     const tokenError = tokenDetailed.error;
 
     // Dispara notificação nativa via Service Worker (ou fallback Notification API)
-    const title = '🔔 DriveHora: Teste de Push FCM';
+    const title = 'DriveHora: Teste de Push FCM';
     const options: NotificationOptions = {
       body: token 
         ? 'Excelente! Seu aparelho está registrado e conectado para notificações em primeiro e segundo plano.'

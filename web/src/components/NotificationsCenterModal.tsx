@@ -8,8 +8,7 @@ import {
   Sparkles, 
   Check, 
   Radio, 
-  Volume2
-} from 'lucide-react';
+  Volume2, CircleCheck as IcCircleCheck } from 'lucide-react';
 
 export interface AppNotification {
   id: string;
@@ -70,13 +69,13 @@ export function NotificationsCenterModal({
   const getIcon = (type?: string) => {
     switch (type) {
       case 'ride':
-        return <Car size={16} color="#3b82f6" />;
+        return <Car size={16} color="#22506B" />;
       case 'alert':
-        return <ShieldAlert size={16} color="#ef4444" />;
+        return <ShieldAlert size={16} color="#B3261E" />;
       case 'promo':
-        return <Sparkles size={16} color="#f59e0b" />;
+        return <Sparkles size={16} color="#B98600" />;
       default:
-        return <Radio size={16} color="#10b981" />;
+        return <Radio size={16} color="#3E8E5A" />;
     }
   };
 
@@ -87,7 +86,7 @@ export function NotificationsCenterModal({
       left: 0,
       right: 0,
       bottom: 0,
-      background: 'rgba(5, 8, 16, 0.75)',
+      background: 'rgba(28,28,30, 0.75)',
       backdropFilter: 'blur(10px)',
       display: 'flex',
       alignItems: 'center',
@@ -102,30 +101,30 @@ export function NotificationsCenterModal({
           maxHeight: '90vh',
           display: 'flex',
           flexDirection: 'column',
-          borderRadius: '20px',
+          borderRadius: '6px',
           padding: '0',
           overflow: 'hidden',
-          background: isLight ? '#ffffff' : '#0f172a',
-          color: isLight ? '#0f172a' : '#f8fafc',
-          border: isLight ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.12)',
+          background: isLight ? '#ffffff' : '#1C1C1E',
+          color: isLight ? '#1C1C1E' : '#FAF9F4',
+          border: isLight ? '1px solid #E4E3DE' : '1px solid rgba(255, 255, 255, 0.12)',
           boxShadow: isLight ? '0 20px 45px rgba(0, 0, 0, 0.12)' : '0 25px 50px -12px rgba(0, 0, 0, 0.75)'
         }}
       >
         {/* Cabeçalho Limpo */}
         <div style={{
           padding: '16px 20px',
-          borderBottom: isLight ? '1px solid #f1f5f9' : '1px solid rgba(255, 255, 255, 0.08)',
+          borderBottom: isLight ? '1px solid #F1F0EB' : '1px solid rgba(255, 255, 255, 0.08)',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          background: isLight ? '#f8fafc' : 'rgba(30, 41, 59, 0.4)'
+          background: isLight ? '#FAF9F4' : 'rgba(42,42,45, 0.4)'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <div style={{
               width: '34px',
               height: '34px',
-              borderRadius: '10px',
-              background: 'linear-gradient(135deg, #6366f1, #3b82f6)',
+              borderRadius: '4px',
+              background: '#1C1C1E',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -142,8 +141,8 @@ export function NotificationsCenterModal({
                     fontSize: '0.7rem',
                     fontWeight: 700,
                     padding: '1px 7px',
-                    borderRadius: '10px',
-                    background: '#ef4444',
+                    borderRadius: '4px',
+                    background: '#B3261E',
                     color: '#ffffff'
                   }}>
                     {unreadCount} nova{unreadCount > 1 ? 's' : ''}
@@ -154,16 +153,16 @@ export function NotificationsCenterModal({
                     fontSize: '0.68rem',
                     fontWeight: 700,
                     padding: '1px 7px',
-                    borderRadius: '10px',
-                    background: isLight ? 'rgba(16, 185, 129, 0.12)' : 'rgba(16, 185, 129, 0.2)',
-                    color: '#10b981',
-                    border: '1px solid rgba(16, 185, 129, 0.3)'
+                    borderRadius: '4px',
+                    background: isLight ? 'rgba(62,142,90, 0.12)' : 'rgba(62,142,90, 0.2)',
+                    color: '#3E8E5A',
+                    border: '1px solid rgba(62,142,90, 0.3)'
                   }}>
-                    Ativo ✅
+                    Ativo <IcCircleCheck size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} />
                   </span>
                 )}
               </div>
-              <p style={{ margin: '1px 0 0', fontSize: '0.72rem', color: isLight ? '#64748b' : '#94a3b8' }}>
+              <p style={{ margin: '1px 0 0', fontSize: '0.72rem', color: isLight ? '#77777C' : '#9A9A9F' }}>
                 Avisos do sistema e corridas
               </p>
             </div>
@@ -173,7 +172,7 @@ export function NotificationsCenterModal({
             type="button"
             onClick={onClose}
             style={{
-              background: isLight ? '#f1f5f9' : 'rgba(255, 255, 255, 0.08)',
+              background: isLight ? '#F1F0EB' : 'rgba(255, 255, 255, 0.08)',
               border: 'none',
               borderRadius: '50%',
               width: '32px',
@@ -182,7 +181,7 @@ export function NotificationsCenterModal({
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              color: isLight ? '#334155' : '#ffffff'
+              color: isLight ? '#444449' : '#ffffff'
             }}
           >
             <X size={16} />
@@ -194,21 +193,21 @@ export function NotificationsCenterModal({
           <div style={{
             padding: '10px 16px',
             background: effectivePermission === 'denied'
-              ? (isLight ? '#fffbeb' : 'rgba(245, 158, 11, 0.12)')
-              : (isLight ? '#eff6ff' : 'rgba(59, 130, 246, 0.12)'),
+              ? (isLight ? '#fffbeb' : 'rgba(185,134,0, 0.12)')
+              : (isLight ? '#EAF3F8' : 'rgba(34,80,107, 0.12)'),
             borderBottom: effectivePermission === 'denied'
-              ? (isLight ? '1px solid #fef3c7' : '1px solid rgba(245, 158, 11, 0.25)')
-              : (isLight ? '1px solid #dbeafe' : '1px solid rgba(59, 130, 246, 0.25)'),
+              ? (isLight ? '1px solid #fef3c7' : '1px solid rgba(185,134,0, 0.25)')
+              : (isLight ? '1px solid #dbeafe' : '1px solid rgba(34,80,107, 0.25)'),
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: '10px'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-              <Volume2 size={16} color={effectivePermission === 'denied' ? '#f59e0b' : '#3b82f6'} style={{ flexShrink: 0 }} />
+              <Volume2 size={16} color={effectivePermission === 'denied' ? '#B98600' : '#22506B'} style={{ flexShrink: 0 }} />
               <span style={{ 
                 fontSize: '0.75rem', 
-                color: effectivePermission === 'denied' ? (isLight ? '#92400e' : '#fde68a') : (isLight ? '#1e3a8a' : '#bfdbfe'), 
+                color: effectivePermission === 'denied' ? (isLight ? '#92400e' : '#FDECC8') : (isLight ? '#173A4F' : '#D3E5EF'), 
                 lineHeight: 1.3 
               }}>
                 {effectivePermission === 'denied'
@@ -220,11 +219,11 @@ export function NotificationsCenterModal({
               type="button"
               onClick={onEnablePush}
               style={{
-                background: effectivePermission === 'denied' ? '#f59e0b' : '#3b82f6',
+                background: effectivePermission === 'denied' ? '#B98600' : '#22506B',
                 border: 'none',
                 color: '#ffffff',
                 padding: '5px 12px',
-                borderRadius: '8px',
+                borderRadius: '4px',
                 fontSize: '0.75rem',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -241,14 +240,14 @@ export function NotificationsCenterModal({
         {notifications.length > 0 && (
           <div style={{
             padding: '8px 16px',
-            borderBottom: isLight ? '1px solid #f1f5f9' : '1px solid rgba(255, 255, 255, 0.06)',
+            borderBottom: isLight ? '1px solid #F1F0EB' : '1px solid rgba(255, 255, 255, 0.06)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
             gap: '8px',
             background: isLight ? '#ffffff' : 'transparent'
           }}>
-            <span style={{ fontSize: '0.75rem', color: isLight ? '#64748b' : '#94a3b8', whiteSpace: 'nowrap' }}>
+            <span style={{ fontSize: '0.75rem', color: isLight ? '#77777C' : '#9A9A9F', whiteSpace: 'nowrap' }}>
               {notifications.length} {notifications.length > 1 ? 'notificações' : 'notificação'}
             </span>
 
@@ -258,11 +257,11 @@ export function NotificationsCenterModal({
                   type="button"
                   onClick={onMarkAllAsRead}
                   style={{
-                    background: isLight ? '#f1f5f9' : 'rgba(255, 255, 255, 0.06)',
-                    border: isLight ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.1)',
+                    background: isLight ? '#F1F0EB' : 'rgba(255, 255, 255, 0.06)',
+                    border: isLight ? '1px solid #E4E3DE' : '1px solid rgba(255, 255, 255, 0.1)',
                     padding: '4px 10px',
-                    borderRadius: '8px',
-                    color: '#3b82f6',
+                    borderRadius: '4px',
+                    color: '#22506B',
                     cursor: 'pointer',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -281,11 +280,11 @@ export function NotificationsCenterModal({
                 type="button"
                 onClick={onClearAll}
                 style={{
-                  background: isLight ? '#fef2f2' : 'rgba(239, 68, 68, 0.1)',
-                  border: isLight ? '1px solid #fee2e2' : '1px solid rgba(239, 68, 68, 0.25)',
+                  background: isLight ? '#fef2f2' : 'rgba(179,38,30, 0.1)',
+                  border: isLight ? '1px solid #fee2e2' : '1px solid rgba(179,38,30, 0.25)',
                   padding: '4px 10px',
-                  borderRadius: '8px',
-                  color: '#ef4444',
+                  borderRadius: '4px',
+                  color: '#B3261E',
                   cursor: 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -321,7 +320,7 @@ export function NotificationsCenterModal({
               justifyContent: 'center',
               height: '100%',
               minHeight: '200px',
-              color: isLight ? '#94a3b8' : '#64748b',
+              color: isLight ? '#9A9A9F' : '#77777C',
               gap: '8px',
               textAlign: 'center'
             }}>
@@ -337,13 +336,13 @@ export function NotificationsCenterModal({
                 key={item.id}
                 style={{
                   padding: '12px 14px',
-                  borderRadius: '14px',
+                  borderRadius: '6px',
                   background: item.read 
-                    ? (isLight ? '#f8fafc' : 'rgba(255, 255, 255, 0.03)')
-                    : (isLight ? '#eff6ff' : 'rgba(99, 102, 241, 0.12)'),
+                    ? (isLight ? '#FAF9F4' : 'rgba(255, 255, 255, 0.03)')
+                    : (isLight ? '#EAF3F8' : 'rgba(28,28,30, 0.12)'),
                   border: item.read
-                    ? (isLight ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.06)')
-                    : (isLight ? '1px solid #bfdbfe' : '1px solid rgba(99, 102, 241, 0.35)'),
+                    ? (isLight ? '1px solid #E4E3DE' : '1px solid rgba(255, 255, 255, 0.06)')
+                    : (isLight ? '1px solid #D3E5EF' : '1px solid rgba(28,28,30, 0.35)'),
                   display: 'flex',
                   gap: '10px',
                   alignItems: 'flex-start',
@@ -352,7 +351,7 @@ export function NotificationsCenterModal({
               >
                 <div style={{
                   padding: '7px',
-                  borderRadius: '8px',
+                  borderRadius: '4px',
                   background: isLight ? '#ffffff' : 'rgba(255, 255, 255, 0.08)',
                   boxShadow: isLight ? '0 1px 2px rgba(0,0,0,0.05)' : 'none',
                   flexShrink: 0
@@ -366,12 +365,12 @@ export function NotificationsCenterModal({
                       margin: 0,
                       fontSize: '0.85rem',
                       fontWeight: item.read ? 600 : 800,
-                      color: isLight ? '#0f172a' : '#f8fafc',
+                      color: isLight ? '#1C1C1E' : '#FAF9F4',
                       lineHeight: 1.3
                     }}>
                       {item.title}
                     </h4>
-                    <span style={{ fontSize: '0.68rem', color: isLight ? '#94a3b8' : '#64748b', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: '0.68rem', color: isLight ? '#9A9A9F' : '#77777C', whiteSpace: 'nowrap' }}>
                       {formatTimeAgo(item.timestamp)}
                     </span>
                   </div>
@@ -380,7 +379,7 @@ export function NotificationsCenterModal({
                     margin: '3px 0 0',
                     fontSize: '0.78rem',
                     lineHeight: '1.4',
-                    color: isLight ? '#334155' : '#cbd5e1',
+                    color: isLight ? '#444449' : '#D4D3CE',
                     wordBreak: 'break-word'
                   }}>
                     {item.body}
@@ -394,7 +393,7 @@ export function NotificationsCenterModal({
                         style={{
                           background: 'transparent',
                           border: 'none',
-                          color: '#3b82f6',
+                          color: '#22506B',
                           fontSize: '0.7rem',
                           fontWeight: 700,
                           cursor: 'pointer',
@@ -416,7 +415,7 @@ export function NotificationsCenterModal({
                       style={{
                         background: 'transparent',
                         border: 'none',
-                        color: isLight ? '#94a3b8' : '#64748b',
+                        color: isLight ? '#9A9A9F' : '#77777C',
                         fontSize: '0.7rem',
                         cursor: 'pointer',
                         display: 'inline-flex',
@@ -440,20 +439,20 @@ export function NotificationsCenterModal({
         {/* Rodapé */}
         <div style={{
           padding: '10px 16px',
-          borderTop: isLight ? '1px solid #f1f5f9' : '1px solid rgba(255, 255, 255, 0.08)',
+          borderTop: isLight ? '1px solid #F1F0EB' : '1px solid rgba(255, 255, 255, 0.08)',
           display: 'flex',
           justifyContent: 'flex-end',
-          background: isLight ? '#f8fafc' : 'rgba(30, 41, 59, 0.3)'
+          background: isLight ? '#FAF9F4' : 'rgba(42,42,45, 0.3)'
         }}>
           <button
             type="button"
             onClick={onClose}
             style={{
               padding: '6px 16px',
-              borderRadius: '8px',
-              border: isLight ? '1px solid #cbd5e1' : '1px solid rgba(255, 255, 255, 0.15)',
+              borderRadius: '4px',
+              border: isLight ? '1px solid #D4D3CE' : '1px solid rgba(255, 255, 255, 0.15)',
               background: isLight ? '#ffffff' : 'rgba(255, 255, 255, 0.05)',
-              color: isLight ? '#0f172a' : '#ffffff',
+              color: isLight ? '#1C1C1E' : '#ffffff',
               fontWeight: 600,
               fontSize: '0.8rem',
               cursor: 'pointer'
