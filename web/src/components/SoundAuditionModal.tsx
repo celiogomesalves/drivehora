@@ -190,15 +190,15 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
       <div
         className="modal-themed-surface"
         style={{
-          borderRadius: '24px',
+          borderRadius: '8px',
           width: '100%',
           maxWidth: '640px',
           maxHeight: '90vh',
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: 'var(--bg-surface, #0f172a)',
-          color: 'var(--text-primary, #f8fafc)',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(99, 102, 241, 0.25)',
+          backgroundColor: 'var(--bg-surface, #0E2A2F)',
+          color: 'var(--text-primary, #F6F8F8)',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(194,105,58, 0.25)',
           overflow: 'hidden'
         }}
         onClick={e => e.stopPropagation()}
@@ -211,7 +211,7 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: 'var(--bg-secondary, #1e293b)',
+            backgroundColor: 'var(--bg-secondary, #16393F)',
             borderBottom: '1px solid var(--border-subtle)'
           }}
         >
@@ -220,13 +220,13 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
               style={{
                 width: '40px',
                 height: '40px',
-                borderRadius: '12px',
-                background: 'linear-gradient(135deg, #4f46e5, #818cf8)',
+                borderRadius: '6px',
+                background: '#C2693A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: '#fff',
-                boxShadow: '0 4px 12px rgba(99, 102, 241, 0.35)',
+                boxShadow: '0 4px 12px rgba(194,105,58, 0.35)',
                 flexShrink: 0
               }}
             >
@@ -266,7 +266,7 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
         <div
           style={{
             padding: '11px 18px',
-            background: 'rgba(99, 102, 241, 0.08)',
+            background: 'rgba(194,105,58, 0.08)',
             borderBottom: '1px solid var(--border-subtle)',
             display: 'flex',
             alignItems: 'center',
@@ -293,9 +293,9 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
                 className="modal-themed-card"
                 style={{
                   padding: '14px 16px',
-                  borderRadius: '16px',
-                  backgroundColor: 'var(--bg-card, #1e293b)',
-                  border: isPlaying ? '1px solid var(--primary)' : isPresetActive ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid var(--border-subtle)',
+                  borderRadius: '6px',
+                  backgroundColor: 'var(--bg-card, #16393F)',
+                  border: isPlaying ? '1px solid var(--primary)' : isPresetActive ? '1px solid rgba(46,125,91, 0.4)' : '1px solid var(--border-subtle)',
                   transition: 'all 0.2s ease',
                   display: 'flex',
                   flexDirection: 'column',
@@ -313,12 +313,12 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
                     style={{
                       fontSize: '0.65rem',
                       padding: '3px 8px',
-                      borderRadius: '8px',
+                      borderRadius: '4px',
                       fontWeight: 700,
                       textTransform: 'uppercase',
                       flexShrink: 0,
-                      background: sound.targetUser === 'Motorista' ? 'rgba(245, 158, 11, 0.15)' : sound.targetUser === 'Passageiro' ? 'rgba(37, 99, 235, 0.15)' : 'rgba(16, 185, 129, 0.15)',
-                      color: sound.targetUser === 'Motorista' ? '#d97706' : sound.targetUser === 'Passageiro' ? '#2563eb' : '#059669'
+                      background: sound.targetUser === 'Motorista' ? 'rgba(217,137,79, 0.15)' : sound.targetUser === 'Passageiro' ? 'rgba(14,59,67, 0.15)' : 'rgba(46,125,91, 0.15)',
+                      color: sound.targetUser === 'Motorista' ? '#A9552B' : sound.targetUser === 'Passageiro' ? '#0E3B43' : '#256B4D'
                     }}
                   >
                     {sound.targetUser}
@@ -334,7 +334,7 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
                 <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px', fontSize: '0.72rem' }}>
                   <code style={{
                     padding: '3px 8px',
-                    borderRadius: '6px',
+                    borderRadius: '4px',
                     background: 'var(--border-subtle)',
                     color: 'var(--text-secondary)',
                     fontWeight: 600
@@ -363,11 +363,11 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
                             gap: '4px',
                             fontSize: '0.75rem',
                             fontWeight: 700,
-                            color: '#059669',
-                            background: 'rgba(16, 185, 129, 0.12)',
+                            color: '#256B4D',
+                            background: 'rgba(46,125,91, 0.12)',
                             padding: '6px 12px',
-                            borderRadius: '10px',
-                            border: '1px solid rgba(16, 185, 129, 0.3)'
+                            borderRadius: '4px',
+                            border: '1px solid rgba(46,125,91, 0.3)'
                           }}
                         >
                           <CheckCircle2 size={15} />
@@ -388,10 +388,10 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
                             fontSize: '0.75rem',
                             fontWeight: 700,
                             color: '#b45309',
-                            background: 'rgba(245, 158, 11, 0.12)',
+                            background: 'rgba(217,137,79, 0.12)',
                             padding: '6px 12px',
-                            borderRadius: '10px',
-                            border: '1px solid rgba(245, 158, 11, 0.35)',
+                            borderRadius: '4px',
+                            border: '1px solid rgba(217,137,79, 0.35)',
                             cursor: 'pointer'
                           }}
                         >
@@ -406,9 +406,9 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
                     onClick={() => sound.playCustom ? sound.playCustom() : playNotificationSound(sound.category)}
                     style={{
                       padding: '7px 18px',
-                      borderRadius: '10px',
+                      borderRadius: '4px',
                       border: 'none',
-                      background: isPlaying ? '#10b981' : 'linear-gradient(135deg, #4f46e5, #6366f1)',
+                      background: isPlaying ? '#2E7D5B' : '#C2693A',
                       color: '#ffffff',
                       fontWeight: 700,
                       fontSize: '0.82rem',
@@ -416,7 +416,7 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '6px',
-                      boxShadow: '0 2px 8px rgba(99, 102, 241, 0.25)',
+                      boxShadow: '0 2px 8px rgba(194,105,58, 0.25)',
                       transition: 'all 0.15s ease',
                       marginLeft: 'auto'
                     }}
@@ -439,7 +439,7 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: '12px',
-            backgroundColor: 'var(--bg-secondary, #1e293b)',
+            backgroundColor: 'var(--bg-secondary, #16393F)',
             borderTop: '1px solid var(--border-subtle)'
           }}
         >
@@ -450,7 +450,7 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
             onClick={onClose}
             style={{
               padding: '7px 18px',
-              borderRadius: '10px',
+              borderRadius: '4px',
               border: '1px solid var(--border-subtle)',
               background: 'var(--border-subtle)',
               color: 'var(--text-primary)',

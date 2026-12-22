@@ -66,9 +66,9 @@ export function App() {
     try {
       const saved = localStorage.getItem('drivehora_theme');
       if (saved === 'light' || saved === 'dark') return saved;
-      return 'dark'; // Padrão seguro para preservar a experiência atual
+      return 'light'; // Padrão clássico claro
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 
@@ -2611,26 +2611,26 @@ export function App() {
           }}>
             <div style={{
               background: '#0d1527',
-              border: '1px solid rgba(239, 68, 68, 0.4)',
-              borderRadius: '24px',
+              border: '1px solid rgba(192,57,43, 0.4)',
+              borderRadius: '8px',
               padding: '32px 28px',
               maxWidth: '460px',
               width: '100%',
               textAlign: 'center',
-              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(239, 68, 68, 0.2)',
+              boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(192,57,43, 0.2)',
               animation: 'slideUp 0.3s ease-out'
             }}>
               <div style={{
                 width: '64px',
                 height: '64px',
                 borderRadius: '50%',
-                background: 'rgba(239, 68, 68, 0.15)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
+                background: 'rgba(192,57,43, 0.15)',
+                border: '1px solid rgba(192,57,43, 0.3)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 margin: '0 auto 20px',
-                color: '#ef4444'
+                color: '#C0392B'
               }}>
                 <ShieldAlert size={36} />
               </div>
@@ -2641,13 +2641,13 @@ export function App() {
 
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.5, marginBottom: '20px' }}>
                 Sua conta foi conectada em outro dispositivo: <br />
-                <strong style={{ color: '#ef4444' }}>{forcedLogoutNotice.activeDevice}</strong>.
+                <strong style={{ color: '#C0392B' }}>{forcedLogoutNotice.activeDevice}</strong>.
               </p>
 
               <div style={{
-                background: 'rgba(239, 68, 68, 0.08)',
-                border: '1px solid rgba(239, 68, 68, 0.2)',
-                borderRadius: '12px',
+                background: 'rgba(192,57,43, 0.08)',
+                border: '1px solid rgba(192,57,43, 0.2)',
+                borderRadius: '6px',
                 padding: '12px 14px',
                 fontSize: '0.82rem',
                 color: '#fca5a5',
@@ -2665,11 +2665,11 @@ export function App() {
                   background: 'var(--primary-gradient)',
                   color: '#fff',
                   border: 'none',
-                  borderRadius: '12px',
+                  borderRadius: '6px',
                   fontWeight: 700,
                   fontSize: '0.95rem',
                   cursor: 'pointer',
-                  boxShadow: '0 4px 15px rgba(99, 102, 241, 0.35)'
+                  boxShadow: '0 4px 15px rgba(194,105,58, 0.35)'
                 }}
               >
                 Entendido, Fazer Novo Login
@@ -2690,7 +2690,7 @@ export function App() {
       {/* Barra de Notificações / Permissão do Navegador */}
       {typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'default' && (
         <div style={{
-          background: 'linear-gradient(90deg, #4338ca, #6366f1)',
+          background: '#A9552B',
           color: '#fff',
           padding: '8px 16px',
           fontSize: '0.8rem',
@@ -2713,10 +2713,10 @@ export function App() {
             }}
             style={{
               background: '#fff',
-              color: '#4338ca',
+              color: '#A9552B',
               border: 'none',
               padding: '4px 12px',
-              borderRadius: '10px',
+              borderRadius: '4px',
               fontWeight: 800,
               cursor: 'pointer',
               fontSize: '0.75rem'
@@ -2729,7 +2729,7 @@ export function App() {
 
       {/* Top Header Logado */}
       <header className="app-header" style={{
-        background: 'rgba(9, 13, 22, 0.95)',
+        background: 'rgba(8,30,34, 0.95)',
         backdropFilter: 'blur(20px)',
         borderBottom: '1px solid var(--border-subtle)',
         position: 'sticky',
@@ -2782,11 +2782,11 @@ export function App() {
                       textTransform: 'uppercase',
                       fontWeight: 800,
                       letterSpacing: '0.05em',
-                      background: 'rgba(245, 158, 11, 0.2)',
-                      color: '#f59e0b',
+                      background: 'rgba(217,137,79, 0.2)',
+                      color: '#D9894F',
                       padding: '2px 6px',
-                      borderRadius: '8px',
-                      border: '1px solid rgba(245, 158, 11, 0.4)',
+                      borderRadius: '4px',
+                      border: '1px solid rgba(217,137,79, 0.4)',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '3px'
@@ -2798,10 +2798,10 @@ export function App() {
                       fontSize: '0.65rem',
                       textTransform: 'uppercase',
                       fontWeight: 700,
-                      background: 'rgba(99, 102, 241, 0.2)',
-                      color: '#818cf8',
+                      background: 'rgba(194,105,58, 0.2)',
+                      color: '#D9894F',
                       padding: '2px 6px',
-                      borderRadius: '8px'
+                      borderRadius: '4px'
                     }}>v1.0</span>
                   )}
                 </div>
@@ -2820,10 +2820,10 @@ export function App() {
                     gap: '6px',
                     fontSize: '0.75rem',
                     padding: '6px 12px',
-                    background: dbConnected ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
-                    color: dbConnected ? '#10b981' : '#f59e0b',
-                    border: `1px solid ${dbConnected ? 'rgba(16, 185, 129, 0.3)' : 'rgba(245, 158, 11, 0.3)'}`,
-                    borderRadius: '20px',
+                    background: dbConnected ? 'rgba(46,125,91, 0.15)' : 'rgba(217,137,79, 0.15)',
+                    color: dbConnected ? '#2E7D5B' : '#D9894F',
+                    border: `1px solid ${dbConnected ? 'rgba(46,125,91, 0.3)' : 'rgba(217,137,79, 0.3)'}`,
+                    borderRadius: '6px',
                     cursor: 'pointer',
                     fontWeight: 600
                   }}
@@ -2841,11 +2841,11 @@ export function App() {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  background: theme === 'light' ? '#f1f5f9' : 'rgba(255, 255, 255, 0.06)',
+                  background: theme === 'light' ? '#EEF2F2' : 'rgba(255, 255, 255, 0.06)',
                   padding: '3px',
-                  borderRadius: '20px',
+                  borderRadius: '6px',
                   cursor: 'pointer',
-                  border: `1px solid ${theme === 'light' ? '#cbd5e1' : 'var(--border-subtle)'}`,
+                  border: `1px solid ${theme === 'light' ? '#CBD6D7' : 'var(--border-subtle)'}`,
                   userSelect: 'none',
                   transition: 'all 0.2s ease',
                   gap: '2px'
@@ -2857,15 +2857,15 @@ export function App() {
                   alignItems: 'center',
                   gap: '4px',
                   padding: '3px 8px',
-                  borderRadius: '16px',
+                  borderRadius: '6px',
                   fontSize: '0.7rem',
                   fontWeight: 700,
                   background: theme === 'light' ? '#ffffff' : 'transparent',
-                  color: theme === 'light' ? '#2563eb' : 'var(--text-muted)',
+                  color: theme === 'light' ? '#0E3B43' : 'var(--text-muted)',
                   boxShadow: theme === 'light' ? '0 1px 3px rgba(0, 0, 0, 0.1)' : 'none',
                   transition: 'all 0.2s ease'
                 }}>
-                  <Sun size={12} color={theme === 'light' ? '#f59e0b' : 'currentColor'} />
+                  <Sun size={12} color={theme === 'light' ? '#D9894F' : 'currentColor'} />
                   <span className="hide-on-mobile">Claro</span>
                 </div>
                 <div style={{
@@ -2873,16 +2873,16 @@ export function App() {
                   alignItems: 'center',
                   gap: '4px',
                   padding: '3px 8px',
-                  borderRadius: '16px',
+                  borderRadius: '6px',
                   fontSize: '0.7rem',
                   fontWeight: 700,
-                  background: theme === 'dark' ? 'rgba(99, 102, 241, 0.25)' : 'transparent',
-                  color: theme === 'dark' ? '#a5b4fc' : '#64748b',
+                  background: theme === 'dark' ? 'rgba(194,105,58, 0.25)' : 'transparent',
+                  color: theme === 'dark' ? '#E8B896' : '#6B8084',
                   boxShadow: theme === 'dark' ? '0 1px 3px rgba(0, 0, 0, 0.2)' : 'none',
-                  border: theme === 'dark' ? '1px solid rgba(99, 102, 241, 0.4)' : '1px solid transparent',
+                  border: theme === 'dark' ? '1px solid rgba(194,105,58, 0.4)' : '1px solid transparent',
                   transition: 'all 0.2s ease'
                 }}>
-                  <Moon size={12} color={theme === 'dark' ? '#818cf8' : 'currentColor'} />
+                  <Moon size={12} color={theme === 'dark' ? '#D9894F' : 'currentColor'} />
                   <span className="hide-on-mobile">Escuro</span>
                 </div>
               </div>
@@ -2897,15 +2897,15 @@ export function App() {
                     alignItems: 'center',
                     gap: '5px',
                     padding: '4px 10px',
-                    borderRadius: '20px',
+                    borderRadius: '6px',
                     fontSize: '0.72rem',
                     fontWeight: 700,
-                    background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(129, 140, 248, 0.2))',
-                    border: '1px solid rgba(99, 102, 241, 0.35)',
-                    color: 'var(--primary-color, #818cf8)',
+                    background: 'rgba(194,105,58, 0.15)',
+                    border: '1px solid rgba(194,105,58, 0.35)',
+                    color: 'var(--primary-color, #D9894F)',
                     cursor: 'pointer',
                     transition: 'all 0.2s ease',
-                    boxShadow: '0 2px 8px rgba(99, 102, 241, 0.15)'
+                    boxShadow: '0 2px 8px rgba(194,105,58, 0.15)'
                   }}
                 >
                   <Music size={12} />
@@ -2920,7 +2920,7 @@ export function App() {
                   width: '24px',
                   height: '24px',
                   borderRadius: '50%',
-                  background: isUserAdmin ? '#f59e0b' : currentUser.role === 'driver' ? '#10b981' : '#6366f1',
+                  background: isUserAdmin ? '#D9894F' : currentUser.role === 'driver' ? '#2E7D5B' : '#C2693A',
                   color: isUserAdmin ? '#000' : '#fff',
                   display: 'flex',
                   alignItems: 'center',
@@ -2935,7 +2935,7 @@ export function App() {
                   <span className="user-name" style={{ fontSize: '0.75rem', fontWeight: 700, maxWidth: '90px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {currentUser.fullName.split(' ')[0]}
                   </span>
-                  <span className="user-role" style={{ fontSize: '0.6rem', color: isUserAdmin ? '#f59e0b' : undefined }}>
+                  <span className="user-role" style={{ fontSize: '0.6rem', color: isUserAdmin ? '#D9894F' : undefined }}>
                     {isUserAdmin ? 'Admin' : currentUser.role === 'client' ? 'Passageiro' : 'Motorista'}
                   </span>
                 </div>
@@ -2945,13 +2945,13 @@ export function App() {
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#ef4444',
+                    color: '#C0392B',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     padding: '4px',
-                    borderRadius: '6px',
+                    borderRadius: '4px',
                     flexShrink: 0
                   }}
                 >
@@ -2964,15 +2964,15 @@ export function App() {
           {/* Linha 2: Navegação Horizontal Responsiva (Sem Quebras ou Informações Cortadas) */}
           <nav className="header-nav-container" style={{
             padding: '4px 6px',
-            borderRadius: '12px'
+            borderRadius: '6px'
           }}>
             {isUserAdmin && (
               <button
                 onClick={() => setActiveTab('admin')}
                 className={`header-tab-btn ${activeTab === 'admin' ? 'active admin' : ''}`}
                 style={{
-                  background: activeTab === 'admin' ? 'linear-gradient(135deg, #f59e0b, #d97706)' : 'transparent',
-                  color: activeTab === 'admin' ? '#000' : '#f59e0b',
+                  background: activeTab === 'admin' ? '#D9894F' : 'transparent',
+                  color: activeTab === 'admin' ? '#000' : '#D9894F',
                   fontWeight: 700
                 }}
               >
@@ -3006,7 +3006,7 @@ export function App() {
                 }}
                 className={`header-tab-btn ${activeTab === 'driver' ? 'active driver' : ''}`}
                 style={{
-                  background: activeTab === 'driver' ? 'linear-gradient(135deg, #10b981, #059669)' : 'transparent',
+                  background: activeTab === 'driver' ? '#2E7D5B' : 'transparent',
                   color: activeTab === 'driver' ? '#fff' : undefined
                 }}
               >
@@ -3014,11 +3014,11 @@ export function App() {
                 <span>Motorista</span>
                 {pendingRides.length > 0 && (
                   <span style={{
-                    background: '#ef4444',
+                    background: '#C0392B',
                     color: '#fff',
                     fontSize: '0.65rem',
                     padding: '1px 5px',
-                    borderRadius: '10px'
+                    borderRadius: '4px'
                   }}>{pendingRides.length}</span>
                 )}
               </button>
@@ -3028,7 +3028,7 @@ export function App() {
               onClick={() => setActiveTab('mobile')}
               className={`header-tab-btn ${activeTab === 'mobile' ? 'active mobile' : ''}`}
               style={{
-                background: activeTab === 'mobile' ? '#f59e0b' : 'transparent',
+                background: activeTab === 'mobile' ? '#D9894F' : 'transparent',
                 color: activeTab === 'mobile' ? '#000' : undefined
               }}
               title="Compartilhar aplicativo"
@@ -3054,12 +3054,12 @@ export function App() {
               <span className="hide-on-mobile">Notificações</span>
               {unreadNotificationsCount > 0 && (
                 <span style={{
-                  background: '#ef4444',
+                  background: '#C0392B',
                   color: '#ffffff',
                   fontSize: '0.65rem',
                   fontWeight: 800,
                   padding: '1px 6px',
-                  borderRadius: '10px'
+                  borderRadius: '4px'
                 }}>
                   {unreadNotificationsCount}
                 </span>
@@ -3072,8 +3072,8 @@ export function App() {
                 className="header-saldo-badge"
                 onClick={toggleHideBalance}
                 style={{
-                  background: clientWallet.balance >= 0 ? (theme === 'light' ? 'rgba(16, 185, 129, 0.08)' : 'rgba(16, 185, 129, 0.12)') : 'rgba(239, 68, 68, 0.12)',
-                  border: `1px solid ${clientWallet.balance >= 0 ? (theme === 'light' ? 'rgba(16, 185, 129, 0.25)' : 'rgba(16, 185, 129, 0.35)') : 'rgba(239, 68, 68, 0.35)'}`,
+                  background: clientWallet.balance >= 0 ? (theme === 'light' ? 'rgba(46,125,91, 0.08)' : 'rgba(46,125,91, 0.12)') : 'rgba(192,57,43, 0.12)',
+                  border: `1px solid ${clientWallet.balance >= 0 ? (theme === 'light' ? 'rgba(46,125,91, 0.25)' : 'rgba(46,125,91, 0.35)') : 'rgba(192,57,43, 0.35)'}`,
                   cursor: 'pointer',
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -3082,16 +3082,16 @@ export function App() {
                 }}
                 title={hideBalance ? "Clique para exibir o saldo" : "Clique para ocultar o saldo"}
               >
-                <span className="saldo-label" style={{ fontSize: '0.72rem', color: clientWallet.balance >= 0 ? (theme === 'light' ? '#047857' : '#a7f3d0') : '#ef4444', fontWeight: 600 }}>
+                <span className="saldo-label" style={{ fontSize: '0.72rem', color: clientWallet.balance >= 0 ? (theme === 'light' ? '#1E5A40' : '#C4E3D3') : '#C0392B', fontWeight: 600 }}>
                   Saldo
                 </span>
-                <strong className="saldo-value" style={{ fontSize: '0.82rem', color: clientWallet.balance >= 0 ? (theme === 'light' ? '#059669' : '#10b981') : '#ef4444', fontWeight: 800 }}>
+                <strong className="saldo-value" style={{ fontSize: '0.82rem', color: clientWallet.balance >= 0 ? (theme === 'light' ? '#256B4D' : '#2E7D5B') : '#C0392B', fontWeight: 800 }}>
                   {hideBalance ? '••••••' : formatCurrency(clientWallet.balance)}
                 </strong>
                 {hideBalance ? (
-                  <EyeOff size={13} style={{ color: clientWallet.balance >= 0 ? (theme === 'light' ? '#059669' : '#10b981') : '#ef4444', opacity: 0.8 }} />
+                  <EyeOff size={13} style={{ color: clientWallet.balance >= 0 ? (theme === 'light' ? '#256B4D' : '#2E7D5B') : '#C0392B', opacity: 0.8 }} />
                 ) : (
-                  <Eye size={13} style={{ color: clientWallet.balance >= 0 ? (theme === 'light' ? '#059669' : '#10b981') : '#ef4444', opacity: 0.8 }} />
+                  <Eye size={13} style={{ color: clientWallet.balance >= 0 ? (theme === 'light' ? '#256B4D' : '#2E7D5B') : '#C0392B', opacity: 0.8 }} />
                 )}
               </div>
             )}
@@ -3124,7 +3124,7 @@ export function App() {
             </button>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-              <div style={{ background: 'rgba(16, 185, 129, 0.2)', padding: '8px', borderRadius: '10px', color: '#10b981' }}>
+              <div style={{ background: 'rgba(46,125,91, 0.2)', padding: '8px', borderRadius: '4px', color: '#2E7D5B' }}>
                 <Database size={20} />
               </div>
               <h3 style={{ fontSize: '1.2rem', fontWeight: 700 }}>Conectar banco de dados</h3>
@@ -3191,11 +3191,11 @@ export function App() {
           <div className="animate-modal-alert" style={{
             maxWidth: '540px',
             width: '100%',
-            background: 'linear-gradient(145deg, #0b1120, #1e1b4b)',
-            border: '2px solid #6366f1',
-            borderRadius: '24px',
+            background: '#0b1120',
+            border: '2px solid #C2693A',
+            borderRadius: '8px',
             padding: '26px',
-            boxShadow: '0 0 50px rgba(99, 102, 241, 0.6), 0 20px 40px rgba(0,0,0,0.8)',
+            boxShadow: '0 0 50px rgba(194,105,58, 0.6), 0 20px 40px rgba(0,0,0,0.8)',
             position: 'relative',
             overflow: 'hidden'
           }}>
@@ -3212,10 +3212,10 @@ export function App() {
                 height: '100%',
                 width: incomingRide.isScheduled ? '100%' : `${(driverSecondsRemaining / DRIVER_ACCEPT_TIMEOUT_SECS) * 100}%`,
                 background: incomingRide.isScheduled 
-                  ? 'linear-gradient(90deg, #3b82f6, #6366f1)' 
+                  ? '#1B5E6A' 
                   : driverSecondsRemaining <= 10 
-                  ? 'linear-gradient(90deg, #ef4444, #f97316)' 
-                  : 'linear-gradient(90deg, #10b981, #6366f1)',
+                  ? '#C0392B' 
+                  : '#2E7D5B',
                 transition: 'width 1s linear'
               }} />
             </div>
@@ -3230,27 +3230,27 @@ export function App() {
                     width: '100%',
                     height: '100%',
                     borderRadius: '50%',
-                    border: `2px solid ${incomingRide.isScheduled ? 'rgba(59, 130, 246, 0.7)' : 'rgba(239, 68, 68, 0.7)'}`
+                    border: `2px solid ${incomingRide.isScheduled ? 'rgba(27,94,106, 0.7)' : 'rgba(192,57,43, 0.7)'}`
                   }}></div>
                   <div className="animate-sonar-ring-2" style={{
                     position: 'absolute',
                     width: '100%',
                     height: '100%',
                     borderRadius: '50%',
-                    border: `2px solid ${incomingRide.isScheduled ? 'rgba(59, 130, 246, 0.5)' : 'rgba(239, 68, 68, 0.5)'}`
+                    border: `2px solid ${incomingRide.isScheduled ? 'rgba(27,94,106, 0.5)' : 'rgba(192,57,43, 0.5)'}`
                   }}></div>
                   <div style={{
                     width: '40px',
                     height: '40px',
                     borderRadius: '50%',
                     background: incomingRide.isScheduled 
-                      ? 'linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(30, 58, 138, 0.5))' 
-                      : 'linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(127, 29, 29, 0.5))',
-                    border: `1.5px solid ${incomingRide.isScheduled ? 'rgba(59, 130, 246, 0.6)' : 'rgba(239, 68, 68, 0.6)'}`,
+                      ? 'rgba(27,94,106, 0.3)' 
+                      : 'rgba(192,57,43, 0.3)',
+                    border: `1.5px solid ${incomingRide.isScheduled ? 'rgba(27,94,106, 0.6)' : 'rgba(192,57,43, 0.6)'}`,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: incomingRide.isScheduled ? '#60a5fa' : '#ef4444'
+                    color: incomingRide.isScheduled ? '#60a5fa' : '#C0392B'
                   }}>
                     <BellRing size={22} className="animate-bounce" />
                   </div>
@@ -3260,7 +3260,7 @@ export function App() {
                   <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fff', margin: 0, letterSpacing: '-0.02em' }}>
                     {incomingRide.isScheduled ? '📅 CORRIDA AGENDADA!' : 'NOVA SOLICITAÇÃO!'}
                   </h3>
-                  <span style={{ fontSize: '0.8rem', color: incomingRide.isScheduled ? '#93c5fd' : '#a5b4fc', fontWeight: 600 }}>
+                  <span style={{ fontSize: '0.8rem', color: incomingRide.isScheduled ? '#9CC4CA' : '#E8B896', fontWeight: 600 }}>
                     {incomingRide.isScheduled 
                       ? `Prevista para: ${formatScheduledDate(incomingRide.scheduledFor)}`
                       : 'Aceite antes do tempo esgotar'}
@@ -3276,10 +3276,10 @@ export function App() {
                     alignItems: 'center',
                     gap: '6px',
                     padding: '6px 12px',
-                    borderRadius: '16px',
-                    background: 'rgba(59, 130, 246, 0.25)',
-                    border: '1.5px solid #3b82f6',
-                    color: '#93c5fd',
+                    borderRadius: '6px',
+                    background: 'rgba(27,94,106, 0.25)',
+                    border: '1.5px solid #1B5E6A',
+                    color: '#9CC4CA',
                     fontWeight: 800,
                     fontSize: '0.85rem'
                   }}>
@@ -3292,9 +3292,9 @@ export function App() {
                     alignItems: 'center',
                     gap: '6px',
                     padding: '6px 12px',
-                    borderRadius: '16px',
-                    background: driverSecondsRemaining <= 10 ? 'rgba(239, 68, 68, 0.25)' : 'rgba(99, 102, 241, 0.25)',
-                    border: `1.5px solid ${driverSecondsRemaining <= 10 ? '#ef4444' : '#6366f1'}`,
+                    borderRadius: '6px',
+                    background: driverSecondsRemaining <= 10 ? 'rgba(192,57,43, 0.25)' : 'rgba(194,105,58, 0.25)',
+                    border: `1.5px solid ${driverSecondsRemaining <= 10 ? '#C0392B' : '#C2693A'}`,
                     color: driverSecondsRemaining <= 10 ? '#fca5a5' : '#c7d2fe',
                     fontWeight: 800,
                     fontSize: '0.9rem'
@@ -3311,7 +3311,7 @@ export function App() {
                   style={{ padding: '6px 10px', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '4px' }}
                   title={isMuted ? 'Desmutar alerta sonoro' : 'Mutar alerta sonoro'}
                 >
-                  {isMuted ? <VolumeX size={16} color="#ef4444" /> : <Volume2 size={16} color="#10b981" />}
+                  {isMuted ? <VolumeX size={16} color="#C0392B" /> : <Volume2 size={16} color="#2E7D5B" />}
                 </button>
               </div>
             </div>
@@ -3324,27 +3324,27 @@ export function App() {
               <div style={{
                 marginBottom: '14px',
                 padding: '10px 14px',
-                borderRadius: '14px',
-                background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(245, 158, 11, 0.25))',
-                border: '1.5px solid rgba(245, 158, 11, 0.6)',
+                borderRadius: '6px',
+                background: 'rgba(192,57,43, 0.25)',
+                border: '1.5px solid rgba(217,137,79, 0.6)',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
                 color: '#fef08a',
                 fontSize: '0.84rem',
                 fontWeight: 800,
-                boxShadow: '0 0 15px rgba(245, 158, 11, 0.3)'
+                boxShadow: '0 0 15px rgba(217,137,79, 0.3)'
               }}>
-                <Heart size={18} fill="#ef4444" color="#ef4444" style={{ flexShrink: 0 }} />
+                <Heart size={18} fill="#C0392B" color="#C0392B" style={{ flexShrink: 0 }} />
                 <span>⭐ VOCÊ É MOTORISTA FAVORITO DESTE PASSAGEIRO! Chamada prioritária exclusiva.</span>
               </div>
             )}
 
             {/* Itinerário */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.9)',
+              background: 'rgba(14,42,47, 0.9)',
               border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: '16px',
+              borderRadius: '6px',
               padding: '16px',
               display: 'flex',
               flexDirection: 'column',
@@ -3352,7 +3352,7 @@ export function App() {
               marginBottom: '16px'
             }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#6366f1', marginTop: '5px' }}></div>
+                <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#C2693A', marginTop: '5px' }}></div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>📍 Ponto de Partida</div>
                   <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#fff' }}>{incomingRide.origin}</div>
@@ -3360,7 +3360,7 @@ export function App() {
               </div>
 
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                <div style={{ width: '10px', height: '10px', borderRadius: '2px', background: '#10b981', marginTop: '5px' }}></div>
+                <div style={{ width: '10px', height: '10px', borderRadius: '2px', background: '#2E7D5B', marginTop: '5px' }}></div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>🏁 Destino Principal / Roteiro</div>
                   <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#fff' }}>{incomingRide.destination}</div>
@@ -3376,19 +3376,19 @@ export function App() {
               {safeAmenitiesArray(incomingRide.requiredAmenities).length > 0 && (
                 <div style={{
                   padding: '8px 12px',
-                  borderRadius: '10px',
-                  background: 'rgba(59, 130, 246, 0.12)',
-                  border: '1px solid rgba(59, 130, 246, 0.3)',
+                  borderRadius: '4px',
+                  background: 'rgba(27,94,106, 0.12)',
+                  border: '1px solid rgba(27,94,106, 0.3)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
                   fontSize: '0.75rem',
-                  color: '#93c5fd'
+                  color: '#9CC4CA'
                 }}>
                   <span>✨ <strong>Comodidades Requeridas:</strong></span>
                   <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                     {safeAmenitiesArray(incomingRide.requiredAmenities).map(am => (
-                      <span key={am} style={{ background: 'rgba(59, 130, 246, 0.25)', padding: '2px 8px', borderRadius: '6px', fontWeight: 700 }}>
+                      <span key={am} style={{ background: 'rgba(27,94,106, 0.25)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
                         {am === 'acessibilidade_pcd' ? '♿ Adaptado PCD' : am === 'ar_condicionado' ? '❄️ Ar-Condicionado' : am === 'pet_friendly' ? '🐾 Pet Friendly' : am}
                       </span>
                     ))}
@@ -3400,11 +3400,11 @@ export function App() {
               <div style={{
                 marginTop: '4px',
                 padding: '8px 12px',
-                borderRadius: '10px',
+                borderRadius: '4px',
                 background: incomingRide.paymentMethod === 'cash' || incomingRide.paymentMethod === 'card_machine' 
-                  ? 'rgba(245, 158, 11, 0.15)' 
-                  : 'rgba(16, 185, 129, 0.15)',
-                border: `1px solid ${incomingRide.paymentMethod === 'cash' || incomingRide.paymentMethod === 'card_machine' ? 'rgba(245, 158, 11, 0.3)' : 'rgba(16, 185, 129, 0.3)'}`,
+                  ? 'rgba(217,137,79, 0.15)' 
+                  : 'rgba(46,125,91, 0.15)',
+                border: `1px solid ${incomingRide.paymentMethod === 'cash' || incomingRide.paymentMethod === 'card_machine' ? 'rgba(217,137,79, 0.3)' : 'rgba(46,125,91, 0.3)'}`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -3412,7 +3412,7 @@ export function App() {
               }}>
                 <span style={{ color: 'var(--text-secondary)' }}>💳 Pagamento:</span>
                 <strong style={{
-                  color: incomingRide.paymentMethod === 'cash' || incomingRide.paymentMethod === 'card_machine' ? '#f59e0b' : '#10b981',
+                  color: incomingRide.paymentMethod === 'cash' || incomingRide.paymentMethod === 'card_machine' ? '#D9894F' : '#2E7D5B',
                   fontWeight: 800
                 }}>
                   {incomingRide.paymentMethod === 'pix' && '⚡ Pix pelo App'}
@@ -3426,9 +3426,9 @@ export function App() {
 
             {/* Demonstrativo Financeiro Completo com Taxa Abatida */}
             <div style={{
-              background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(99, 102, 241, 0.15))',
-              border: '1px solid rgba(16, 185, 129, 0.4)',
-              borderRadius: '16px',
+              background: 'rgba(46,125,91, 0.15)',
+              border: '1px solid rgba(46,125,91, 0.4)',
+              borderRadius: '6px',
               padding: '16px',
               marginBottom: '20px'
             }}>
@@ -3445,8 +3445,8 @@ export function App() {
               <div style={{ height: '1px', background: 'rgba(255, 255, 255, 0.1)', margin: '8px 0' }}></div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#10b981' }}>SEU GANHO LÍQUIDO:</span>
-                <strong style={{ fontSize: '1.6rem', fontWeight: 900, color: '#10b981' }}>
+                <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#2E7D5B' }}>SEU GANHO LÍQUIDO:</span>
+                <strong style={{ fontSize: '1.6rem', fontWeight: 900, color: '#2E7D5B' }}>
                   {formatCurrency(incomingRide.driverNet)}
                 </strong>
               </div>
@@ -3467,7 +3467,7 @@ export function App() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '10px',
-                  boxShadow: '0 0 25px rgba(16, 185, 129, 0.6)'
+                  boxShadow: '0 0 25px rgba(46,125,91, 0.6)'
                 }}
               >
                 <CheckCircle2 size={22} />
@@ -3528,11 +3528,11 @@ export function App() {
                     position: 'absolute',
                     inset: 0,
                     borderRadius: '50%',
-                    border: '3px solid rgba(99, 102, 241, 0.15)',
-                    borderTopColor: '#6366f1',
+                    border: '3px solid rgba(194,105,58, 0.15)',
+                    borderTopColor: '#C2693A',
                     animation: 'spin 1s linear infinite'
                   }} />
-                  <Car size={36} color="#6366f1" style={{ animation: 'pulse 2s infinite' }} />
+                  <Car size={36} color="#C2693A" style={{ animation: 'pulse 2s infinite' }} />
                 </div>
 
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '8px' }}>
@@ -3547,11 +3547,11 @@ export function App() {
                   alignItems: 'center',
                   gap: '8px',
                   padding: '8px 16px',
-                  background: 'rgba(99, 102, 241, 0.08)',
-                  borderRadius: '20px',
-                  border: '1px solid rgba(99, 102, 241, 0.2)',
+                  background: 'rgba(194,105,58, 0.08)',
+                  borderRadius: '6px',
+                  border: '1px solid rgba(194,105,58, 0.2)',
                   fontSize: '0.8rem',
-                  color: '#818cf8',
+                  color: '#D9894F',
                   fontWeight: 600
                 }}>
                   <RefreshCw size={14} style={{ animation: 'spin 1.5s linear infinite' }} />
@@ -3574,7 +3574,7 @@ export function App() {
                   <button
                     onClick={() => setClientSubTab('request')}
                     className={clientSubTab === 'request' ? 'btn-primary' : 'btn-outline'}
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '14px' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '6px' }}
                   >
                     <Car size={18} />
                     <span>Solicitar Corrida</span>
@@ -3583,18 +3583,18 @@ export function App() {
                   <button
                     onClick={() => setClientSubTab('scheduled')}
                     className={clientSubTab === 'scheduled' ? 'btn-primary' : 'btn-outline'}
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '14px', position: 'relative' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '6px', position: 'relative' }}
                   >
                     <Calendar size={18} />
                     <span>Agendadas</span>
                     {clientScheduledRides.length > 0 && (
                       <span style={{
-                        background: '#f59e0b',
+                        background: '#D9894F',
                         color: '#000',
                         fontSize: '0.72rem',
                         fontWeight: 800,
                         padding: '1px 7px',
-                        borderRadius: '10px',
+                        borderRadius: '4px',
                         marginLeft: '4px'
                       }}>
                         {clientScheduledRides.length}
@@ -3605,7 +3605,7 @@ export function App() {
                   <button
                     onClick={() => setClientSubTab('nearby_radar')}
                     className={clientSubTab === 'nearby_radar' ? 'btn-primary' : 'btn-outline'}
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '14px' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '6px' }}
                   >
                     <Radio size={18} className="animate-pulse" />
                     <span>Motoristas Próximos (Radar)</span>
@@ -3614,16 +3614,16 @@ export function App() {
                   <button
                     onClick={() => setClientSubTab('favorites')}
                     className={clientSubTab === 'favorites' ? 'btn-primary' : 'btn-outline'}
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '14px' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '6px' }}
                   >
-                    <Heart size={18} fill={clientSubTab === 'favorites' ? '#fff' : '#ef4444'} color={clientSubTab === 'favorites' ? '#fff' : '#ef4444'} />
+                    <Heart size={18} fill={clientSubTab === 'favorites' ? '#fff' : '#C0392B'} color={clientSubTab === 'favorites' ? '#fff' : '#C0392B'} />
                     <span>Meus Favoritos (VIP)</span>
                   </button>
 
                   <button
                     onClick={() => setClientSubTab('history')}
                     className={clientSubTab === 'history' ? 'btn-primary' : 'btn-outline'}
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '14px' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '6px' }}
                   >
                     <Clock size={18} />
                     <span>Histórico de Corridas</span>
@@ -3632,12 +3632,12 @@ export function App() {
                   <button
                     onClick={() => setClientSubTab('profile')}
                     className={clientSubTab === 'profile' ? 'btn-primary' : 'btn-outline'}
-                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '14px' }}
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '6px' }}
                   >
                     <UserCheck size={18} />
                     <span>Meus Dados & CPF</span>
                     {(!clientProfile?.cpf || clientProfile.cpf.replace(/\D/g, '').length !== 11) && (
-                      <span style={{ background: '#ef4444', color: '#fff', fontSize: '0.68rem', padding: '2px 8px', borderRadius: '10px', fontWeight: 800 }}>
+                      <span style={{ background: '#C0392B', color: '#fff', fontSize: '0.68rem', padding: '2px 8px', borderRadius: '4px', fontWeight: 800 }}>
                         Completar
                       </span>
                     )}
@@ -3706,9 +3706,9 @@ export function App() {
                         <div style={{
                           width: '36px',
                           height: '36px',
-                          borderRadius: '10px',
-                          background: 'rgba(245, 158, 11, 0.18)',
-                          color: '#f59e0b',
+                          borderRadius: '4px',
+                          background: 'rgba(217,137,79, 0.18)',
+                          color: '#D9894F',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -3721,11 +3721,11 @@ export function App() {
                             Agendadas
                             {clientScheduledRides.length > 0 && (
                               <span style={{
-                                background: '#f59e0b',
+                                background: '#D9894F',
                                 color: '#000',
                                 fontSize: '0.7rem',
                                 padding: '1px 6px',
-                                borderRadius: '10px',
+                                borderRadius: '4px',
                                 fontWeight: 800
                               }}>
                                 {clientScheduledRides.length}
@@ -3753,7 +3753,7 @@ export function App() {
                           fontSize: '0.82rem',
                           whiteSpace: 'nowrap',
                           flexShrink: 0,
-                          borderRadius: '8px'
+                          borderRadius: '4px'
                         }}
                       >
                         <Calendar size={14} />
@@ -3768,8 +3768,8 @@ export function App() {
                           width: '68px',
                           height: '68px',
                           borderRadius: '50%',
-                          background: 'rgba(245, 158, 11, 0.12)',
-                          color: '#f59e0b',
+                          background: 'rgba(217,137,79, 0.12)',
+                          color: '#D9894F',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -3810,8 +3810,8 @@ export function App() {
                               style={{
                                 padding: 0,
                                 overflow: 'hidden',
-                                border: isAssigned ? '1.5px solid rgba(16, 185, 129, 0.4)' : '1px solid rgba(245, 158, 11, 0.4)',
-                                background: isAssigned ? 'rgba(15, 23, 42, 0.95)' : 'rgba(15, 23, 42, 0.9)',
+                                border: isAssigned ? '1.5px solid rgba(46,125,91, 0.4)' : '1px solid rgba(217,137,79, 0.4)',
+                                background: isAssigned ? 'rgba(14,42,47, 0.95)' : 'rgba(14,42,47, 0.9)',
                                 transition: 'all 0.25s ease'
                               }}
                             >
@@ -3833,9 +3833,9 @@ export function App() {
                                   <div style={{
                                     width: '42px',
                                     height: '42px',
-                                    borderRadius: '12px',
-                                    background: isAssigned ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
-                                    color: isAssigned ? '#10b981' : '#f59e0b',
+                                    borderRadius: '6px',
+                                    background: isAssigned ? 'rgba(46,125,91, 0.15)' : 'rgba(217,137,79, 0.15)',
+                                    color: isAssigned ? '#2E7D5B' : '#D9894F',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
@@ -3851,11 +3851,11 @@ export function App() {
                                       <span style={{
                                         fontSize: '0.7rem',
                                         padding: '3px 8px',
-                                        borderRadius: '8px',
+                                        borderRadius: '4px',
                                         fontWeight: 800,
-                                        background: isAssigned ? 'rgba(16, 185, 129, 0.2)' : 'rgba(245, 158, 11, 0.2)',
-                                        color: isAssigned ? '#34d399' : '#fbbf24',
-                                        border: `1px solid ${isAssigned ? 'rgba(16, 185, 129, 0.4)' : 'rgba(245, 158, 11, 0.4)'}`
+                                        background: isAssigned ? 'rgba(46,125,91, 0.2)' : 'rgba(217,137,79, 0.2)',
+                                        color: isAssigned ? '#5BA580' : '#fbbf24',
+                                        border: `1px solid ${isAssigned ? 'rgba(46,125,91, 0.4)' : 'rgba(217,137,79, 0.4)'}`
                                       }}>
                                         {isAssigned ? '✅ Motorista Confirmado' : '🕒 No Mural de Agendamentos'}
                                       </span>
@@ -3868,7 +3868,7 @@ export function App() {
 
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                                   <div style={{ textAlign: 'right' }}>
-                                    <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#10b981' }}>
+                                    <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#2E7D5B' }}>
                                       {formatCurrency(r.total)}
                                     </div>
                                     <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
@@ -3878,7 +3878,7 @@ export function App() {
                                   <div style={{
                                     width: '32px',
                                     height: '32px',
-                                    borderRadius: '8px',
+                                    borderRadius: '4px',
                                     background: 'rgba(255, 255, 255, 0.05)',
                                     display: 'flex',
                                     alignItems: 'center',
@@ -3902,8 +3902,8 @@ export function App() {
                                 }}>
                                   {/* Rota Completa */}
                                   <div style={{
-                                    background: 'rgba(15, 23, 42, 0.6)',
-                                    borderRadius: '12px',
+                                    background: 'rgba(14,42,47, 0.6)',
+                                    borderRadius: '6px',
                                     padding: '14px',
                                     border: '1px solid var(--border-subtle)',
                                     display: 'flex',
@@ -3911,21 +3911,21 @@ export function App() {
                                     gap: '10px'
                                   }}>
                                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                                      <span style={{ color: '#10b981', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 }}>🟢 Partida:</span>
-                                      <span style={{ fontSize: '0.85rem', color: '#e2e8f0' }}>{r.origin}</span>
+                                      <span style={{ color: '#2E7D5B', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 }}>🟢 Partida:</span>
+                                      <span style={{ fontSize: '0.85rem', color: '#DDE5E6' }}>{r.origin}</span>
                                     </div>
                                     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
-                                      <span style={{ color: '#ef4444', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 }}>🔴 Destino:</span>
-                                      <span style={{ fontSize: '0.85rem', color: '#e2e8f0' }}>{r.destination}</span>
+                                      <span style={{ color: '#C0392B', fontWeight: 700, fontSize: '0.85rem', flexShrink: 0 }}>🔴 Destino:</span>
+                                      <span style={{ fontSize: '0.85rem', color: '#DDE5E6' }}>{r.destination}</span>
                                     </div>
                                   </div>
 
                                   {/* Seção do Motorista Parceiro */}
                                   {isAssigned ? (
                                     <div style={{
-                                      background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%)',
-                                      border: '1px solid rgba(16, 185, 129, 0.3)',
-                                      borderRadius: '12px',
+                                      background: 'rgba(46,125,91, 0.12)',
+                                      border: '1px solid rgba(46,125,91, 0.3)',
+                                      borderRadius: '6px',
                                       padding: '14px 16px',
                                       display: 'flex',
                                       alignItems: 'center',
@@ -3938,8 +3938,8 @@ export function App() {
                                           width: '44px',
                                           height: '44px',
                                           borderRadius: '50%',
-                                          background: 'rgba(16, 185, 129, 0.25)',
-                                          color: '#10b981',
+                                          background: 'rgba(46,125,91, 0.25)',
+                                          color: '#2E7D5B',
                                           display: 'flex',
                                           alignItems: 'center',
                                           justifyContent: 'center',
@@ -3952,31 +3952,31 @@ export function App() {
                                           <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#fff' }}>
                                             {assignedDriver?.driverName || assignedDriver?.fullName || 'Motorista Parceiro Confirmado'}
                                           </div>
-                                          <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '2px' }}>
+                                          <div style={{ fontSize: '0.8rem', color: '#93A5A8', marginTop: '2px' }}>
                                             {assignedDriver?.vehicleBrand ? `${assignedDriver.vehicleBrand} ${assignedDriver.vehicleModel} • Placa ${assignedDriver.vehiclePlate}` : 'Veículo Regularizado'}
                                           </div>
                                         </div>
                                       </div>
 
                                       {assignedDriver?.phone && (
-                                        <div style={{ fontSize: '0.8rem', color: '#a7f3d0', background: 'rgba(16, 185, 129, 0.15)', padding: '6px 12px', borderRadius: '8px' }}>
+                                        <div style={{ fontSize: '0.8rem', color: '#C4E3D3', background: 'rgba(46,125,91, 0.15)', padding: '6px 12px', borderRadius: '4px' }}>
                                           📞 Contato: {assignedDriver.phone}
                                         </div>
                                       )}
                                     </div>
                                   ) : (
                                     <div style={{
-                                      background: 'rgba(245, 158, 11, 0.08)',
-                                      border: '1px solid rgba(245, 158, 11, 0.25)',
-                                      borderRadius: '12px',
+                                      background: 'rgba(217,137,79, 0.08)',
+                                      border: '1px solid rgba(217,137,79, 0.25)',
+                                      borderRadius: '6px',
                                       padding: '12px 16px',
                                       fontSize: '0.83rem',
-                                      color: '#fde68a',
+                                      color: '#F3D3BC',
                                       display: 'flex',
                                       alignItems: 'center',
                                       gap: '10px'
                                     }}>
-                                      <Radio size={18} className="animate-pulse" color="#f59e0b" style={{ flexShrink: 0 }} />
+                                      <Radio size={18} className="animate-pulse" color="#D9894F" style={{ flexShrink: 0 }} />
                                       <span>
                                         <strong>Agendamento em Aberto:</strong> Esta solicitação está disponível no painel de oportunidades para os motoristas parceiros. Você receberá a confirmação assim que um motorista reservar sua agenda.
                                       </span>
@@ -3997,10 +3997,10 @@ export function App() {
                                               fontSize: '0.75rem',
                                               fontWeight: 600,
                                               padding: '4px 10px',
-                                              borderRadius: '8px',
-                                              background: am === 'acessibilidade_pcd' ? 'rgba(59, 130, 246, 0.25)' : 'rgba(255, 255, 255, 0.08)',
-                                              color: am === 'acessibilidade_pcd' ? '#93c5fd' : '#cbd5e1',
-                                              border: am === 'acessibilidade_pcd' ? '1px solid #3b82f6' : '1px solid var(--border-subtle)'
+                                              borderRadius: '4px',
+                                              background: am === 'acessibilidade_pcd' ? 'rgba(27,94,106, 0.25)' : 'rgba(255, 255, 255, 0.08)',
+                                              color: am === 'acessibilidade_pcd' ? '#9CC4CA' : '#CBD6D7',
+                                              border: am === 'acessibilidade_pcd' ? '1px solid #1B5E6A' : '1px solid var(--border-subtle)'
                                             }}
                                           >
                                             {am === 'acessibilidade_pcd' ? '♿ Adaptado PCD' :
@@ -4060,9 +4060,9 @@ export function App() {
                     {clientScheduledRides.length > 0 && !activeClientRide && (
                       <div className="glass-panel" style={{
                         padding: '14px 20px',
-                        border: '1px solid rgba(245, 158, 11, 0.4)',
-                        background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(15, 23, 42, 0.85) 100%)',
-                        borderRadius: '16px',
+                        border: '1px solid rgba(217,137,79, 0.4)',
+                        background: 'rgba(217,137,79, 0.12)',
+                        borderRadius: '6px',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
@@ -4073,9 +4073,9 @@ export function App() {
                           <div style={{
                             width: '40px',
                             height: '40px',
-                            borderRadius: '10px',
-                            background: 'rgba(245, 158, 11, 0.2)',
-                            color: '#f59e0b',
+                            borderRadius: '4px',
+                            background: 'rgba(217,137,79, 0.2)',
+                            color: '#D9894F',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -4087,7 +4087,7 @@ export function App() {
                             <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#fef3c7' }}>
                               Você possui {clientScheduledRides.length} corrida{clientScheduledRides.length > 1 ? 's' : ''} agendada{clientScheduledRides.length > 1 ? 's' : ''}
                             </div>
-                            <div style={{ fontSize: '0.8rem', color: '#cbd5e1', marginTop: '2px' }}>
+                            <div style={{ fontSize: '0.8rem', color: '#CBD6D7', marginTop: '2px' }}>
                               Acompanhe os detalhes e motoristas parceiros na aba dedicada.
                             </div>
                           </div>
@@ -4096,7 +4096,7 @@ export function App() {
                           type="button"
                           onClick={() => setClientSubTab('scheduled')}
                           className="btn-primary"
-                          style={{ padding: '8px 16px', fontSize: '0.82rem', background: 'linear-gradient(135deg, #f59e0b, #d97706)', color: '#000', fontWeight: 800 }}
+                          style={{ padding: '8px 16px', fontSize: '0.82rem', background: '#D9894F', color: '#000', fontWeight: 800 }}
                         >
                           Ver Agendadas ➔
                         </button>
@@ -4107,9 +4107,9 @@ export function App() {
                     {cancelledRideForClient && !activeClientRide && (
                       <div className="glass-panel" style={{
                         padding: '18px 22px',
-                        border: '1.5px solid #ef4444',
-                        background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(15, 23, 42, 0.9) 100%)',
-                        borderRadius: '16px',
+                        border: '1.5px solid #C0392B',
+                        background: 'rgba(192,57,43, 0.15)',
+                        borderRadius: '6px',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
@@ -4119,9 +4119,9 @@ export function App() {
                           <div style={{
                             width: '44px',
                             height: '44px',
-                            borderRadius: '12px',
-                            background: 'rgba(239, 68, 68, 0.2)',
-                            color: '#ef4444',
+                            borderRadius: '6px',
+                            background: 'rgba(192,57,43, 0.2)',
+                            color: '#C0392B',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -4133,10 +4133,10 @@ export function App() {
                             <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#fca5a5' }}>
                               Corrida #{cancelledRideForClient.id.slice(-6)} cancelada pelo motorista
                             </div>
-                            <div style={{ fontSize: '0.85rem', color: '#cbd5e1', marginTop: '3px' }}>
+                            <div style={{ fontSize: '0.85rem', color: '#CBD6D7', marginTop: '3px' }}>
                               <strong>Justificativa informada:</strong> {cancelledRideForClient.cancellationReason || 'Imprevisto operacional informado pelo parceiro.'}
                               {cancelledRideForClient.paymentMethod !== 'cash' && (
-                                <span style={{ color: '#34d399', display: 'block', fontWeight: 600, marginTop: '3px' }}>
+                                <span style={{ color: '#5BA580', display: 'block', fontWeight: 600, marginTop: '3px' }}>
                                   🎁 O valor de {formatCurrency(cancelledRideForClient.total)} já foi estornado como crédito em sua carteira!
                                 </span>
                               )}
@@ -4166,13 +4166,13 @@ export function App() {
                       {/* Coluna da Esquerda: Ocultada quando há corrida ativa para manter a tela limpa e focada no trajeto */}
                       {!activeClientRide && (
                         clientWallet && clientWallet.balance < 0 ? (
-                        <div className="glass-panel" style={{ padding: '36px 24px', border: '1px solid rgba(239, 68, 68, 0.4)', background: 'rgba(239, 68, 68, 0.05)', textAlign: 'center' }}>
+                        <div className="glass-panel" style={{ padding: '36px 24px', border: '1px solid rgba(192,57,43, 0.4)', background: 'rgba(192,57,43, 0.05)', textAlign: 'center' }}>
                           <div style={{
                             width: '64px',
                             height: '64px',
                             borderRadius: '50%',
-                            background: 'rgba(239, 68, 68, 0.15)',
-                            color: '#ef4444',
+                            background: 'rgba(192,57,43, 0.15)',
+                            color: '#C0392B',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
@@ -4183,8 +4183,8 @@ export function App() {
                           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', marginBottom: '8px' }}>
                             Solicitações Bloqueadas por Débito
                           </h3>
-                          <p style={{ fontSize: '0.9rem', color: '#cbd5e1', maxWidth: '420px', margin: '0 auto 20px', lineHeight: 1.5 }}>
-                            Identificamos um saldo devedor de <strong style={{ color: '#ef4444' }}>{formatCurrency(Math.abs(clientWallet.balance))}</strong> pendente na sua conta.
+                          <p style={{ fontSize: '0.9rem', color: '#CBD6D7', maxWidth: '420px', margin: '0 auto 20px', lineHeight: 1.5 }}>
+                            Identificamos um saldo devedor de <strong style={{ color: '#C0392B' }}>{formatCurrency(Math.abs(clientWallet.balance))}</strong> pendente na sua conta.
                             Para desbloquear novas viagens, envie uma mensagem ao suporte para análise e quitação.
                           </p>
                           <button
@@ -4194,7 +4194,7 @@ export function App() {
                             style={{
                               padding: '12px 24px',
                               fontWeight: 700,
-                              background: 'linear-gradient(135deg, #ef4444, #dc2626)',
+                              background: '#C0392B',
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '8px'
@@ -4213,9 +4213,9 @@ export function App() {
                       {/* Banner de Agendamento Direto com Motorista Favorito Selecionado */}
                       {selectedDirectDriver && (
                         <div style={{
-                          background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(16, 185, 129, 0.15) 100%)',
-                          border: '1px solid rgba(99, 102, 241, 0.4)',
-                          borderRadius: '16px',
+                          background: 'rgba(194,105,58, 0.2)',
+                          border: '1px solid rgba(194,105,58, 0.4)',
+                          borderRadius: '6px',
                           padding: '14px 16px',
                           marginBottom: '20px',
                           display: 'flex',
@@ -4227,8 +4227,8 @@ export function App() {
                             <div style={{
                               width: '42px',
                               height: '42px',
-                              borderRadius: '12px',
-                              background: '#10b981',
+                              borderRadius: '6px',
+                              background: '#2E7D5B',
                               color: '#fff',
                               display: 'flex',
                               alignItems: 'center',
@@ -4240,7 +4240,7 @@ export function App() {
                               🚗
                             </div>
                             <div>
-                              <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#818cf8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                              <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#D9894F', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                                 ⭐ Agendamento Direto VIP
                               </div>
                               <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#fff' }}>
@@ -4265,10 +4265,10 @@ export function App() {
                     <div style={{
                       display: 'grid',
                       gridTemplateColumns: '1fr 1fr',
-                      background: theme === 'light' ? '#f1f5f9' : 'rgba(15, 23, 42, 0.65)',
+                      background: theme === 'light' ? '#EEF2F2' : 'rgba(14,42,47, 0.65)',
                       padding: '4px',
-                      borderRadius: '12px',
-                      border: theme === 'light' ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.08)',
+                      borderRadius: '6px',
+                      border: theme === 'light' ? '1px solid #DDE5E6' : '1px solid rgba(255, 255, 255, 0.08)',
                       marginBottom: '16px'
                     }}>
                       <button
@@ -4276,10 +4276,10 @@ export function App() {
                         onClick={() => setIsScheduledRide(false)}
                         style={{
                           padding: '9px 12px',
-                          borderRadius: '8px',
+                          borderRadius: '4px',
                           border: 'none',
-                          background: !isScheduledRide ? 'linear-gradient(135deg, #6366f1, #4f46e5)' : 'transparent',
-                          color: !isScheduledRide ? '#fff' : (theme === 'light' ? '#475569' : '#94a3b8'),
+                          background: !isScheduledRide ? '#C2693A' : 'transparent',
+                          color: !isScheduledRide ? '#fff' : (theme === 'light' ? '#4A6368' : '#93A5A8'),
                           fontWeight: 700,
                           fontSize: '0.84rem',
                           display: 'flex',
@@ -4291,7 +4291,7 @@ export function App() {
                           boxShadow: (!isScheduledRide && theme === 'light') ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
                         }}
                       >
-                        <Zap size={15} color={!isScheduledRide ? '#fef08a' : (theme === 'light' ? '#64748b' : '#94a3b8')} />
+                        <Zap size={15} color={!isScheduledRide ? '#fef08a' : (theme === 'light' ? '#6B8084' : '#93A5A8')} />
                         <span>Viagem Agora</span>
                       </button>
                       <button
@@ -4299,10 +4299,10 @@ export function App() {
                         onClick={() => setIsScheduledRide(true)}
                         style={{
                           padding: '9px 12px',
-                          borderRadius: '8px',
+                          borderRadius: '4px',
                           border: 'none',
-                          background: isScheduledRide ? 'linear-gradient(135deg, #3b82f6, #1d4ed8)' : 'transparent',
-                          color: isScheduledRide ? '#fff' : (theme === 'light' ? '#475569' : '#94a3b8'),
+                          background: isScheduledRide ? '#1B5E6A' : 'transparent',
+                          color: isScheduledRide ? '#fff' : (theme === 'light' ? '#4A6368' : '#93A5A8'),
                           fontWeight: 700,
                           fontSize: '0.84rem',
                           display: 'flex',
@@ -4314,7 +4314,7 @@ export function App() {
                           boxShadow: (isScheduledRide && theme === 'light') ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'
                         }}
                       >
-                        <Calendar size={15} color={isScheduledRide ? '#93c5fd' : (theme === 'light' ? '#64748b' : '#94a3b8')} />
+                        <Calendar size={15} color={isScheduledRide ? '#9CC4CA' : (theme === 'light' ? '#6B8084' : '#93A5A8')} />
                         <span>Agendar Corrida</span>
                       </button>
                     </div>
@@ -4385,7 +4385,7 @@ export function App() {
                         <label style={{ margin: 0, fontSize: '0.88rem', fontWeight: 600 }}>📍 Ponto de Partida</label>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                           {isSearchingOrigin && (
-                            <span style={{ fontSize: '0.7rem', color: '#818cf8', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                            <span style={{ fontSize: '0.7rem', color: '#D9894F', display: 'flex', alignItems: 'center', gap: '4px' }}>
                               <RefreshCw size={10} className="animate-spin" /> Buscando...
                             </span>
                           )}
@@ -4394,11 +4394,11 @@ export function App() {
                             onClick={handleGetGpsLocation}
                             disabled={isLocatingGPS}
                             style={{
-                              background: 'rgba(16, 185, 129, 0.15)',
-                              border: '1px solid rgba(16, 185, 129, 0.35)',
-                              borderRadius: '8px',
+                              background: 'rgba(46,125,91, 0.15)',
+                              border: '1px solid rgba(46,125,91, 0.35)',
+                              borderRadius: '4px',
                               padding: '4px 8px',
-                              color: '#10b981',
+                              color: '#2E7D5B',
                               cursor: 'pointer',
                               display: 'flex',
                               alignItems: 'center',
@@ -4455,7 +4455,7 @@ export function App() {
                               }}
                               className="address-suggestion-item"
                             >
-                              <MapPin size={15} color="#818cf8" style={{ flexShrink: 0 }} />
+                              <MapPin size={15} color="#D9894F" style={{ flexShrink: 0 }} />
                               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{sug}</span>
                             </div>
                           ))}
@@ -4465,12 +4465,12 @@ export function App() {
 
                     {/* Paradas Intermediárias Adicionadas */}
                     {stops.map((stopVal, sIdx) => (
-                      <div key={sIdx} className="input-group" style={{ position: 'relative', background: 'rgba(245, 158, 11, 0.05)', padding: '10px 12px', borderRadius: '12px', border: '1px dashed rgba(245, 158, 11, 0.35)' }}>
+                      <div key={sIdx} className="input-group" style={{ position: 'relative', background: 'rgba(217,137,79, 0.05)', padding: '10px 12px', borderRadius: '6px', border: '1px dashed rgba(217,137,79, 0.35)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                          <label style={{ margin: 0, fontSize: '0.82rem', fontWeight: 700, color: '#f59e0b', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <label style={{ margin: 0, fontSize: '0.82rem', fontWeight: 700, color: '#D9894F', display: 'flex', alignItems: 'center', gap: '6px' }}>
                             <span>🟡 Parada {sIdx + 1}</span>
                             {isSearchingStop[sIdx] && (
-                              <span style={{ fontSize: '0.68rem', color: '#f59e0b', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 500 }}>
+                              <span style={{ fontSize: '0.68rem', color: '#D9894F', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 500 }}>
                                 <RefreshCw size={9} className="animate-spin" /> Buscando...
                               </span>
                             )}
@@ -4479,10 +4479,10 @@ export function App() {
                             type="button"
                             onClick={() => handleRemoveStop(sIdx)}
                             style={{
-                              background: 'rgba(239, 68, 68, 0.12)',
-                              border: '1px solid rgba(239, 68, 68, 0.3)',
+                              background: 'rgba(192,57,43, 0.12)',
+                              border: '1px solid rgba(192,57,43, 0.3)',
                               color: '#f87171',
-                              borderRadius: '6px',
+                              borderRadius: '4px',
                               padding: '2px 8px',
                               fontSize: '0.7rem',
                               fontWeight: 700,
@@ -4506,7 +4506,7 @@ export function App() {
                             }, 250);
                           }}
                           placeholder={`Endereço da Parada ${sIdx + 1} (ex: Farmácia, Cartório, Supermercado...)`}
-                          style={{ borderColor: 'rgba(245, 158, 11, 0.4)' }}
+                          style={{ borderColor: 'rgba(217,137,79, 0.4)' }}
                         />
                         {/* Sugestões de Endereço para esta Parada */}
                         {stopSuggestions[sIdx] && stopSuggestions[sIdx].length > 0 && (
@@ -4525,7 +4525,7 @@ export function App() {
                                 }}
                                 className="address-suggestion-item"
                               >
-                                <MapPin size={14} color="#f59e0b" style={{ flexShrink: 0 }} />
+                                <MapPin size={14} color="#D9894F" style={{ flexShrink: 0 }} />
                                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{sug}</span>
                               </div>
                             ))}
@@ -4544,10 +4544,10 @@ export function App() {
                           style={{
                             fontSize: '0.78rem',
                             padding: '6px 12px',
-                            borderRadius: '8px',
+                            borderRadius: '4px',
                             borderStyle: 'dashed',
-                            borderColor: '#818cf8',
-                            color: theme === 'light' ? '#4338ca' : '#a5b4fc',
+                            borderColor: '#D9894F',
+                            color: theme === 'light' ? '#A9552B' : '#E8B896',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '6px'
@@ -4563,7 +4563,7 @@ export function App() {
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <label>🏁 Destino Principal / Roteiro</label>
                         {isSearchingDest && (
-                          <span style={{ fontSize: '0.7rem', color: '#818cf8', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                          <span style={{ fontSize: '0.7rem', color: '#D9894F', display: 'flex', alignItems: 'center', gap: '4px' }}>
                             <RefreshCw size={10} className="animate-spin" /> Buscando locais...
                           </span>
                         )}
@@ -4610,7 +4610,7 @@ export function App() {
                               }}
                               className="address-suggestion-item"
                             >
-                              <MapPin size={15} color="#10b981" style={{ flexShrink: 0 }} />
+                              <MapPin size={15} color="#2E7D5B" style={{ flexShrink: 0 }} />
                               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{sug}</span>
                             </div>
                           ))}
@@ -4655,14 +4655,14 @@ export function App() {
                           marginTop: '8px',
                           fontSize: '0.78rem',
                           fontWeight: 600,
-                          color: theme === 'light' ? '#1e3a8a' : '#93c5fd',
+                          color: theme === 'light' ? '#0A2D33' : '#9CC4CA',
                           display: 'flex',
                           alignItems: 'center',
                           gap: '8px',
-                          background: theme === 'light' ? '#eff6ff' : 'rgba(59, 130, 246, 0.1)',
-                          border: theme === 'light' ? '1px solid #bfdbfe' : '1px solid rgba(59, 130, 246, 0.25)',
+                          background: theme === 'light' ? '#EAF3F4' : 'rgba(27,94,106, 0.1)',
+                          border: theme === 'light' ? '1px solid #C9DFE2' : '1px solid rgba(27,94,106, 0.25)',
                           padding: '8px 12px',
-                          borderRadius: '8px'
+                          borderRadius: '4px'
                         }}>
                           ♿ <span>Buscando apenas motoristas com veículo adaptado para PCD ou suporte a cadeirantes.</span>
                         </div>
@@ -4675,10 +4675,10 @@ export function App() {
                         <label>⏱️ Quantidade de Horas Contratadas</label>
                         <span style={{
                           fontWeight: 700,
-                          color: '#818cf8',
-                          background: 'rgba(99, 102, 241, 0.15)',
+                          color: '#D9894F',
+                          background: 'rgba(194,105,58, 0.15)',
                           padding: '2px 10px',
-                          borderRadius: '10px'
+                          borderRadius: '4px'
                         }}>{hours} {hours === 1 ? 'hora' : 'horas'}</span>
                       </div>
                       <input
@@ -4689,7 +4689,7 @@ export function App() {
                         onChange={(e) => setHours(Number(e.target.value))}
                         style={{
                           width: '100%',
-                          accentColor: '#6366f1',
+                          accentColor: '#C2693A',
                           cursor: 'pointer',
                           marginTop: '6px'
                         }}
@@ -4705,7 +4705,7 @@ export function App() {
                     <div className="input-group">
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <label>💵 Valor Ofertado por Hora (R$/h)</label>
-                        <span style={{ fontSize: '0.8rem', color: '#10b981', fontWeight: 700 }}>
+                        <span style={{ fontSize: '0.8rem', color: '#2E7D5B', fontWeight: 700 }}>
                           {formatCurrency(hourlyRate)} / hora
                         </span>
                       </div>
@@ -4714,7 +4714,7 @@ export function App() {
                           type="button"
                           onClick={() => setHourlyRate(prev => Math.max(30, prev - 5))}
                           className="btn-outline"
-                          style={{ padding: '10px 14px', fontSize: '0.9rem', fontWeight: 700, borderRadius: '10px' }}
+                          style={{ padding: '10px 14px', fontSize: '0.9rem', fontWeight: 700, borderRadius: '4px' }}
                           title="Diminuir R$ 5 por hora"
                         >
                           - R$ 5
@@ -4723,7 +4723,7 @@ export function App() {
                           <input
                             type="text"
                             className="custom-input"
-                            style={{ textAlign: 'center', fontWeight: 700, fontSize: '1.1rem', color: '#10b981' }}
+                            style={{ textAlign: 'center', fontWeight: 700, fontSize: '1.1rem', color: '#2E7D5B' }}
                             value={formatCurrencyInput(hourlyRate)}
                             onChange={(e) => {
                               const parsed = parseCurrencyInput(e.target.value);
@@ -4736,7 +4736,7 @@ export function App() {
                           type="button"
                           onClick={() => setHourlyRate(prev => prev + 5)}
                           className="btn-outline"
-                          style={{ padding: '10px 14px', fontSize: '0.9rem', fontWeight: 700, borderRadius: '10px' }}
+                          style={{ padding: '10px 14px', fontSize: '0.9rem', fontWeight: 700, borderRadius: '4px' }}
                           title="Aumentar R$ 5 por hora"
                         >
                           + R$ 5
@@ -4783,10 +4783,10 @@ export function App() {
                           justifyContent: 'space-between',
                           padding: '12px 16px',
                           background: prioritizeFavorites 
-                            ? (theme === 'light' ? '#f0fdf4' : 'rgba(16, 185, 129, 0.12)') 
-                            : (theme === 'light' ? '#f8fafc' : 'rgba(255, 255, 255, 0.04)'),
-                          border: `1.5px solid ${prioritizeFavorites ? '#10b981' : (theme === 'light' ? '#e2e8f0' : 'rgba(255, 255, 255, 0.1)')}`,
-                          borderRadius: '14px',
+                            ? (theme === 'light' ? '#f0fdf4' : 'rgba(46,125,91, 0.12)') 
+                            : (theme === 'light' ? '#F6F8F8' : 'rgba(255, 255, 255, 0.04)'),
+                          border: `1.5px solid ${prioritizeFavorites ? '#2E7D5B' : (theme === 'light' ? '#DDE5E6' : 'rgba(255, 255, 255, 0.1)')}`,
+                          borderRadius: '6px',
                           cursor: 'pointer',
                           userSelect: 'none',
                           transition: 'all 0.2s ease',
@@ -4796,7 +4796,7 @@ export function App() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                           <span style={{ fontSize: '1.25rem' }}>⭐</span>
                           <div>
-                            <strong style={{ fontSize: '0.84rem', color: theme === 'light' ? '#0f172a' : '#fff', display: 'block' }}>
+                            <strong style={{ fontSize: '0.84rem', color: theme === 'light' ? '#0E2A2F' : '#fff', display: 'block' }}>
                               Priorizar Meus {favoriteDriverIds.length} Motorista{favoriteDriverIds.length > 1 ? 's' : ''} Favorito{favoriteDriverIds.length > 1 ? 's' : ''}
                             </strong>
                             <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
@@ -4807,9 +4807,9 @@ export function App() {
                         <div style={{
                           width: '22px',
                           height: '22px',
-                          borderRadius: '6px',
-                          border: `2px solid ${prioritizeFavorites ? '#10b981' : 'var(--border-subtle)'}`,
-                          background: prioritizeFavorites ? '#10b981' : 'transparent',
+                          borderRadius: '4px',
+                          border: `2px solid ${prioritizeFavorites ? '#2E7D5B' : 'var(--border-subtle)'}`,
+                          background: prioritizeFavorites ? '#2E7D5B' : 'transparent',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
@@ -4838,18 +4838,18 @@ export function App() {
                     {(systemSettings.insurance?.enabled || (systemSettings.insurance?.providerName && systemSettings.insurance?.policyNumber)) && (
                       <div style={{
                         padding: '10px 14px',
-                        borderRadius: '12px',
-                        background: 'rgba(16, 185, 129, 0.08)',
-                        border: '1px solid rgba(16, 185, 129, 0.25)',
+                        borderRadius: '6px',
+                        background: 'rgba(46,125,91, 0.08)',
+                        border: '1px solid rgba(46,125,91, 0.25)',
                         display: 'flex',
                         alignItems: 'center',
                         gap: '10px',
                         fontSize: '0.78rem',
                         color: 'var(--text-primary)'
                       }}>
-                        <ShieldCheck size={18} color="#10b981" style={{ flexShrink: 0 }} />
+                        <ShieldCheck size={18} color="#2E7D5B" style={{ flexShrink: 0 }} />
                         <div style={{ lineHeight: 1.4 }}>
-                          <strong style={{ color: '#10b981' }}>Viagem 100% Assegurada (Seguro APP):</strong> Cobertura de acidentes pessoais aos ocupantes durante todo o período contratado.
+                          <strong style={{ color: '#2E7D5B' }}>Viagem 100% Assegurada (Seguro APP):</strong> Cobertura de acidentes pessoais aos ocupantes durante todo o período contratado.
                         </div>
                       </div>
                     )}
@@ -4858,16 +4858,16 @@ export function App() {
                     {!gatewayOperational && (
                       <div style={{
                         padding: '12px 14px',
-                        borderRadius: '12px',
-                        background: 'rgba(239, 68, 68, 0.12)',
-                        border: '1px solid rgba(239, 68, 68, 0.35)',
+                        borderRadius: '6px',
+                        background: 'rgba(192,57,43, 0.12)',
+                        border: '1px solid rgba(192,57,43, 0.35)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         gap: '10px'
                       }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <AlertTriangle size={20} color="#ef4444" style={{ flexShrink: 0 }} />
+                          <AlertTriangle size={20} color="#C0392B" style={{ flexShrink: 0 }} />
                           <div style={{ fontSize: '0.78rem', color: '#fca5a5', lineHeight: 1.4 }}>
                             <strong>Indisponibilidade Momentânea:</strong> Estamos realizando uma breve manutenção preventiva em nosso sistema de solicitações. O serviço será normalizado em instantes. Agradecemos a compreensão.
                             {isUserAdmin && gatewayHealthMsg && (
@@ -4972,11 +4972,11 @@ export function App() {
                         right: 0,
                         height: '4px',
                         background: activeClientRide.status === 'finished' 
-                          ? '#10b981' 
+                          ? '#2E7D5B' 
                           : activeClientRide.status === 'in_progress' 
-                          ? '#3b82f6' 
+                          ? '#1B5E6A' 
                           : activeClientRide.status === 'accepted'
-                          ? '#f59e0b'
+                          ? '#D9894F'
                           : 'var(--primary-gradient)'
                       }} />
 
@@ -4987,9 +4987,9 @@ export function App() {
                             display: 'flex',
                             alignItems: 'center',
                             gap: '16px',
-                            background: 'linear-gradient(135deg, rgba(14, 165, 233, 0.18) 0%, rgba(30, 41, 59, 0.5) 100%)',
-                            border: '1px solid rgba(14, 165, 233, 0.4)',
-                            borderRadius: '18px',
+                            background: 'rgba(74,154,166, 0.18)',
+                            border: '1px solid rgba(74,154,166, 0.4)',
+                            borderRadius: '6px',
                             padding: '16px 20px',
                             marginBottom: '20px',
                             position: 'relative'
@@ -4998,28 +4998,28 @@ export function App() {
                               width: '50px',
                               height: '50px',
                               borderRadius: '50%',
-                              background: 'linear-gradient(135deg, #0ea5e9, #0284c7)',
+                              background: '#0ea5e9',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
                               fontSize: '24px',
                               flexShrink: 0,
-                              boxShadow: '0 0 20px rgba(14, 165, 233, 0.5)'
+                              boxShadow: '0 0 20px rgba(74,154,166, 0.5)'
                             }}>
                               📅
                             </div>
                             <div style={{ flex: 1 }}>
                               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' }}>
-                                <strong style={{ fontSize: '0.95rem', color: '#38bdf8' }}>
+                                <strong style={{ fontSize: '0.95rem', color: '#4A9AA6' }}>
                                   Corrida Agendada Aberta no Mural
                                 </strong>
                                 {activeClientRide.scheduledFor && (
                                   <span style={{
                                     fontSize: '0.78rem',
-                                    color: '#38bdf8',
-                                    background: 'rgba(14, 165, 233, 0.2)',
+                                    color: '#4A9AA6',
+                                    background: 'rgba(74,154,166, 0.2)',
                                     padding: '3px 10px',
-                                    borderRadius: '12px',
+                                    borderRadius: '6px',
                                     fontWeight: 700
                                   }}>
                                     🗓️ {formatScheduledDate(activeClientRide.scheduledFor)}
@@ -5035,9 +5035,9 @@ export function App() {
                                     <span key={amenityId} style={{
                                       fontSize: '0.72rem',
                                       padding: '2px 8px',
-                                      borderRadius: '8px',
+                                      borderRadius: '4px',
                                       background: 'rgba(255, 255, 255, 0.1)',
-                                      color: '#e2e8f0'
+                                      color: '#DDE5E6'
                                     }}>
                                       {amenityId === 'acessibilidade_pcd' ? '♿ Adaptado PCD' :
                                        amenityId === 'ar_condicionado' ? '❄️ Ar-Condicionado' :
@@ -5068,14 +5068,14 @@ export function App() {
                                 width: '100%',
                                 height: '100%',
                                 borderRadius: '50%',
-                                border: '2px solid rgba(99, 102, 241, 0.8)'
+                                border: '2px solid rgba(194,105,58, 0.8)'
                               }} />
                               <div className="animate-sonar-ring-2" style={{
                                 position: 'absolute',
                                 width: '100%',
                                 height: '100%',
                                 borderRadius: '50%',
-                                border: '2px solid rgba(129, 140, 248, 0.6)'
+                                border: '2px solid rgba(217,137,79, 0.6)'
                               }} />
                               <div className="animate-sonar-ring-3" style={{
                                 position: 'absolute',
@@ -5090,8 +5090,8 @@ export function App() {
                                 width: '42px',
                                 height: '42px',
                                 borderRadius: '50%',
-                                background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
-                                boxShadow: '0 0 20px rgba(99, 102, 241, 0.8)',
+                                background: '#C2693A',
+                                boxShadow: '0 0 20px rgba(194,105,58, 0.8)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
@@ -5111,8 +5111,8 @@ export function App() {
                                     width: '8px',
                                     height: '8px',
                                     borderRadius: '50%',
-                                    background: onlineDriversCount > 0 ? '#10b981' : '#f59e0b',
-                                    boxShadow: `0 0 8px ${onlineDriversCount > 0 ? '#10b981' : '#f59e0b'}`
+                                    background: onlineDriversCount > 0 ? '#2E7D5B' : '#D9894F',
+                                    boxShadow: `0 0 8px ${onlineDriversCount > 0 ? '#2E7D5B' : '#D9894F'}`
                                   }} className="animate-pulse" />
                                   <strong style={{ fontSize: '0.95rem', color: '#fff', letterSpacing: '-0.01em' }}>
                                     {onlineDriversCount > 0 
@@ -5123,10 +5123,10 @@ export function App() {
 
                                 <span style={{
                                   fontSize: '0.75rem',
-                                  color: '#a5b4fc',
-                                  background: 'rgba(99, 102, 241, 0.25)',
+                                  color: '#E8B896',
+                                  background: 'rgba(194,105,58, 0.25)',
                                   padding: '2px 8px',
-                                  borderRadius: '10px',
+                                  borderRadius: '4px',
                                   fontWeight: 700
                                 }}>
                                   ⏱️ Tempo restante: {formattedSearchCountdown}
@@ -5141,16 +5141,16 @@ export function App() {
                                 <div style={{
                                   marginTop: '8px',
                                   padding: '6px 10px',
-                                  borderRadius: '8px',
-                                  background: 'rgba(245, 158, 11, 0.15)',
-                                  border: '1px solid rgba(245, 158, 11, 0.35)',
+                                  borderRadius: '4px',
+                                  background: 'rgba(217,137,79, 0.15)',
+                                  border: '1px solid rgba(217,137,79, 0.35)',
                                   fontSize: '0.78rem',
                                   color: '#fef08a',
                                   display: 'flex',
                                   alignItems: 'center',
                                   gap: '6px'
                                 }}>
-                                  <Heart size={14} fill="#ef4444" color="#ef4444" />
+                                  <Heart size={14} fill="#C0392B" color="#C0392B" />
                                   <span>
                                     {Math.floor((now - (activeClientRide.createdAt || now)) / 1000) < 45 ? (
                                       <>⭐ <strong>Priorizando seus Motoristas Favoritos</strong> ({Math.max(0, 45 - Math.floor((now - (activeClientRide.createdAt || now)) / 1000))}s)...</>
@@ -5172,45 +5172,45 @@ export function App() {
                             {activeClientRide.status === 'searching' && (
                               activeClientRide.isScheduled ? (
                                 <>
-                                  <span className="animate-pulse-soft" style={{ color: '#38bdf8', fontSize: '1.1rem' }}>📅</span>
-                                  <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#38bdf8' }}>
+                                  <span className="animate-pulse-soft" style={{ color: '#4A9AA6', fontSize: '1.1rem' }}>📅</span>
+                                  <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#4A9AA6' }}>
                                     Agendamento Aberto para Motoristas
                                   </span>
                                 </>
                               ) : (
                                 <>
-                                  <span className="animate-pulse-soft" style={{ color: '#818cf8', fontSize: '1.1rem' }}>📡</span>
+                                  <span className="animate-pulse-soft" style={{ color: '#D9894F', fontSize: '1.1rem' }}>📡</span>
                                   <span style={{ fontSize: '0.95rem', fontWeight: 700 }}>Procurando motorista...</span>
                                 </>
                               )
                             )}
                             {activeClientRide.status === 'accepted' && (
                               <>
-                                <CheckCircle2 color="#f59e0b" size={18} style={{ flexShrink: 0 }} />
+                                <CheckCircle2 color="#D9894F" size={18} style={{ flexShrink: 0 }} />
                                 <span style={{ fontSize: '0.95rem', fontWeight: 700 }}>Motorista ({activeClientRide.driverName || 'Parceiro'}) Confirmado! Aguardando Saída</span>
                               </>
                             )}
                             {activeClientRide.status === 'to_pickup' && (
                               <>
-                                <Car color="#f59e0b" size={18} className="animate-car" style={{ flexShrink: 0 }} />
+                                <Car color="#D9894F" size={18} className="animate-car" style={{ flexShrink: 0 }} />
                                 <span style={{ fontSize: '0.95rem', fontWeight: 700 }}>Motorista a Caminho do Embarque!</span>
                               </>
                             )}
                             {activeClientRide.status === 'arrived_at_pickup' && (
                               <>
-                                <MapPin color="#10b981" size={18} style={{ flexShrink: 0 }} />
+                                <MapPin color="#2E7D5B" size={18} style={{ flexShrink: 0 }} />
                                 <span style={{ fontSize: '0.95rem', fontWeight: 700 }}>Motorista no Ponto de Embarque!</span>
                               </>
                             )}
                             {activeClientRide.status === 'in_progress' && (
                               <>
-                                <Car color="#3b82f6" size={18} className="animate-car" style={{ flexShrink: 0 }} />
+                                <Car color="#1B5E6A" size={18} className="animate-car" style={{ flexShrink: 0 }} />
                                 <span style={{ fontSize: '0.95rem', fontWeight: 700 }}>Corrida em Andamento ({activeClientRide.hours}h)</span>
                               </>
                             )}
                             {activeClientRide.status === 'finished' && (
                               <>
-                                <CheckCircle2 color="#10b981" size={18} style={{ flexShrink: 0 }} />
+                                <CheckCircle2 color="#2E7D5B" size={18} style={{ flexShrink: 0 }} />
                                 <span style={{ fontSize: '0.95rem', fontWeight: 700 }}>Corrida Concluída!</span>
                               </>
                             )}
@@ -5220,7 +5220,7 @@ export function App() {
                         <span style={{
                           fontSize: '0.75rem',
                           padding: '4px 10px',
-                          borderRadius: '12px',
+                          borderRadius: '6px',
                           background: 'rgba(255, 255, 255, 0.08)',
                           color: 'var(--text-secondary)',
                           flexShrink: 0
@@ -5232,7 +5232,7 @@ export function App() {
                       {/* Informações da Viagem */}
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', margin: '20px 0' }}>
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-                          <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#6366f1', marginTop: '5px', flexShrink: 0 }}></div>
+                          <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#C2693A', marginTop: '5px', flexShrink: 0 }}></div>
                           <div>
                             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Partida</div>
                             <div style={{ fontSize: '0.88rem', fontWeight: 600 }}>{activeClientRide.origin}</div>
@@ -5240,7 +5240,7 @@ export function App() {
                         </div>
 
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-                          <div style={{ width: '10px', height: '10px', borderRadius: '2px', background: '#10b981', marginTop: '5px', flexShrink: 0 }}></div>
+                          <div style={{ width: '10px', height: '10px', borderRadius: '2px', background: '#2E7D5B', marginTop: '5px', flexShrink: 0 }}></div>
                           <div>
                             <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Destino</div>
                             <div style={{ fontSize: '0.88rem', fontWeight: 600 }}>{activeClientRide.destination}</div>
@@ -5253,9 +5253,9 @@ export function App() {
                         display: 'grid',
                         gridTemplateColumns: 'repeat(3, 1fr)',
                         gap: '10px',
-                        background: 'rgba(15, 23, 42, 0.6)',
+                        background: 'rgba(14,42,47, 0.6)',
                         padding: '12px',
-                        borderRadius: '12px',
+                        borderRadius: '6px',
                         textAlign: 'center'
                       }}>
                         <div>
@@ -5268,7 +5268,7 @@ export function App() {
                         </div>
                         <div>
                           <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Total</div>
-                          <div style={{ fontWeight: 700, color: '#818cf8' }}>{formatCurrency(activeClientRide.total)}</div>
+                          <div style={{ fontWeight: 700, color: '#D9894F' }}>{formatCurrency(activeClientRide.total)}</div>
                         </div>
                       </div>
 
@@ -5282,8 +5282,8 @@ export function App() {
                             style={{
                               width: '100%',
                               padding: '12px',
-                              color: '#ef4444',
-                              borderColor: 'rgba(239, 68, 68, 0.4)',
+                              color: '#C0392B',
+                              borderColor: 'rgba(192,57,43, 0.4)',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
@@ -5319,17 +5319,17 @@ export function App() {
                   ) : searchCancellationReason ? (
                     <div className="glass-panel" style={{
                       padding: '30px',
-                      border: '1.5px solid #f59e0b',
-                      background: 'radial-gradient(circle at center, rgba(245, 158, 11, 0.12) 0%, rgba(15, 23, 42, 0.9) 100%)',
-                      borderRadius: '18px',
+                      border: '1.5px solid #D9894F',
+                      background: 'radial-gradient(circle at center, rgba(217,137,79, 0.12) 0%, rgba(14,42,47, 0.9) 100%)',
+                      borderRadius: '6px',
                       textAlign: 'center'
                     }}>
                       <div style={{
                         width: '56px',
                         height: '56px',
                         borderRadius: '50%',
-                        background: 'rgba(245, 158, 11, 0.2)',
-                        color: '#f59e0b',
+                        background: 'rgba(217,137,79, 0.2)',
+                        color: '#D9894F',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -5344,7 +5344,7 @@ export function App() {
                           : 'Tempo limite de busca esgotado (10 minutos)'}
                       </h3>
 
-                      <p style={{ fontSize: '0.88rem', color: '#cbd5e1', lineHeight: 1.5, maxWidth: '420px', margin: '0 auto 20px' }}>
+                      <p style={{ fontSize: '0.88rem', color: '#CBD6D7', lineHeight: 1.5, maxWidth: '420px', margin: '0 auto 20px' }}>
                         {searchCancellationReason.reason === 'no_drivers_online'
                           ? 'A busca foi encerrada automaticamente pois não há motoristas parceiros conectados no radar agora. Sugerimos tentar novamente em alguns minutos ou selecionar um motorista favorito.'
                           : 'Procuramos por motoristas parceiros durante 10 minutos sem confirmação de aceite. Recomendamos realizar uma nova solicitação ajustando o valor ou horário.'}
@@ -5378,7 +5378,7 @@ export function App() {
                   {/* Destaque das Vantagens */}
                   <div className="glass-panel" style={{ padding: '20px' }}>
                     <h4 style={{ fontSize: '0.95rem', fontWeight: 700, marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <ShieldCheck size={18} color="#10b981" />
+                      <ShieldCheck size={18} color="#2E7D5B" />
                       Por que contratar por hora?
                     </h4>
                     <ul style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -5442,15 +5442,15 @@ export function App() {
                         <div style={{
                           width: '36px',
                           height: '36px',
-                          borderRadius: '10px',
-                          background: 'rgba(99, 102, 241, 0.15)',
-                          color: '#818cf8',
+                          borderRadius: '4px',
+                          background: 'rgba(194,105,58, 0.15)',
+                          color: '#D9894F',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           flexShrink: 0
                         }}>
-                          <Clock size={18} color="#818cf8" />
+                          <Clock size={18} color="#D9894F" />
                         </div>
                         <div>
                           <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0, display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -5467,10 +5467,10 @@ export function App() {
                           onClick={toggleHideBalance}
                           title={hideBalance ? "Clique para exibir valor" : "Clique para ocultar valor"}
                           style={{
-                            background: theme === 'light' ? 'rgba(99, 102, 241, 0.08)' : 'rgba(99, 102, 241, 0.12)',
-                            border: theme === 'light' ? '1px solid rgba(99, 102, 241, 0.25)' : '1px solid rgba(99, 102, 241, 0.3)',
+                            background: theme === 'light' ? 'rgba(194,105,58, 0.08)' : 'rgba(194,105,58, 0.12)',
+                            border: theme === 'light' ? '1px solid rgba(194,105,58, 0.25)' : '1px solid rgba(194,105,58, 0.3)',
                             padding: '6px 12px',
-                            borderRadius: '10px',
+                            borderRadius: '4px',
                             textAlign: 'right',
                             flexShrink: 0,
                             cursor: 'pointer',
@@ -5482,7 +5482,7 @@ export function App() {
                         >
                           <div style={{
                             fontSize: '0.65rem',
-                            color: theme === 'light' ? '#4f46e5' : '#a5b4fc',
+                            color: theme === 'light' ? '#C2693A' : '#E8B896',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '4px',
@@ -5491,7 +5491,7 @@ export function App() {
                             <span>Total no Período</span>
                             {hideBalance ? <EyeOff size={11} /> : <Eye size={11} />}
                           </div>
-                          <div style={{ fontSize: '1.05rem', fontWeight: 800, color: theme === 'light' ? '#4338ca' : '#818cf8' }}>
+                          <div style={{ fontSize: '1.05rem', fontWeight: 800, color: theme === 'light' ? '#A9552B' : '#D9894F' }}>
                             {hideBalance ? '••••••' : formatCurrency(totalSpent)}
                           </div>
                         </div>
@@ -5509,7 +5509,7 @@ export function App() {
                           alignItems: 'center',
                           gap: '6px',
                           padding: '6px 12px',
-                          borderRadius: '8px',
+                          borderRadius: '4px',
                           border: 'none',
                           cursor: 'pointer',
                           fontSize: '0.8rem',
@@ -5533,14 +5533,14 @@ export function App() {
                           alignItems: 'center',
                           gap: '6px',
                           padding: '6px 12px',
-                          borderRadius: '8px',
+                          borderRadius: '4px',
                           border: 'none',
                           cursor: 'pointer',
                           fontSize: '0.8rem',
                           fontWeight: 700,
                           whiteSpace: 'nowrap',
-                          background: historyViewTab === 'archived' ? 'linear-gradient(135deg, #f59e0b, #d97706)' : 'transparent',
-                          color: historyViewTab === 'archived' ? '#000' : '#d97706',
+                          background: historyViewTab === 'archived' ? '#D9894F' : 'transparent',
+                          color: historyViewTab === 'archived' ? '#000' : '#A9552B',
                           transition: 'all 0.2s ease'
                         }}
                       >
@@ -5559,13 +5559,13 @@ export function App() {
                           flexWrap: 'wrap',
                           gap: '6px',
                           padding: '8px 12px',
-                          background: theme === 'light' ? '#f8fafc' : 'rgba(255, 255, 255, 0.03)',
-                          borderRadius: '10px',
-                          border: theme === 'light' ? '1px solid #e2e8f0' : '1px solid var(--border-subtle)',
+                          background: theme === 'light' ? '#F6F8F8' : 'rgba(255, 255, 255, 0.03)',
+                          borderRadius: '4px',
+                          border: theme === 'light' ? '1px solid #DDE5E6' : '1px solid var(--border-subtle)',
                           marginBottom: '16px'
                         }}>
                           <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '4px', marginRight: '4px', whiteSpace: 'nowrap' }}>
-                            <Filter size={13} color="#2563eb" />
+                            <Filter size={13} color="#0E3B43" />
                             Filtrar:
                           </span>
 
@@ -5627,10 +5627,10 @@ export function App() {
                                 style={{
                                   padding: '4px 8px',
                                   fontSize: '0.75rem',
-                                  background: 'rgba(15, 23, 42, 0.9)',
+                                  background: 'rgba(14,42,47, 0.9)',
                                   color: '#fff',
-                                  border: '1px solid #6366f1',
-                                  borderRadius: '8px'
+                                  border: '1px solid #C2693A',
+                                  borderRadius: '4px'
                                 }}
                               />
                               {clientCustomDate && (
@@ -5668,8 +5668,8 @@ export function App() {
                                   key={r.id}
                                   className="ride-history-card"
                                   style={{
-                                    border: isExpanded ? '1px solid rgba(99, 102, 241, 0.5)' : undefined,
-                                    borderRadius: '14px',
+                                    border: isExpanded ? '1px solid rgba(194,105,58, 0.5)' : undefined,
+                                    borderRadius: '6px',
                                     overflow: 'hidden',
                                     transition: 'all 0.2s ease-in-out'
                                   }}
@@ -5707,9 +5707,9 @@ export function App() {
                                           fontSize: '0.68rem',
                                           fontWeight: 700,
                                           padding: '2px 8px',
-                                          borderRadius: '10px',
-                                          background: r.status === 'finished' ? 'rgba(16, 185, 129, 0.15)' : r.status === 'in_progress' ? 'rgba(59, 130, 246, 0.15)' : (r.status === 'accepted' || r.status === 'to_pickup') ? 'rgba(245, 158, 11, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                                          color: r.status === 'finished' ? '#10b981' : r.status === 'in_progress' ? '#3b82f6' : (r.status === 'accepted' || r.status === 'to_pickup') ? '#f59e0b' : '#ef4444'
+                                          borderRadius: '4px',
+                                          background: r.status === 'finished' ? 'rgba(46,125,91, 0.15)' : r.status === 'in_progress' ? 'rgba(27,94,106, 0.15)' : (r.status === 'accepted' || r.status === 'to_pickup') ? 'rgba(217,137,79, 0.15)' : 'rgba(192,57,43, 0.15)',
+                                          color: r.status === 'finished' ? '#2E7D5B' : r.status === 'in_progress' ? '#1B5E6A' : (r.status === 'accepted' || r.status === 'to_pickup') ? '#D9894F' : '#C0392B'
                                         }}>
                                           {r.status === 'finished' ? 'CONCLUÍDA' : r.status === 'in_progress' ? 'EM ANDAMENTO' : r.status === 'to_pickup' ? 'A CAMINHO' : r.status === 'accepted' ? 'CONFIRMADA' : r.status === 'searching' ? 'BUSCANDO' : 'CANCELADA'}
                                         </span>
@@ -5725,13 +5725,13 @@ export function App() {
                                               showToast(isDriverFav ? 'Motorista removido dos favoritos' : '⭐ Motorista adicionado aos seus favoritos!', isDriverFav ? 'info' : 'success');
                                             }}
                                             style={{
-                                              background: isDriverFav ? 'rgba(239, 68, 68, 0.2)' : 'rgba(255, 255, 255, 0.08)',
-                                              border: isDriverFav ? '1px solid rgba(239, 68, 68, 0.5)' : '1px solid rgba(255, 255, 255, 0.15)',
-                                              borderRadius: '12px',
+                                              background: isDriverFav ? 'rgba(192,57,43, 0.2)' : 'rgba(255, 255, 255, 0.08)',
+                                              border: isDriverFav ? '1px solid rgba(192,57,43, 0.5)' : '1px solid rgba(255, 255, 255, 0.15)',
+                                              borderRadius: '6px',
                                               padding: '2px 8px',
                                               fontSize: '0.72rem',
                                               fontWeight: 700,
-                                              color: isDriverFav ? '#fca5a5' : '#cbd5e1',
+                                              color: isDriverFav ? '#fca5a5' : '#CBD6D7',
                                               display: 'inline-flex',
                                               alignItems: 'center',
                                               gap: '4px',
@@ -5740,7 +5740,7 @@ export function App() {
                                             }}
                                             title={isDriverFav ? 'Clique para desfavoritar este motorista' : 'Clique para favoritar este motorista'}
                                           >
-                                            <Heart size={12} fill={isDriverFav ? '#ef4444' : 'none'} color={isDriverFav ? '#ef4444' : '#cbd5e1'} />
+                                            <Heart size={12} fill={isDriverFav ? '#C0392B' : 'none'} color={isDriverFav ? '#C0392B' : '#CBD6D7'} />
                                             <span>{isDriverFav ? 'Favorito' : 'Favoritar'}</span>
                                           </button>
                                         )}
@@ -5767,11 +5767,11 @@ export function App() {
                                         width: '28px',
                                         height: '28px',
                                         borderRadius: '50%',
-                                        background: isExpanded ? 'rgba(99, 102, 241, 0.2)' : 'rgba(255, 255, 255, 0.05)',
+                                        background: isExpanded ? 'rgba(194,105,58, 0.2)' : 'rgba(255, 255, 255, 0.05)',
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
-                                        color: isExpanded ? '#818cf8' : 'var(--text-secondary)',
+                                        color: isExpanded ? '#D9894F' : 'var(--text-secondary)',
                                         transition: 'transform 0.2s'
                                       }}>
                                         {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -5791,7 +5791,7 @@ export function App() {
                                       }}>
                                         <div>
                                           <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>Total Pago:</span>
-                                          <strong style={{ fontSize: '0.95rem', color: '#10b981' }}>{formatCurrency(r.total)}</strong>
+                                          <strong style={{ fontSize: '0.95rem', color: '#2E7D5B' }}>{formatCurrency(r.total)}</strong>
                                         </div>
                                         <div>
                                           <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>Horas Contratadas:</span>
@@ -5803,7 +5803,7 @@ export function App() {
                                         </div>
                                         <div>
                                           <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>Forma de Pagamento:</span>
-                                          <span style={{ fontSize: '0.8rem', color: '#818cf8', fontWeight: 600 }}>
+                                          <span style={{ fontSize: '0.8rem', color: '#D9894F', fontWeight: 600 }}>
                                             {r.paymentMethod === 'credit_card' ? '💳 Cartão de Crédito' : r.paymentMethod === 'cash' ? '💵 Dinheiro ao Motorista' : r.paymentMethod === 'pix' ? '🔑 Pix Direto' : '💳 Plataforma'}
                                           </span>
                                         </div>
@@ -5812,11 +5812,11 @@ export function App() {
                                       {/* Endereços Completos */}
                                       <div style={{ fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
-                                          <span style={{ color: '#10b981', fontWeight: 700, flexShrink: 0 }}>🟢 Embarque:</span>
+                                          <span style={{ color: '#2E7D5B', fontWeight: 700, flexShrink: 0 }}>🟢 Embarque:</span>
                                           <span style={{ color: 'var(--text-secondary)' }}>{r.origin}</span>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
-                                          <span style={{ color: '#ef4444', fontWeight: 700, flexShrink: 0 }}>🔴 Destino:</span>
+                                          <span style={{ color: '#C0392B', fontWeight: 700, flexShrink: 0 }}>🔴 Destino:</span>
                                           <span style={{ color: 'var(--text-secondary)' }}>{r.destination}</span>
                                         </div>
                                       </div>
@@ -5826,7 +5826,7 @@ export function App() {
                                         <div style={{
                                           background: 'rgba(255, 255, 255, 0.03)',
                                           border: '1px solid var(--border-subtle)',
-                                          borderRadius: '10px',
+                                          borderRadius: '4px',
                                           padding: '10px 12px',
                                           display: 'flex',
                                           alignItems: 'center',
@@ -5857,21 +5857,21 @@ export function App() {
                                                 style={{
                                                   fontSize: '0.75rem',
                                                   padding: '5px 10px',
-                                                  borderRadius: '8px',
-                                                  background: isDriverFav ? 'rgba(239, 68, 68, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                                                  borderColor: isDriverFav ? 'rgba(239, 68, 68, 0.5)' : 'rgba(255, 255, 255, 0.2)',
-                                                  color: isDriverFav ? '#fca5a5' : '#cbd5e1',
+                                                  borderRadius: '4px',
+                                                  background: isDriverFav ? 'rgba(192,57,43, 0.15)' : 'rgba(255, 255, 255, 0.05)',
+                                                  borderColor: isDriverFav ? 'rgba(192,57,43, 0.5)' : 'rgba(255, 255, 255, 0.2)',
+                                                  color: isDriverFav ? '#fca5a5' : '#CBD6D7',
                                                   display: 'inline-flex',
                                                   alignItems: 'center',
                                                   gap: '5px'
                                                 }}
                                               >
-                                                <Heart size={14} fill={isDriverFav ? '#ef4444' : 'none'} color={isDriverFav ? '#ef4444' : 'currentColor'} />
+                                                <Heart size={14} fill={isDriverFav ? '#C0392B' : 'none'} color={isDriverFav ? '#C0392B' : 'currentColor'} />
                                                 <span>{isDriverFav ? 'Favorito' : 'Favoritar Motorista'}</span>
                                               </button>
                                             )}
                                             {assignedDriver?.phone && (
-                                              <div style={{ fontSize: '0.75rem', color: '#a7f3d0' }}>
+                                              <div style={{ fontSize: '0.75rem', color: '#C4E3D3' }}>
                                               📞 {assignedDriver.phone}
                                             </div>
                                             )}
@@ -5890,10 +5890,10 @@ export function App() {
                                                 style={{
                                                   fontSize: '0.7rem',
                                                   padding: '2px 8px',
-                                                  borderRadius: '6px',
-                                                  background: am === 'acessibilidade_pcd' ? 'rgba(59, 130, 246, 0.25)' : 'rgba(255, 255, 255, 0.08)',
-                                                  color: am === 'acessibilidade_pcd' ? '#93c5fd' : '#cbd5e1',
-                                                  border: am === 'acessibilidade_pcd' ? '1px solid #3b82f6' : '1px solid var(--border-subtle)',
+                                                  borderRadius: '4px',
+                                                  background: am === 'acessibilidade_pcd' ? 'rgba(27,94,106, 0.25)' : 'rgba(255, 255, 255, 0.08)',
+                                                  color: am === 'acessibilidade_pcd' ? '#9CC4CA' : '#CBD6D7',
+                                                  border: am === 'acessibilidade_pcd' ? '1px solid #1B5E6A' : '1px solid var(--border-subtle)',
                                                   fontWeight: 600
                                                 }}
                                               >
@@ -5934,8 +5934,8 @@ export function App() {
                                             style={{
                                               fontSize: '0.72rem',
                                               padding: '5px 12px',
-                                              borderRadius: '8px',
-                                              borderColor: 'rgba(239, 68, 68, 0.4)',
+                                              borderRadius: '4px',
+                                              borderColor: 'rgba(192,57,43, 0.4)',
                                               color: '#f87171'
                                             }}
                                           >
@@ -5952,8 +5952,8 @@ export function App() {
                                             style={{
                                               fontSize: '0.72rem',
                                               padding: '5px 12px',
-                                              borderRadius: '8px',
-                                              color: '#cbd5e1'
+                                              borderRadius: '4px',
+                                              color: '#CBD6D7'
                                             }}
                                             title="Arquivar corrida para limpar a visualização principal"
                                           >
@@ -6001,8 +6001,8 @@ export function App() {
                                   key={r.id}
                                   className="ride-history-card"
                                   style={{
-                                    border: isExpanded ? '1px solid rgba(245, 158, 11, 0.5)' : '1px solid rgba(245, 158, 11, 0.3)',
-                                    borderRadius: '14px',
+                                    border: isExpanded ? '1px solid rgba(217,137,79, 0.5)' : '1px solid rgba(217,137,79, 0.3)',
+                                    borderRadius: '6px',
                                     overflow: 'hidden',
                                     transition: 'all 0.2s ease-in-out'
                                   }}
@@ -6040,10 +6040,10 @@ export function App() {
                                           fontSize: '0.68rem',
                                           fontWeight: 800,
                                           padding: '2px 8px',
-                                          borderRadius: '8px',
-                                          background: 'rgba(245, 158, 11, 0.2)',
-                                          color: '#f59e0b',
-                                          border: '1px solid rgba(245, 158, 11, 0.35)',
+                                          borderRadius: '4px',
+                                          background: 'rgba(217,137,79, 0.2)',
+                                          color: '#D9894F',
+                                          border: '1px solid rgba(217,137,79, 0.35)',
                                           letterSpacing: '0.04em'
                                         }}>
                                           ARQUIVADA
@@ -6060,13 +6060,13 @@ export function App() {
                                               showToast(isDriverFav ? 'Motorista removido dos favoritos' : '⭐ Motorista adicionado aos seus favoritos!', isDriverFav ? 'info' : 'success');
                                             }}
                                             style={{
-                                              background: isDriverFav ? 'rgba(239, 68, 68, 0.2)' : 'rgba(255, 255, 255, 0.08)',
-                                              border: isDriverFav ? '1px solid rgba(239, 68, 68, 0.5)' : '1px solid rgba(255, 255, 255, 0.15)',
-                                              borderRadius: '12px',
+                                              background: isDriverFav ? 'rgba(192,57,43, 0.2)' : 'rgba(255, 255, 255, 0.08)',
+                                              border: isDriverFav ? '1px solid rgba(192,57,43, 0.5)' : '1px solid rgba(255, 255, 255, 0.15)',
+                                              borderRadius: '6px',
                                               padding: '2px 8px',
                                               fontSize: '0.72rem',
                                               fontWeight: 700,
-                                              color: isDriverFav ? '#fca5a5' : '#cbd5e1',
+                                              color: isDriverFav ? '#fca5a5' : '#CBD6D7',
                                               display: 'inline-flex',
                                               alignItems: 'center',
                                               gap: '4px',
@@ -6075,7 +6075,7 @@ export function App() {
                                             }}
                                             title={isDriverFav ? 'Clique para desfavoritar este motorista' : 'Clique para favoritar este motorista'}
                                           >
-                                            <Heart size={12} fill={isDriverFav ? '#ef4444' : 'none'} color={isDriverFav ? '#ef4444' : '#cbd5e1'} />
+                                            <Heart size={12} fill={isDriverFav ? '#C0392B' : 'none'} color={isDriverFav ? '#C0392B' : '#CBD6D7'} />
                                             <span>{isDriverFav ? 'Favorito' : 'Favoritar'}</span>
                                           </button>
                                         )}
@@ -6102,11 +6102,11 @@ export function App() {
                                         width: '28px',
                                         height: '28px',
                                         borderRadius: '50%',
-                                        background: isExpanded ? 'rgba(245, 158, 11, 0.2)' : 'rgba(255, 255, 255, 0.05)',
+                                        background: isExpanded ? 'rgba(217,137,79, 0.2)' : 'rgba(255, 255, 255, 0.05)',
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
-                                        color: isExpanded ? '#f59e0b' : 'var(--text-secondary)',
+                                        color: isExpanded ? '#D9894F' : 'var(--text-secondary)',
                                         transition: 'transform 0.2s'
                                       }}>
                                         {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -6126,7 +6126,7 @@ export function App() {
                                       }}>
                                         <div>
                                           <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>Total Pago:</span>
-                                          <strong style={{ fontSize: '0.95rem', color: '#10b981' }}>{formatCurrency(r.total)}</strong>
+                                          <strong style={{ fontSize: '0.95rem', color: '#2E7D5B' }}>{formatCurrency(r.total)}</strong>
                                         </div>
                                         <div>
                                           <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>Horas Contratadas:</span>
@@ -6138,7 +6138,7 @@ export function App() {
                                         </div>
                                         <div>
                                           <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>Forma de Pagamento:</span>
-                                          <span style={{ fontSize: '0.8rem', color: '#818cf8', fontWeight: 600 }}>
+                                          <span style={{ fontSize: '0.8rem', color: '#D9894F', fontWeight: 600 }}>
                                             {r.paymentMethod === 'credit_card' ? '💳 Cartão de Crédito' : r.paymentMethod === 'cash' ? '💵 Dinheiro ao Motorista' : r.paymentMethod === 'pix' ? '🔑 Pix Direto' : '💳 Plataforma'}
                                           </span>
                                         </div>
@@ -6147,11 +6147,11 @@ export function App() {
                                       {/* Endereços Completos */}
                                       <div style={{ fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
-                                          <span style={{ color: '#10b981', fontWeight: 700, flexShrink: 0 }}>🟢 Embarque:</span>
+                                          <span style={{ color: '#2E7D5B', fontWeight: 700, flexShrink: 0 }}>🟢 Embarque:</span>
                                           <span style={{ color: 'var(--text-secondary)' }}>{r.origin}</span>
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
-                                          <span style={{ color: '#ef4444', fontWeight: 700, flexShrink: 0 }}>🔴 Destino:</span>
+                                          <span style={{ color: '#C0392B', fontWeight: 700, flexShrink: 0 }}>🔴 Destino:</span>
                                           <span style={{ color: 'var(--text-secondary)' }}>{r.destination}</span>
                                         </div>
                                       </div>
@@ -6161,7 +6161,7 @@ export function App() {
                                         <div style={{
                                           background: 'rgba(255, 255, 255, 0.03)',
                                           border: '1px solid var(--border-subtle)',
-                                          borderRadius: '10px',
+                                          borderRadius: '4px',
                                           padding: '10px 12px',
                                           display: 'flex',
                                           alignItems: 'center',
@@ -6192,21 +6192,21 @@ export function App() {
                                                 style={{
                                                   fontSize: '0.75rem',
                                                   padding: '5px 10px',
-                                                  borderRadius: '8px',
-                                                  background: isDriverFav ? 'rgba(239, 68, 68, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                                                  borderColor: isDriverFav ? 'rgba(239, 68, 68, 0.5)' : 'rgba(255, 255, 255, 0.2)',
-                                                  color: isDriverFav ? '#fca5a5' : '#cbd5e1',
+                                                  borderRadius: '4px',
+                                                  background: isDriverFav ? 'rgba(192,57,43, 0.15)' : 'rgba(255, 255, 255, 0.05)',
+                                                  borderColor: isDriverFav ? 'rgba(192,57,43, 0.5)' : 'rgba(255, 255, 255, 0.2)',
+                                                  color: isDriverFav ? '#fca5a5' : '#CBD6D7',
                                                   display: 'inline-flex',
                                                   alignItems: 'center',
                                                   gap: '5px'
                                                 }}
                                               >
-                                                <Heart size={14} fill={isDriverFav ? '#ef4444' : 'none'} color={isDriverFav ? '#ef4444' : 'currentColor'} />
+                                                <Heart size={14} fill={isDriverFav ? '#C0392B' : 'none'} color={isDriverFav ? '#C0392B' : 'currentColor'} />
                                                 <span>{isDriverFav ? 'Favorito' : 'Favoritar Motorista'}</span>
                                               </button>
                                             )}
                                             {assignedDriver?.phone && (
-                                              <div style={{ fontSize: '0.75rem', color: '#a7f3d0' }}>
+                                              <div style={{ fontSize: '0.75rem', color: '#C4E3D3' }}>
                                               📞 {assignedDriver.phone}
                                             </div>
                                             )}
@@ -6225,10 +6225,10 @@ export function App() {
                                                 style={{
                                                   fontSize: '0.7rem',
                                                   padding: '2px 8px',
-                                                  borderRadius: '6px',
-                                                  background: am === 'acessibilidade_pcd' ? 'rgba(59, 130, 246, 0.25)' : 'rgba(255, 255, 255, 0.08)',
-                                                  color: am === 'acessibilidade_pcd' ? '#93c5fd' : '#cbd5e1',
-                                                  border: am === 'acessibilidade_pcd' ? '1px solid #3b82f6' : '1px solid var(--border-subtle)',
+                                                  borderRadius: '4px',
+                                                  background: am === 'acessibilidade_pcd' ? 'rgba(27,94,106, 0.25)' : 'rgba(255, 255, 255, 0.08)',
+                                                  color: am === 'acessibilidade_pcd' ? '#9CC4CA' : '#CBD6D7',
+                                                  border: am === 'acessibilidade_pcd' ? '1px solid #1B5E6A' : '1px solid var(--border-subtle)',
                                                   fontWeight: 600
                                                 }}
                                               >
@@ -6269,8 +6269,8 @@ export function App() {
                                             style={{
                                               fontSize: '0.72rem',
                                               padding: '5px 12px',
-                                              borderRadius: '8px',
-                                              borderColor: 'rgba(239, 68, 68, 0.4)',
+                                              borderRadius: '4px',
+                                              borderColor: 'rgba(192,57,43, 0.4)',
                                               color: '#f87171'
                                             }}
                                           >
@@ -6287,9 +6287,9 @@ export function App() {
                                             style={{
                                               fontSize: '0.72rem',
                                               padding: '5px 12px',
-                                              borderRadius: '8px',
-                                              borderColor: 'rgba(16, 185, 129, 0.4)',
-                                              color: '#10b981'
+                                              borderRadius: '4px',
+                                              borderColor: 'rgba(46,125,91, 0.4)',
+                                              color: '#2E7D5B'
                                             }}
                                             title="Restaurar para o histórico principal"
                                           >
@@ -6307,7 +6307,7 @@ export function App() {
                                             style={{
                                               fontSize: '0.72rem',
                                               padding: '5px 12px',
-                                              borderRadius: '8px'
+                                              borderRadius: '4px'
                                             }}
                                             title="Excluir permanentemente"
                                           >
@@ -6360,11 +6360,11 @@ export function App() {
                     position: 'absolute',
                     inset: 0,
                     borderRadius: '50%',
-                    border: '3px solid rgba(16, 185, 129, 0.15)',
-                    borderTopColor: '#10b981',
+                    border: '3px solid rgba(46,125,91, 0.15)',
+                    borderTopColor: '#2E7D5B',
                     animation: 'spin 1s linear infinite'
                   }} />
-                  <Car size={36} color="#10b981" style={{ animation: 'pulse 2s infinite' }} />
+                  <Car size={36} color="#2E7D5B" style={{ animation: 'pulse 2s infinite' }} />
                 </div>
 
                 <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '8px' }}>
@@ -6379,11 +6379,11 @@ export function App() {
                   alignItems: 'center',
                   gap: '8px',
                   padding: '8px 16px',
-                  background: 'rgba(16, 185, 129, 0.08)',
-                  borderRadius: '20px',
-                  border: '1px solid rgba(16, 185, 129, 0.2)',
+                  background: 'rgba(46,125,91, 0.08)',
+                  borderRadius: '6px',
+                  border: '1px solid rgba(46,125,91, 0.2)',
                   fontSize: '0.8rem',
-                  color: '#34d399',
+                  color: '#5BA580',
                   fontWeight: 600
                 }}>
                   <RefreshCw size={14} style={{ animation: 'spin 1.5s linear infinite' }} />
@@ -6453,19 +6453,19 @@ export function App() {
                 {/* Banner de Aviso de Cancelamento pelo Passageiro */}
                 {cancelledRideForDriver && (
                   <div style={{
-                    background: 'rgba(239, 68, 68, 0.15)',
-                    border: '1px solid rgba(239, 68, 68, 0.5)',
-                    borderRadius: '16px',
+                    background: 'rgba(192,57,43, 0.15)',
+                    border: '1px solid rgba(192,57,43, 0.5)',
+                    borderRadius: '6px',
                     padding: '16px 20px',
                     marginBottom: '20px',
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     gap: '14px',
-                    boxShadow: '0 4px 20px rgba(239, 68, 68, 0.2)'
+                    boxShadow: '0 4px 20px rgba(192,57,43, 0.2)'
                   }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                      <div style={{ background: '#ef4444', color: '#fff', padding: '10px', borderRadius: '12px' }}>
+                      <div style={{ background: '#C0392B', color: '#fff', padding: '10px', borderRadius: '6px' }}>
                         <AlertOctagon size={22} />
                       </div>
                       <div>
@@ -6496,11 +6496,11 @@ export function App() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                         <h2 style={{ fontSize: '1.3rem', fontWeight: 700 }}>Painel do Motorista</h2>
                         {driverProfile?.verificationStatus === 'approved' ? (
-                          <span style={{ fontSize: '0.7rem', color: '#10b981', background: 'rgba(16, 185, 129, 0.15)', padding: '2px 8px', borderRadius: '10px', fontWeight: 700 }}>
+                          <span style={{ fontSize: '0.7rem', color: '#2E7D5B', background: 'rgba(46,125,91, 0.15)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
                             Verificado ✅
                           </span>
                         ) : (
-                          <span style={{ fontSize: '0.7rem', color: '#f59e0b', background: 'rgba(245, 158, 11, 0.15)', padding: '2px 8px', borderRadius: '10px', fontWeight: 700 }}>
+                          <span style={{ fontSize: '0.7rem', color: '#D9894F', background: 'rgba(217,137,79, 0.15)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
                             Admin (Cadastro Pendente)
                           </span>
                         )}
@@ -6509,11 +6509,11 @@ export function App() {
                           className={isDriverOnline ? 'driver-online-pulsing-btn' : ''}
                           style={{
                             fontSize: '0.72rem',
-                            color: isDriverOnline ? '#10b981' : '#ef4444',
-                            background: isDriverOnline ? undefined : 'rgba(239, 68, 68, 0.15)',
-                            border: isDriverOnline ? undefined : '1px solid rgba(239, 68, 68, 0.35)',
+                            color: isDriverOnline ? '#2E7D5B' : '#C0392B',
+                            background: isDriverOnline ? undefined : 'rgba(192,57,43, 0.15)',
+                            border: isDriverOnline ? undefined : '1px solid rgba(192,57,43, 0.35)',
                             padding: '3px 10px',
-                            borderRadius: '14px',
+                            borderRadius: '6px',
                             fontWeight: 800,
                             display: 'inline-flex',
                             alignItems: 'center',
@@ -6524,7 +6524,7 @@ export function App() {
                             width: '7px',
                             height: '7px',
                             borderRadius: '50%',
-                            background: isDriverOnline ? '#10b981' : '#ef4444',
+                            background: isDriverOnline ? '#2E7D5B' : '#C0392B',
                             display: 'inline-block'
                           }} className={isDriverOnline ? 'animate-ping' : ''} />
                           {isDriverOnline ? 'ONLINE • AGUARDANDO' : 'OFFLINE'}
@@ -6542,7 +6542,7 @@ export function App() {
                           onClick={() => setDriverSubTab('radar')}
                           style={{
                             padding: '5px 12px',
-                            borderRadius: '8px',
+                            borderRadius: '4px',
                             border: 'none',
                             fontSize: '0.75rem',
                             fontWeight: 700,
@@ -6558,7 +6558,7 @@ export function App() {
                           onClick={() => setDriverSubTab('history')}
                           style={{
                             padding: '5px 12px',
-                            borderRadius: '8px',
+                            borderRadius: '4px',
                             border: 'none',
                             fontSize: '0.75rem',
                             fontWeight: 700,
@@ -6579,10 +6579,10 @@ export function App() {
                             alignItems: 'center',
                             gap: '6px',
                             padding: '6px 12px',
-                            borderRadius: '10px',
-                            border: '1px solid rgba(245, 158, 11, 0.5)',
-                            background: 'rgba(245, 158, 11, 0.15)',
-                            color: '#f59e0b',
+                            borderRadius: '4px',
+                            border: '1px solid rgba(217,137,79, 0.5)',
+                            background: 'rgba(217,137,79, 0.15)',
+                            color: '#D9894F',
                             fontWeight: 700,
                             fontSize: '0.75rem',
                             cursor: 'pointer'
@@ -6616,14 +6616,14 @@ export function App() {
                           alignItems: 'center',
                           gap: '8px',
                           padding: '8px 18px',
-                          borderRadius: '24px',
+                          borderRadius: '8px',
                           cursor: isTogglingOnline ? 'not-allowed' : 'pointer',
                           opacity: isTogglingOnline ? 0.7 : 1,
                           fontWeight: 800,
                           fontSize: '0.85rem',
-                          background: isDriverOnline ? undefined : 'rgba(239, 68, 68, 0.15)',
-                          color: isDriverOnline ? '#10b981' : '#ef4444',
-                          border: isDriverOnline ? undefined : '1px solid rgba(239, 68, 68, 0.4)',
+                          background: isDriverOnline ? undefined : 'rgba(192,57,43, 0.15)',
+                          color: isDriverOnline ? '#2E7D5B' : '#C0392B',
+                          border: isDriverOnline ? undefined : '1px solid rgba(192,57,43, 0.4)',
                           transition: 'all 0.2s'
                         }}
                       >
@@ -6645,16 +6645,16 @@ export function App() {
                   {/* Alerta de Gateway Inoperante para o Motorista */}
                   {!gatewayOperational && (
                     <div style={{
-                      background: 'rgba(239, 68, 68, 0.12)',
-                      border: '1px solid rgba(239, 68, 68, 0.35)',
+                      background: 'rgba(192,57,43, 0.12)',
+                      border: '1px solid rgba(192,57,43, 0.35)',
                       padding: '14px',
-                      borderRadius: '12px',
+                      borderRadius: '6px',
                       marginBottom: '20px',
                       display: 'flex',
                       alignItems: 'flex-start',
                       gap: '12px'
                     }}>
-                      <AlertTriangle size={20} color="#ef4444" style={{ flexShrink: 0, marginTop: '2px' }} />
+                      <AlertTriangle size={20} color="#C0392B" style={{ flexShrink: 0, marginTop: '2px' }} />
                       <div style={{ fontSize: '0.8rem', color: '#fca5a5', lineHeight: 1.4 }}>
                         <strong>Recepção de Corridas Suspensa:</strong> O recebimento de novas solicitações está temporariamente em manutenção preventiva. O sistema será normalizado em instantes.
                         {isUserAdmin && gatewayHealthMsg && (
@@ -6669,17 +6669,17 @@ export function App() {
                   {/* Alerta de Validação de Documentos para Admin */}
                   {driverProfile?.verificationStatus !== 'approved' && (
                     <div style={{
-                      background: 'rgba(245, 158, 11, 0.1)',
-                      border: '1px solid rgba(245, 158, 11, 0.3)',
+                      background: 'rgba(217,137,79, 0.1)',
+                      border: '1px solid rgba(217,137,79, 0.3)',
                       padding: '14px',
-                      borderRadius: '12px',
+                      borderRadius: '6px',
                       marginBottom: '20px',
                       display: 'flex',
                       alignItems: 'flex-start',
                       gap: '12px'
                     }}>
-                      <AlertTriangle size={20} color="#f59e0b" style={{ flexShrink: 0, marginTop: '2px' }} />
-                      <div style={{ fontSize: '0.8rem', color: '#fde68a' }}>
+                      <AlertTriangle size={20} color="#D9894F" style={{ flexShrink: 0, marginTop: '2px' }} />
+                      <div style={{ fontSize: '0.8rem', color: '#F3D3BC' }}>
                         <strong>Requisito de Atendimento:</strong> Como administrador, você possui acesso irrestrito às telas do sistema. Porém, para <strong>ativar o modo ONLINE e receber chamados de passageiros</strong>, clique em <em>"Meus Documentos"</em> e preencha os dados do veículo e CNH.
                       </div>
                     </div>
@@ -6716,7 +6716,7 @@ export function App() {
                         >
                           <div className="metric-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', fontSize: '0.8rem' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                              <DollarSign size={16} color="#10b981" />
+                              <DollarSign size={16} color="#2E7D5B" />
                               <span>Ganhos Líquidos</span>
                             </div>
                             <span style={{ display: 'inline-flex', alignItems: 'center', color: 'var(--text-muted)', opacity: 0.85 }}>
@@ -6733,7 +6733,7 @@ export function App() {
 
                         <div className="driver-metric-card">
                           <div className="metric-label" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem' }}>
-                            <Award size={16} color="#f59e0b" />
+                            <Award size={16} color="#D9894F" />
                             <span>Corridas Feitas</span>
                           </div>
                           <div className="metric-value" style={{ fontSize: '1.4rem', fontWeight: 800, marginTop: '6px' }}>
@@ -6751,17 +6751,17 @@ export function App() {
                       {/* Status do Radar */}
                       <div style={{
                         padding: '14px',
-                        borderRadius: '12px',
-                        background: isDriverOnline ? 'rgba(16, 185, 129, 0.1)' : 'rgba(255, 255, 255, 0.04)',
+                        borderRadius: '6px',
+                        background: isDriverOnline ? 'rgba(46,125,91, 0.1)' : 'rgba(255, 255, 255, 0.04)',
                         border: '1px solid var(--border-subtle)',
                         display: 'flex',
                         alignItems: 'center',
                         gap: '10px',
                         marginBottom: '20px'
                       }}>
-                        <Compass size={20} color={isDriverOnline ? '#10b981' : 'var(--text-muted)'} />
+                        <Compass size={20} color={isDriverOnline ? '#2E7D5B' : 'var(--text-muted)'} />
                         <div style={{ flex: 1, fontSize: '0.85rem' }}>
-                          <span style={{ fontWeight: 700, color: isDriverOnline ? '#10b981' : 'var(--text-muted)' }}>
+                          <span style={{ fontWeight: 700, color: isDriverOnline ? '#2E7D5B' : 'var(--text-muted)' }}>
                             {isDriverOnline ? 'Radar de Passageiros Ativo' : 'Radar Desconectado'}
                           </span>
                           <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: 0 }}>
@@ -6777,10 +6777,10 @@ export function App() {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
                           <h3 style={{ fontSize: '1.15rem', fontWeight: 700 }}>Solicitações Disponíveis</h3>
                           <span style={{
-                            background: 'rgba(99, 102, 241, 0.2)',
-                            color: '#818cf8',
+                            background: 'rgba(194,105,58, 0.2)',
+                            color: '#D9894F',
                             padding: '3px 10px',
-                            borderRadius: '12px',
+                            borderRadius: '6px',
                             fontSize: '0.75rem',
                             fontWeight: 600
                           }}>
@@ -6804,9 +6804,9 @@ export function App() {
                                 className="driver-pending-ride-card"
                                 style={{
                                   border: r.isScheduled 
-                                    ? '1.5px solid rgba(14, 165, 233, 0.45)' 
+                                    ? '1.5px solid rgba(74,154,166, 0.45)' 
                                     : undefined,
-                                  borderRadius: '14px',
+                                  borderRadius: '6px',
                                   padding: '16px',
                                   position: 'relative'
                                 }}
@@ -6815,28 +6815,28 @@ export function App() {
                                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                                     <span style={{
                                       fontSize: '0.75rem',
-                                      background: r.isScheduled ? 'rgba(14, 165, 233, 0.2)' : 'rgba(16, 185, 129, 0.15)',
-                                      color: r.isScheduled ? '#38bdf8' : '#10b981',
-                                      border: r.isScheduled ? '1px solid rgba(14, 165, 233, 0.4)' : 'none',
+                                      background: r.isScheduled ? 'rgba(74,154,166, 0.2)' : 'rgba(46,125,91, 0.15)',
+                                      color: r.isScheduled ? '#4A9AA6' : '#2E7D5B',
+                                      border: r.isScheduled ? '1px solid rgba(74,154,166, 0.4)' : 'none',
                                       padding: '3px 8px',
-                                      borderRadius: '8px',
+                                      borderRadius: '4px',
                                       fontWeight: 700
                                     }}>
                                       {r.isScheduled ? '📅 CORRIDA AGENDADA' : '⚡ VIAGEM AGORA'}
                                     </span>
                                     <span style={{
                                       fontSize: '0.75rem',
-                                      background: 'rgba(16, 185, 129, 0.15)',
-                                      color: '#10b981',
+                                      background: 'rgba(46,125,91, 0.15)',
+                                      color: '#2E7D5B',
                                       padding: '3px 8px',
-                                      borderRadius: '8px',
+                                      borderRadius: '4px',
                                       fontWeight: 700
                                     }}>
                                       ⏱️ {r.hours}h de serviço
                                     </span>
                                   </div>
 
-                                  <strong style={{ color: '#10b981', fontSize: '1.1rem' }}>
+                                  <strong style={{ color: '#2E7D5B', fontSize: '1.1rem' }}>
                                     Ganho Líquido: {formatCurrency(r.driverNet)}
                                   </strong>
                                 </div>
@@ -6844,11 +6844,11 @@ export function App() {
                                 {r.isScheduled && r.scheduledFor && (
                                   <div style={{
                                     fontSize: '0.82rem',
-                                    color: '#38bdf8',
+                                    color: '#4A9AA6',
                                     marginBottom: '8px',
-                                    background: 'rgba(14, 165, 233, 0.15)',
+                                    background: 'rgba(74,154,166, 0.15)',
                                     padding: '6px 10px',
-                                    borderRadius: '8px',
+                                    borderRadius: '4px',
                                     fontWeight: 700,
                                     display: 'inline-flex',
                                     alignItems: 'center',
@@ -6864,10 +6864,10 @@ export function App() {
                                       <span key={am} className="amenity-badge-tag" style={{
                                         fontSize: '0.72rem',
                                         padding: '2px 8px',
-                                        borderRadius: '6px',
-                                        background: am === 'acessibilidade_pcd' ? 'rgba(59, 130, 246, 0.25)' : 'rgba(255, 255, 255, 0.08)',
-                                        color: am === 'acessibilidade_pcd' ? '#93c5fd' : '#cbd5e1',
-                                        border: am === 'acessibilidade_pcd' ? '1px solid #3b82f6' : 'none',
+                                        borderRadius: '4px',
+                                        background: am === 'acessibilidade_pcd' ? 'rgba(27,94,106, 0.25)' : 'rgba(255, 255, 255, 0.08)',
+                                        color: am === 'acessibilidade_pcd' ? '#9CC4CA' : '#CBD6D7',
+                                        border: am === 'acessibilidade_pcd' ? '1px solid #1B5E6A' : 'none',
                                         fontWeight: 600
                                       }}>
                                         {am === 'acessibilidade_pcd' ? '♿ Adaptado PCD' :
@@ -6901,7 +6901,7 @@ export function App() {
                                     style={{
                                       padding: '8px 16px',
                                       fontSize: '0.85rem',
-                                      background: r.isScheduled ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' : undefined
+                                      background: r.isScheduled ? '#0ea5e9' : undefined
                                     }}
                                   >
                                     {r.isScheduled ? '🗓️ Aceitar na Minha Agenda' : 'Aceitar Corrida'}
@@ -6927,7 +6927,7 @@ export function App() {
                           return (
                             <div style={{ marginTop: '24px', paddingTop: '20px', borderTop: '1px solid var(--border-subtle)' }}>
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-                                <h4 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, color: '#f59e0b', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                <h4 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, color: '#D9894F', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                   🚗 Fila de Atendimento ({sortedDriverRides.length})
                                 </h4>
                                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
@@ -6943,12 +6943,12 @@ export function App() {
                                     key={r.id}
                                     className="driver-active-ride-card"
                                     style={{
-                                      border: `1.5px solid ${isCurrentActive ? '#6366f1' : 'var(--border-subtle)'}`,
-                                      borderRadius: '16px',
+                                      border: `1.5px solid ${isCurrentActive ? '#C2693A' : 'var(--border-subtle)'}`,
+                                      borderRadius: '6px',
                                       padding: '16px',
                                       marginBottom: '14px',
                                       position: 'relative',
-                                      boxShadow: isCurrentActive ? '0 0 25px rgba(99, 102, 241, 0.2)' : undefined,
+                                      boxShadow: isCurrentActive ? '0 0 25px rgba(194,105,58, 0.2)' : undefined,
                                       opacity: isCurrentActive ? 1 : 0.85
                                     }}
                                   >
@@ -6958,8 +6958,8 @@ export function App() {
                                           fontSize: '0.72rem',
                                           fontWeight: 800,
                                           padding: '3px 10px',
-                                          borderRadius: '20px',
-                                          background: isCurrentActive ? '#10b981' : '#f59e0b',
+                                          borderRadius: '6px',
+                                          background: isCurrentActive ? '#2E7D5B' : '#D9894F',
                                           color: '#fff'
                                         }}>
                                           {isCurrentActive ? '🟢 Em Atendimento Agora' : `🕒 ${index + 1}ª na Fila de Espera`}
@@ -6969,7 +6969,7 @@ export function App() {
 
                                       <span style={{
                                         fontSize: '0.75rem',
-                                        color: r.status === 'in_progress' ? '#10b981' : r.status === 'arrived_at_pickup' ? '#38bdf8' : r.status === 'to_pickup' ? '#a855f7' : '#f59e0b',
+                                        color: r.status === 'in_progress' ? '#2E7D5B' : r.status === 'arrived_at_pickup' ? '#4A9AA6' : r.status === 'to_pickup' ? '#C2693A' : '#D9894F',
                                         fontWeight: 800,
                                         textTransform: 'uppercase'
                                       }}>
@@ -6986,11 +6986,11 @@ export function App() {
                                     {r.isScheduled && r.scheduledFor && (
                                       <div style={{
                                         fontSize: '0.78rem',
-                                        color: '#38bdf8',
-                                        background: 'rgba(14, 165, 233, 0.15)',
-                                        border: '1px solid rgba(14, 165, 233, 0.35)',
+                                        color: '#4A9AA6',
+                                        background: 'rgba(74,154,166, 0.15)',
+                                        border: '1px solid rgba(74,154,166, 0.35)',
                                         padding: '4px 10px',
-                                        borderRadius: '8px',
+                                        borderRadius: '4px',
                                         fontWeight: 700,
                                         marginBottom: '10px',
                                         display: 'inline-flex',
@@ -7007,7 +7007,7 @@ export function App() {
                                           <span key={am} className="amenity-badge-tag" style={{
                                             fontSize: '0.7rem',
                                             padding: '2px 8px',
-                                            borderRadius: '6px',
+                                            borderRadius: '4px',
                                             fontWeight: 600
                                           }}>
                                             {am === 'acessibilidade_pcd' ? '♿ Adaptado PCD' :
@@ -7025,7 +7025,7 @@ export function App() {
                                       <div>👤 <strong>Passageiro:</strong> <span className="ride-title-text">{r.clientName || 'Passageiro'}</span></div>
                                       <div>📍 <strong>Embarque:</strong> {r.origin}</div>
                                       <div>🏁 <strong>Destino:</strong> {r.destination}</div>
-                                      <div style={{ color: '#10b981', fontWeight: 700, marginTop: '2px' }}>
+                                      <div style={{ color: '#2E7D5B', fontWeight: 700, marginTop: '2px' }}>
                                         💵 Ganho Líquido: {formatCurrency(r.driverNet)} ({r.hours}h de serviço)
                                       </div>
                                     </div>
@@ -7034,9 +7034,9 @@ export function App() {
                                     {!isCurrentActive && (
                                       <div style={{
                                         padding: '10px 12px',
-                                        borderRadius: '10px',
-                                        background: 'rgba(245, 158, 11, 0.12)',
-                                        border: '1px solid rgba(245, 158, 11, 0.3)',
+                                        borderRadius: '4px',
+                                        background: 'rgba(217,137,79, 0.12)',
+                                        border: '1px solid rgba(217,137,79, 0.3)',
                                         color: '#fcd34d',
                                         fontSize: '0.75rem',
                                         marginBottom: '10px',
@@ -7090,9 +7090,9 @@ export function App() {
                                             alignItems: 'center',
                                             justifyContent: 'center',
                                             gap: '8px',
-                                            borderColor: '#38bdf8',
-                                            color: '#38bdf8',
-                                            background: 'rgba(56, 189, 248, 0.08)'
+                                            borderColor: '#4A9AA6',
+                                            color: '#4A9AA6',
+                                            background: 'rgba(74,154,166, 0.08)'
                                           }}
                                         >
                                           <Navigation size={16} />
@@ -7112,7 +7112,7 @@ export function App() {
                                             });
                                           }}
                                           className="btn-outline"
-                                          style={{ padding: '10px 12px', fontSize: '0.78rem', borderRadius: '10px', color: 'var(--text-secondary)' }}
+                                          style={{ padding: '10px 12px', fontSize: '0.78rem', borderRadius: '4px', color: 'var(--text-secondary)' }}
                                           title="Alterar aplicativo padrão de GPS (Waze / Google Maps / Apple Maps)"
                                         >
                                           ⚙️ GPS
@@ -7131,7 +7131,7 @@ export function App() {
                                                 padding: '12px',
                                                 fontSize: '0.9rem',
                                                 fontWeight: 800,
-                                                background: 'linear-gradient(135deg, #f59e0b, #d97706)',
+                                                background: '#D9894F',
                                                 display: 'flex',
                                                 alignItems: 'center',
                                                 justifyContent: 'center',
@@ -7152,7 +7152,7 @@ export function App() {
                                                 padding: '12px',
                                                 fontSize: '0.9rem',
                                                 fontWeight: 800,
-                                                background: 'linear-gradient(135deg, #6366f1, #4f46e5)',
+                                                background: '#C2693A',
                                                 display: 'flex',
                                                 alignItems: 'center',
                                                 justifyContent: 'center',
@@ -7173,7 +7173,7 @@ export function App() {
                                                 padding: '12px',
                                                 fontSize: '0.9rem',
                                                 fontWeight: 800,
-                                                background: 'linear-gradient(135deg, #10b981, #059669)',
+                                                background: '#2E7D5B',
                                                 display: 'flex',
                                                 alignItems: 'center',
                                                 justifyContent: 'center',
@@ -7230,9 +7230,9 @@ export function App() {
                                           width: '100%',
                                           padding: '8px',
                                           fontSize: '0.78rem',
-                                          borderColor: 'rgba(239, 68, 68, 0.4)',
+                                          borderColor: 'rgba(192,57,43, 0.4)',
                                           color: '#fca5a5',
-                                          background: 'rgba(239, 68, 68, 0.05)',
+                                          background: 'rgba(192,57,43, 0.05)',
                                           display: 'flex',
                                           alignItems: 'center',
                                           justifyContent: 'center',
@@ -7310,7 +7310,7 @@ export function App() {
                             <div>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                                 <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
-                                  <Clock size={22} color="#10b981" />
+                                  <Clock size={22} color="#2E7D5B" />
                                   Meu Histórico de Corridas ({filteredDriverRides.length})
                                 </h3>
                                 <button
@@ -7321,13 +7321,13 @@ export function App() {
                                     alignItems: 'center',
                                     gap: '6px',
                                     padding: '4px 10px',
-                                    borderRadius: '8px',
+                                    borderRadius: '4px',
                                     fontSize: '0.75rem',
                                     fontWeight: 700,
                                     cursor: 'pointer'
                                   }}
                                 >
-                                  <Radio size={14} color="#10b981" /> Ir para o Radar
+                                  <Radio size={14} color="#2E7D5B" /> Ir para o Radar
                                 </button>
                               </div>
                               <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '4px', marginBottom: 0 }}>
@@ -7338,21 +7338,21 @@ export function App() {
                             <div 
                               onClick={toggleHideDriverEarnings}
                               style={{
-                                background: theme === 'light' ? '#ecfdf5' : 'rgba(16, 185, 129, 0.12)',
-                                border: theme === 'light' ? '1px solid #a7f3d0' : '1px solid rgba(16, 185, 129, 0.3)',
+                                background: theme === 'light' ? '#ecfdf5' : 'rgba(46,125,91, 0.12)',
+                                border: theme === 'light' ? '1px solid #C4E3D3' : '1px solid rgba(46,125,91, 0.3)',
                                 padding: '10px 18px',
-                                borderRadius: '12px',
+                                borderRadius: '6px',
                                 textAlign: 'right',
                                 cursor: 'pointer',
                                 userSelect: 'none'
                               }}
                               title={hideDriverEarnings ? "Clique para exibir o valor" : "Clique para ocultar o valor"}
                             >
-                              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: theme === 'light' ? '#065f46' : '#a7f3d0', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '4px' }}>
+                              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: theme === 'light' ? '#1E5A40' : '#C4E3D3', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '4px' }}>
                                 <span>Ganho Líquido no Período</span>
                                 {hideDriverEarnings ? <EyeOff size={12} /> : <Eye size={12} />}
                               </div>
-                              <div style={{ fontSize: '1.25rem', fontWeight: 900, color: theme === 'light' ? '#047857' : '#10b981' }}>
+                              <div style={{ fontSize: '1.25rem', fontWeight: 900, color: theme === 'light' ? '#1E5A40' : '#2E7D5B' }}>
                                 {hideDriverEarnings ? '••••••' : formatCurrency(totalNetEarned)}
                               </div>
                             </div>
@@ -7365,13 +7365,13 @@ export function App() {
                             flexWrap: 'wrap',
                             gap: '8px',
                             padding: '10px 14px',
-                            background: theme === 'light' ? '#f8fafc' : 'rgba(255, 255, 255, 0.03)',
-                            borderRadius: '12px',
-                            border: theme === 'light' ? '1px solid #e2e8f0' : '1px solid var(--border-subtle)',
+                            background: theme === 'light' ? '#F6F8F8' : 'rgba(255, 255, 255, 0.03)',
+                            borderRadius: '6px',
+                            border: theme === 'light' ? '1px solid #DDE5E6' : '1px solid var(--border-subtle)',
                             marginBottom: '10px'
                           }}>
                             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px', marginRight: '4px' }}>
-                              <Filter size={15} color="#10b981" />
+                              <Filter size={15} color="#2E7D5B" />
                               Período:
                             </span>
 
@@ -7433,10 +7433,10 @@ export function App() {
                                   style={{
                                     padding: '5px 10px',
                                     fontSize: '0.8rem',
-                                    background: 'rgba(15, 23, 42, 0.9)',
+                                    background: 'rgba(14,42,47, 0.9)',
                                     color: '#fff',
-                                    border: '1px solid #10b981',
-                                    borderRadius: '8px'
+                                    border: '1px solid #2E7D5B',
+                                    borderRadius: '4px'
                                   }}
                                 />
                                 {driverCustomDate && (
@@ -7460,13 +7460,13 @@ export function App() {
                             flexWrap: 'wrap',
                             gap: '8px',
                             padding: '10px 14px',
-                            background: theme === 'light' ? '#f8fafc' : 'rgba(255, 255, 255, 0.03)',
-                            borderRadius: '12px',
-                            border: theme === 'light' ? '1px solid #e2e8f0' : '1px solid var(--border-subtle)',
+                            background: theme === 'light' ? '#F6F8F8' : 'rgba(255, 255, 255, 0.03)',
+                            borderRadius: '6px',
+                            border: theme === 'light' ? '1px solid #DDE5E6' : '1px solid var(--border-subtle)',
                             marginBottom: '20px'
                           }}>
                             <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '6px', marginRight: '4px' }}>
-                              <CheckCircle2 size={15} color="#6366f1" />
+                              <CheckCircle2 size={15} color="#C2693A" />
                               Status:
                             </span>
 
@@ -7484,7 +7484,7 @@ export function App() {
                               className={`filter-pill-btn ${driverStatusFilter === 'finished' ? 'active' : ''}`}
                               style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
                             >
-                              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }}></span>
+                              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#2E7D5B', display: 'inline-block' }}></span>
                               <span>Concluídas ({countFinished})</span>
                             </button>
 
@@ -7494,7 +7494,7 @@ export function App() {
                               className={`filter-pill-btn ${driverStatusFilter === 'cancelled' ? 'active' : ''}`}
                               style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
                             >
-                              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#ef4444', display: 'inline-block' }}></span>
+                              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#C0392B', display: 'inline-block' }}></span>
                               <span>Canceladas ({countCancelled})</span>
                             </button>
 
@@ -7504,7 +7504,7 @@ export function App() {
                               className={`filter-pill-btn ${driverStatusFilter === 'in_progress' ? 'active' : ''}`}
                               style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}
                             >
-                              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#f59e0b', display: 'inline-block' }}></span>
+                              <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: '#D9894F', display: 'inline-block' }}></span>
                               <span>Em Andamento ({countInProgress})</span>
                             </button>
                           </div>
@@ -7526,8 +7526,8 @@ export function App() {
                                     key={r.id}
                                     className="ride-history-card"
                                     style={{
-                                      border: isExpanded ? '1px solid rgba(16, 185, 129, 0.5)' : undefined,
-                                      borderRadius: '14px',
+                                      border: isExpanded ? '1px solid rgba(46,125,91, 0.5)' : undefined,
+                                      borderRadius: '6px',
                                       overflow: 'hidden',
                                       transition: 'all 0.2s ease-in-out'
                                     }}
@@ -7565,9 +7565,9 @@ export function App() {
                                             fontSize: '0.68rem',
                                             fontWeight: 700,
                                             padding: '2px 8px',
-                                            borderRadius: '10px',
-                                            background: r.status === 'finished' ? 'rgba(16, 185, 129, 0.15)' : r.status === 'in_progress' ? 'rgba(59, 130, 246, 0.15)' : (r.status === 'accepted' || r.status === 'to_pickup') ? 'rgba(245, 158, 11, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                                            color: r.status === 'finished' ? '#10b981' : r.status === 'in_progress' ? '#3b82f6' : (r.status === 'accepted' || r.status === 'to_pickup') ? '#f59e0b' : '#ef4444'
+                                            borderRadius: '4px',
+                                            background: r.status === 'finished' ? 'rgba(46,125,91, 0.15)' : r.status === 'in_progress' ? 'rgba(27,94,106, 0.15)' : (r.status === 'accepted' || r.status === 'to_pickup') ? 'rgba(217,137,79, 0.15)' : 'rgba(192,57,43, 0.15)',
+                                            color: r.status === 'finished' ? '#2E7D5B' : r.status === 'in_progress' ? '#1B5E6A' : (r.status === 'accepted' || r.status === 'to_pickup') ? '#D9894F' : '#C0392B'
                                           }}>
                                             {r.status === 'finished' ? 'CONCLUÍDA' : r.status === 'in_progress' ? 'EM ANDAMENTO' : r.status === 'to_pickup' ? 'A CAMINHO' : r.status === 'accepted' ? 'CONFIRMADA' : r.status === 'searching' ? 'BUSCANDO' : 'CANCELADA'}
                                           </span>
@@ -7585,7 +7585,7 @@ export function App() {
 
                                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
                                         <div style={{ textAlign: 'right' }}>
-                                          <div style={{ fontWeight: 800, color: '#10b981', fontSize: '1rem', whiteSpace: 'nowrap' }}>
+                                          <div style={{ fontWeight: 800, color: '#2E7D5B', fontSize: '1rem', whiteSpace: 'nowrap' }}>
                                             Ganho: {formatCurrency(r.driverNet)}
                                           </div>
                                           <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
@@ -7597,11 +7597,11 @@ export function App() {
                                           width: '28px',
                                           height: '28px',
                                           borderRadius: '50%',
-                                          background: isExpanded ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 255, 255, 0.05)',
+                                          background: isExpanded ? 'rgba(46,125,91, 0.2)' : 'rgba(255, 255, 255, 0.05)',
                                           display: 'flex',
                                           alignItems: 'center',
                                           justifyContent: 'center',
-                                          color: isExpanded ? '#10b981' : 'var(--text-secondary)',
+                                          color: isExpanded ? '#2E7D5B' : 'var(--text-secondary)',
                                           transition: 'transform 0.2s'
                                         }}>
                                           {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
@@ -7613,8 +7613,8 @@ export function App() {
                                     {isExpanded && (
                                       <div style={{
                                         padding: '14px 16px 16px',
-                                        borderTop: theme === 'light' ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.08)',
-                                        background: theme === 'light' ? '#f8fafc' : 'rgba(10, 15, 30, 0.6)',
+                                        borderTop: theme === 'light' ? '1px solid #DDE5E6' : '1px solid rgba(255, 255, 255, 0.08)',
+                                        background: theme === 'light' ? '#F6F8F8' : 'rgba(8,30,34, 0.6)',
                                         display: 'flex',
                                         flexDirection: 'column',
                                         gap: '12px'
@@ -7624,14 +7624,14 @@ export function App() {
                                           display: 'grid',
                                           gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
                                           gap: '8px',
-                                          background: theme === 'light' ? '#ffffff' : 'rgba(15, 23, 42, 0.6)',
+                                          background: theme === 'light' ? '#ffffff' : 'rgba(14,42,47, 0.6)',
                                           padding: '12px',
-                                          borderRadius: '10px',
-                                          border: theme === 'light' ? '1px solid #e2e8f0' : '1px solid var(--border-subtle)'
+                                          borderRadius: '4px',
+                                          border: theme === 'light' ? '1px solid #DDE5E6' : '1px solid var(--border-subtle)'
                                         }}>
                                           <div>
-                                            <span style={{ fontSize: '0.7rem', color: '#10b981', display: 'block', fontWeight: 600 }}>Repasse Recebido:</span>
-                                            <strong style={{ fontSize: '1.05rem', color: '#10b981', fontWeight: 800 }}>{formatCurrency(r.driverNet)}</strong>
+                                            <span style={{ fontSize: '0.7rem', color: '#2E7D5B', display: 'block', fontWeight: 600 }}>Repasse Recebido:</span>
+                                            <strong style={{ fontSize: '1.05rem', color: '#2E7D5B', fontWeight: 800 }}>{formatCurrency(r.driverNet)}</strong>
                                           </div>
                                           <div>
                                             <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>Franquia de Tempo:</span>
@@ -7639,7 +7639,7 @@ export function App() {
                                           </div>
                                           <div>
                                             <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', display: 'block' }}>Forma de Recebimento:</span>
-                                            <span style={{ fontSize: '0.8rem', color: '#6366f1', fontWeight: 600 }}>
+                                            <span style={{ fontSize: '0.8rem', color: '#C2693A', fontWeight: 600 }}>
                                               {r.paymentMethod === 'credit_card' ? '💳 Cartão de Crédito (App)' : r.paymentMethod === 'cash' ? '💵 Dinheiro Direto' : r.paymentMethod === 'card_machine' ? '📱 Maquininha do Motorista' : r.paymentMethod === 'pix' ? '🔑 Pix Direto' : '💳 Plataforma'}
                                             </span>
                                           </div>
@@ -7648,11 +7648,11 @@ export function App() {
                                         {/* Endereços Completos */}
                                         <div style={{ fontSize: '0.8rem', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
-                                            <span style={{ color: '#10b981', fontWeight: 700, flexShrink: 0 }}>🟢 Origem:</span>
+                                            <span style={{ color: '#2E7D5B', fontWeight: 700, flexShrink: 0 }}>🟢 Origem:</span>
                                             <span style={{ color: 'var(--text-secondary)' }}>{r.origin}</span>
                                           </div>
                                           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px' }}>
-                                            <span style={{ color: '#ef4444', fontWeight: 700, flexShrink: 0 }}>🔴 Destino:</span>
+                                            <span style={{ color: '#C0392B', fontWeight: 700, flexShrink: 0 }}>🔴 Destino:</span>
                                             <span style={{ color: 'var(--text-secondary)' }}>{r.destination}</span>
                                           </div>
                                         </div>
@@ -7663,7 +7663,7 @@ export function App() {
                                           justifyContent: 'space-between',
                                           alignItems: 'center',
                                           paddingTop: '8px',
-                                          borderTop: theme === 'light' ? '1px solid #e2e8f0' : '1px solid rgba(255, 255, 255, 0.05)',
+                                          borderTop: theme === 'light' ? '1px solid #DDE5E6' : '1px solid rgba(255, 255, 255, 0.05)',
                                           flexWrap: 'wrap',
                                           gap: '8px'
                                         }}>
@@ -7682,8 +7682,8 @@ export function App() {
                                             style={{
                                               fontSize: '0.72rem',
                                               padding: '5px 12px',
-                                              borderRadius: '8px',
-                                              borderColor: 'rgba(239, 68, 68, 0.4)',
+                                              borderRadius: '4px',
+                                              borderColor: 'rgba(192,57,43, 0.4)',
                                               color: '#f87171'
                                             }}
                                           >
@@ -7712,7 +7712,7 @@ export function App() {
           <div style={{ maxWidth: '640px', margin: '0 auto' }}>
             <div className="glass-panel" style={{ padding: '24px 20px', textAlign: 'center' }}>
               <div style={{
-                background: 'rgba(245, 158, 11, 0.15)',
+                background: 'rgba(217,137,79, 0.15)',
                 width: '50px',
                 height: '50px',
                 borderRadius: '50%',
@@ -7721,7 +7721,7 @@ export function App() {
                 justifyContent: 'center',
                 margin: '0 auto 12px'
               }}>
-                <Share2 size={24} color="#f59e0b" />
+                <Share2 size={24} color="#D9894F" />
               </div>
 
               <h2 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '6px', color: '#fff' }}>
@@ -7735,7 +7735,7 @@ export function App() {
               <div style={{
                 background: '#ffffff',
                 padding: '16px',
-                borderRadius: '16px',
+                borderRadius: '6px',
                 display: 'inline-block',
                 boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
                 marginBottom: '20px'
@@ -7752,7 +7752,7 @@ export function App() {
               <div className="share-link-card">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 600 }}>Link de Acesso Rápido</span>
-                  <span style={{ fontSize: '0.72rem', color: '#10b981', fontWeight: 700 }}>● Online</span>
+                  <span style={{ fontSize: '0.72rem', color: '#2E7D5B', fontWeight: 700 }}>● Online</span>
                 </div>
 
                 <div className="link-box">
@@ -7777,7 +7777,7 @@ export function App() {
                     style={{
                       padding: '5px 10px',
                       fontSize: '0.76rem',
-                      borderRadius: '8px',
+                      borderRadius: '4px',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '4px',
@@ -7812,7 +7812,7 @@ export function App() {
                         alignItems: 'center',
                         justifyContent: 'center',
                         gap: '6px',
-                        borderRadius: '8px',
+                        borderRadius: '4px',
                         whiteSpace: 'nowrap'
                       }}
                     >
@@ -7834,10 +7834,10 @@ export function App() {
                       alignItems: 'center',
                       justifyContent: 'center',
                       gap: '6px',
-                      borderRadius: '8px',
-                      borderColor: 'rgba(16, 185, 129, 0.4)',
-                      color: '#10b981',
-                      background: 'rgba(16, 185, 129, 0.1)',
+                      borderRadius: '4px',
+                      borderColor: 'rgba(46,125,91, 0.4)',
+                      color: '#2E7D5B',
+                      background: 'rgba(46,125,91, 0.1)',
                       textDecoration: 'none',
                       whiteSpace: 'nowrap'
                     }}
@@ -7850,7 +7850,7 @@ export function App() {
               {/* Guia Rápido de Instalação no Smartphone */}
               <div className="share-instructions-card">
                 <h4 style={{ fontSize: '0.88rem', fontWeight: 700, marginBottom: '10px', color: '#fff', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <Smartphone size={15} color="#38bdf8" />
+                  <Smartphone size={15} color="#4A9AA6" />
                   <span>Como instalar como atalho no smartphone:</span>
                 </h4>
                 <ol style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '6px', margin: 0 }}>
@@ -7924,7 +7924,7 @@ export function App() {
             maxWidth: '420px',
             width: '100%',
             padding: '26px',
-            borderRadius: '20px',
+            borderRadius: '6px',
             textAlign: 'center',
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)'
           }}>
@@ -7948,7 +7948,7 @@ export function App() {
             <div style={{
               background: '#ffffff',
               padding: '16px',
-              borderRadius: '16px',
+              borderRadius: '6px',
               display: 'inline-block',
               margin: '0 auto 16px',
               boxShadow: '0 10px 25px rgba(0,0,0,0.3)'
@@ -7957,14 +7957,14 @@ export function App() {
                 <img
                   src={pixModalData.qrCodeUrl}
                   alt="QR Code Pix"
-                  style={{ width: '200px', height: '200px', display: 'block', borderRadius: '8px' }}
+                  style={{ width: '200px', height: '200px', display: 'block', borderRadius: '4px' }}
                 />
               ) : (
                 <QRCodeSVG value={pixModalData.copiaECola || 'PIX_DRIVEHORA'} size={200} />
               )}
             </div>
 
-            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#10b981', marginBottom: '14px' }}>
+            <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#2E7D5B', marginBottom: '14px' }}>
               {formatCurrency(pixModalData.amount)}
             </div>
 
@@ -8020,7 +8020,7 @@ export function App() {
                   }, 200);
                 }}
                 className="btn-primary"
-                style={{ width: '100%', padding: '12px', fontSize: '0.9rem', background: '#10b981', borderColor: '#10b981' }}
+                style={{ width: '100%', padding: '12px', fontSize: '0.9rem', background: '#2E7D5B', borderColor: '#2E7D5B' }}
               >
                 {systemSettings.paymentGateway.environment === 'sandbox' ? '🧪 Simular Pagamento Pix (Sandbox / Teste)' : 'Já fiz o pagamento / Concluir'}
               </button>
@@ -8070,7 +8070,7 @@ export function App() {
                     position: 'absolute',
                     top: '-4px',
                     right: '-6px',
-                    background: '#f59e0b',
+                    background: '#D9894F',
                     color: '#000',
                     fontSize: '0.62rem',
                     fontWeight: 900,
@@ -8080,7 +8080,7 @@ export function App() {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: '0 0 6px rgba(245, 158, 11, 0.8)'
+                    boxShadow: '0 0 6px rgba(217,137,79, 0.8)'
                   }}>
                     {clientScheduledRides.length}
                   </span>
@@ -8112,8 +8112,8 @@ export function App() {
               <div className="icon-wrapper">
                 <Heart 
                   size={19} 
-                  fill={clientSubTab === 'favorites' ? '#ef4444' : 'none'} 
-                  color={clientSubTab === 'favorites' ? '#ef4444' : 'currentColor'} 
+                  fill={clientSubTab === 'favorites' ? '#C0392B' : 'none'} 
+                  color={clientSubTab === 'favorites' ? '#C0392B' : 'currentColor'} 
                 />
               </div>
               <span>Favoritos</span>
@@ -8219,10 +8219,10 @@ export function App() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className="mobile-nav-item"
-                style={{ color: '#f59e0b' }}
+                style={{ color: '#D9894F' }}
               >
                 <div className="icon-wrapper">
-                  <Crown size={19} color="#f59e0b" />
+                  <Crown size={19} color="#D9894F" />
                 </div>
                 <span>Admin</span>
               </button>
@@ -8431,10 +8431,10 @@ export function App() {
               maxWidth: '480px',
               width: '100%',
               padding: '28px',
-              borderRadius: '24px',
-              background: '#0f172a',
-              border: '1px solid rgba(239, 68, 68, 0.3)',
-              boxShadow: '0 25px 50px -12px rgba(239, 68, 68, 0.25)'
+              borderRadius: '8px',
+              background: '#0E2A2F',
+              border: '1px solid rgba(192,57,43, 0.3)',
+              boxShadow: '0 25px 50px -12px rgba(192,57,43, 0.25)'
             }}
           >
             <div style={{ textAlign: 'center', marginBottom: '20px' }}>
@@ -8443,8 +8443,8 @@ export function App() {
                   width: '64px',
                   height: '64px',
                   borderRadius: '50%',
-                  background: 'rgba(239, 68, 68, 0.15)',
-                  color: '#ef4444',
+                  background: 'rgba(192,57,43, 0.15)',
+                  color: '#C0392B',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -8456,9 +8456,9 @@ export function App() {
               <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#fff', marginBottom: '8px' }}>
                 Regularização de Débito Pendente
               </h3>
-              <p style={{ fontSize: '0.9rem', color: '#94a3b8' }}>
+              <p style={{ fontSize: '0.9rem', color: '#93A5A8' }}>
                 Seu saldo atual está devedor em{' '}
-                <strong style={{ color: '#ef4444' }}>
+                <strong style={{ color: '#C0392B' }}>
                   {formatCurrency(Math.abs(clientWallet?.balance || 0))}
                 </strong>
                 . Descreva abaixo sua solicitação para que a equipe de administração avalie e dê baixa no débito.
@@ -8466,7 +8466,7 @@ export function App() {
             </div>
 
             <div style={{ marginBottom: '20px' }}>
-              <label style={{ display: 'block', fontSize: '0.85rem', color: '#cbd5e1', marginBottom: '8px', fontWeight: 600 }}>
+              <label style={{ display: 'block', fontSize: '0.85rem', color: '#CBD6D7', marginBottom: '8px', fontWeight: 600 }}>
                 Mensagem para a Administração / Suporte:
               </label>
               <textarea
@@ -8477,8 +8477,8 @@ export function App() {
                 style={{
                   width: '100%',
                   padding: '12px',
-                  borderRadius: '12px',
-                  background: 'rgba(15, 23, 42, 0.6)',
+                  borderRadius: '6px',
+                  background: 'rgba(14,42,47, 0.6)',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   color: '#fff',
                   fontSize: '0.9rem',
@@ -8531,7 +8531,7 @@ export function App() {
                 style={{
                   flex: 2,
                   padding: '12px',
-                  background: 'linear-gradient(135deg, #10b981, #059669)'
+                  background: '#2E7D5B'
                 }}
               >
                 {isSubmittingDebtSupport ? 'Enviando...' : 'Enviar ao Suporte'}
@@ -8551,9 +8551,9 @@ export function App() {
           zIndex: 9999,
           width: 'calc(100% - 32px)',
           maxWidth: '480px',
-          background: theme === 'light' ? '#ffffff' : '#0f172a',
-          border: theme === 'light' ? '1px solid #cbd5e1' : '1px solid rgba(255, 255, 255, 0.15)',
-          borderRadius: '16px',
+          background: theme === 'light' ? '#ffffff' : '#0E2A2F',
+          border: theme === 'light' ? '1px solid #CBD6D7' : '1px solid rgba(255, 255, 255, 0.15)',
+          borderRadius: '6px',
           padding: '12px 16px',
           boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45)',
           display: 'flex',
@@ -8566,8 +8566,8 @@ export function App() {
             <div style={{
               width: '36px',
               height: '36px',
-              borderRadius: '10px',
-              background: 'linear-gradient(135deg, #10b981, #059669)',
+              borderRadius: '4px',
+              background: '#2E7D5B',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -8577,10 +8577,10 @@ export function App() {
               <Bell size={18} />
             </div>
             <div style={{ minWidth: 0 }}>
-              <strong style={{ fontSize: '0.84rem', color: theme === 'light' ? '#0f172a' : '#f8fafc', display: 'block' }}>
+              <strong style={{ fontSize: '0.84rem', color: theme === 'light' ? '#0E2A2F' : '#F6F8F8', display: 'block' }}>
                 Ative as Notificações
               </strong>
-              <span style={{ fontSize: '0.72rem', color: theme === 'light' ? '#64748b' : '#94a3b8', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span style={{ fontSize: '0.72rem', color: theme === 'light' ? '#6B8084' : '#93A5A8', display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 Receba chamados e alertas mesmo com o app fechado
               </span>
             </div>
@@ -8593,10 +8593,10 @@ export function App() {
                 await handleEnablePushViaUserGesture();
               }}
               style={{
-                background: '#10b981',
+                background: '#2E7D5B',
                 color: '#fff',
                 border: 'none',
-                borderRadius: '8px',
+                borderRadius: '4px',
                 padding: '7px 12px',
                 fontSize: '0.78rem',
                 fontWeight: 700,

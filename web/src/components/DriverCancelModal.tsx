@@ -61,7 +61,7 @@ export function DriverCancelModal({
         position: 'fixed',
         inset: 0,
         zIndex: 999999,
-        background: 'rgba(3, 7, 18, 0.85)',
+        background: 'rgba(8,30,34, 0.85)',
         backdropFilter: 'blur(10px)',
         display: 'flex',
         alignItems: 'center',
@@ -74,11 +74,11 @@ export function DriverCancelModal({
         style={{
           width: '100%',
           maxWidth: '500px',
-          background: 'linear-gradient(145deg, #111827 0%, #1e1b4b 100%)',
-          border: '1.5px solid rgba(239, 68, 68, 0.4)',
-          borderRadius: '24px',
+          background: '#111827',
+          border: '1.5px solid rgba(192,57,43, 0.4)',
+          borderRadius: '8px',
           padding: '26px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 35px rgba(239, 68, 68, 0.25)'
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 35px rgba(192,57,43, 0.25)'
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
@@ -87,13 +87,13 @@ export function DriverCancelModal({
               style={{
                 width: '46px',
                 height: '46px',
-                borderRadius: '14px',
-                background: 'rgba(239, 68, 68, 0.2)',
-                border: '1px solid rgba(239, 68, 68, 0.4)',
+                borderRadius: '6px',
+                background: 'rgba(192,57,43, 0.2)',
+                border: '1px solid rgba(192,57,43, 0.4)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#ef4444'
+                color: '#C0392B'
               }}
             >
               <AlertTriangle size={24} />
@@ -132,9 +132,9 @@ export function DriverCancelModal({
         {/* Informação sobre o Passageiro e Estorno de Crédito */}
         <div
           style={{
-            background: 'rgba(15, 23, 42, 0.65)',
+            background: 'rgba(14,42,47, 0.65)',
             border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '14px',
+            borderRadius: '6px',
             padding: '12px 14px',
             marginBottom: '16px',
             fontSize: '0.82rem',
@@ -148,12 +148,12 @@ export function DriverCancelModal({
             Destino: {ride.destination}
           </div>
           {willRefundCredit ? (
-            <div style={{ marginTop: '8px', color: '#10b981', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div style={{ marginTop: '8px', color: '#2E7D5B', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
               <CheckCircle2 size={15} />
               <span>O valor de {formatCurrency(ride.total)} será estornado automaticamente como crédito para o passageiro.</span>
             </div>
           ) : (
-            <div style={{ marginTop: '8px', color: '#cbd5e1' }}>
+            <div style={{ marginTop: '8px', color: '#CBD6D7' }}>
               Pagamento em dinheiro presencial: nenhum estorno digital é necessário.
             </div>
           )}
@@ -161,7 +161,7 @@ export function DriverCancelModal({
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div>
-            <label style={{ fontSize: '0.8rem', color: '#cbd5e1', fontWeight: 600, display: 'block', marginBottom: '6px' }}>
+            <label style={{ fontSize: '0.8rem', color: '#CBD6D7', fontWeight: 600, display: 'block', marginBottom: '6px' }}>
               Selecione o motivo do cancelamento:
             </label>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -173,9 +173,9 @@ export function DriverCancelModal({
                     alignItems: 'center',
                     gap: '10px',
                     padding: '8px 12px',
-                    borderRadius: '10px',
-                    background: selectedReason === r ? 'rgba(239, 68, 68, 0.15)' : 'rgba(255, 255, 255, 0.03)',
-                    border: `1px solid ${selectedReason === r ? 'rgba(239, 68, 68, 0.45)' : 'rgba(255, 255, 255, 0.08)'}`,
+                    borderRadius: '4px',
+                    background: selectedReason === r ? 'rgba(192,57,43, 0.15)' : 'rgba(255, 255, 255, 0.03)',
+                    border: `1px solid ${selectedReason === r ? 'rgba(192,57,43, 0.45)' : 'rgba(255, 255, 255, 0.08)'}`,
                     cursor: 'pointer',
                     fontSize: '0.82rem',
                     color: selectedReason === r ? '#fff' : 'var(--text-secondary)',
@@ -187,7 +187,7 @@ export function DriverCancelModal({
                     name="cancel_reason"
                     checked={selectedReason === r}
                     onChange={() => setSelectedReason(r)}
-                    style={{ accentColor: '#ef4444' }}
+                    style={{ accentColor: '#C0392B' }}
                   />
                   <span>{r}</span>
                 </label>
@@ -197,7 +197,7 @@ export function DriverCancelModal({
 
           {selectedReason === 'Outro motivo' && (
             <div>
-              <label style={{ fontSize: '0.8rem', color: '#cbd5e1', display: 'block', marginBottom: '6px' }}>
+              <label style={{ fontSize: '0.8rem', color: '#CBD6D7', display: 'block', marginBottom: '6px' }}>
                 Descreva o motivo detalhado:
               </label>
               <textarea
@@ -219,8 +219,8 @@ export function DriverCancelModal({
                 alignItems: 'center',
                 gap: '8px',
                 padding: '8px 12px',
-                borderRadius: '8px',
-                background: 'rgba(239, 68, 68, 0.2)',
+                borderRadius: '4px',
+                background: 'rgba(192,57,43, 0.2)',
                 color: '#fca5a5',
                 fontSize: '0.78rem'
               }}
@@ -250,8 +250,8 @@ export function DriverCancelModal({
                 padding: '11px',
                 fontSize: '0.85rem',
                 fontWeight: 700,
-                background: '#ef4444',
-                borderColor: '#ef4444'
+                background: '#C0392B',
+                borderColor: '#C0392B'
               }}
             >
               {isSubmitting ? 'Cancelando...' : 'Confirmar Cancelamento'}

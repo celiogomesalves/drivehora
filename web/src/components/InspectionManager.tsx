@@ -216,17 +216,17 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
     };
 
     return (
-        <div style={{ background: '#0f172a', color: '#f8fafc', padding: 24, borderRadius: 12, border: '1px solid #1e293b' }}>
+        <div style={{ background: '#0E2A2F', color: '#F6F8F8', padding: 24, borderRadius: 6, border: '1px solid #16393F' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
                 <div>
-                    <h2 style={{ margin: 0, fontSize: 20, color: '#38bdf8' }}>🛠️ Credenciamento & Vistoria Veicular</h2>
-                    <p style={{ margin: '4px 0 0 0', color: '#94a3b8', fontSize: 13 }}>
+                    <h2 style={{ margin: 0, fontSize: 20, color: '#4A9AA6' }}>🛠️ Credenciamento & Vistoria Veicular</h2>
+                    <p style={{ margin: '4px 0 0 0', color: '#93A5A8', fontSize: 13 }}>
                         Controle rigoroso de segurança e laudos técnicos de inspeção veicular
                     </p>
                 </div>
                 <button 
                     onClick={loadData}
-                    style={{ background: '#1e293b', border: '1px solid #334155', color: '#cbd5e1', padding: '6px 14px', borderRadius: 6, cursor: 'pointer' }}
+                    style={{ background: '#16393F', border: '1px solid #2C4A50', color: '#CBD6D7', padding: '6px 14px', borderRadius: 4, cursor: 'pointer' }}
                 >
                     🔄 Atualizar
                 </button>
@@ -235,10 +235,10 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
             {message && (
                 <div style={{
                     padding: 12,
-                    borderRadius: 8,
+                    borderRadius: 4,
                     marginBottom: 16,
                     background: message.type === 'success' ? '#064e3b' : '#7f1d1d',
-                    color: message.type === 'success' ? '#a7f3d0' : '#fecaca',
+                    color: message.type === 'success' ? '#C4E3D3' : '#fecaca',
                     fontSize: 14
                 }}>
                     {message.text}
@@ -247,16 +247,16 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
 
             {/* SEÇÃO DO MOTORISTA: AGENDAR VISTORIA PAGA */}
             {(currentUser.role === 'driver' || currentUser.role === 'admin') && (
-                <div style={{ background: '#1e293b', padding: 18, borderRadius: 10, marginBottom: 24 }}>
-                    <h3 style={{ margin: '0 0 12px 0', fontSize: 16, color: '#f1f5f9' }}>📅 Agendar Nova Vistoria (Motorista)</h3>
+                <div style={{ background: '#16393F', padding: 18, borderRadius: 4, marginBottom: 24 }}>
+                    <h3 style={{ margin: '0 0 12px 0', fontSize: 16, color: '#EEF2F2' }}>📅 Agendar Nova Vistoria (Motorista)</h3>
                     <form onSubmit={handleScheduleInspection}>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
                             <div>
-                                <label style={{ display: 'block', fontSize: 12, color: '#94a3b8', marginBottom: 4 }}>Empresa Credenciada:</label>
+                                <label style={{ display: 'block', fontSize: 12, color: '#93A5A8', marginBottom: 4 }}>Empresa Credenciada:</label>
                                 <select 
                                     value={selectedPartnerId} 
                                     onChange={(e) => setSelectedPartnerId(e.target.value)}
-                                    style={{ width: '100%', padding: '9px 12px', background: '#0f172a', border: '1px solid #334155', color: '#f8fafc', borderRadius: 6 }}
+                                    style={{ width: '100%', padding: '9px 12px', background: '#0E2A2F', border: '1px solid #2C4A50', color: '#F6F8F8', borderRadius: 4 }}
                                     required
                                 >
                                     <option value="">Selecione uma credenciada...</option>
@@ -268,33 +268,33 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
                                 </select>
                             </div>
                             <div>
-                                <label style={{ display: 'block', fontSize: 12, color: '#94a3b8', marginBottom: 4 }}>Placa do Veículo:</label>
+                                <label style={{ display: 'block', fontSize: 12, color: '#93A5A8', marginBottom: 4 }}>Placa do Veículo:</label>
                                 <input 
                                     type="text" 
                                     value={vehiclePlate}
                                     placeholder="Ex: ABC1D23"
                                     onChange={(e) => setVehiclePlate(e.target.value)}
-                                    style={{ width: '100%', padding: '9px 12px', background: '#0f172a', border: '1px solid #334155', color: '#f8fafc', borderRadius: 6 }}
+                                    style={{ width: '100%', padding: '9px 12px', background: '#0E2A2F', border: '1px solid #2C4A50', color: '#F6F8F8', borderRadius: 4 }}
                                     required
                                 />
                             </div>
                             <div>
-                                <label style={{ display: 'block', fontSize: 12, color: '#94a3b8', marginBottom: 4 }}>Modelo e Ano:</label>
+                                <label style={{ display: 'block', fontSize: 12, color: '#93A5A8', marginBottom: 4 }}>Modelo e Ano:</label>
                                 <input 
                                     type="text" 
                                     value={vehicleModel}
                                     placeholder="Ex: Toyota Corolla 2023"
                                     onChange={(e) => setVehicleModel(e.target.value)}
-                                    style={{ width: '100%', padding: '9px 12px', background: '#0f172a', border: '1px solid #334155', color: '#f8fafc', borderRadius: 6 }}
+                                    style={{ width: '100%', padding: '9px 12px', background: '#0E2A2F', border: '1px solid #2C4A50', color: '#F6F8F8', borderRadius: 4 }}
                                 />
                             </div>
                             <div>
-                                <label style={{ display: 'block', fontSize: 12, color: '#94a3b8', marginBottom: 4 }}>Data e Horário Pretendido:</label>
+                                <label style={{ display: 'block', fontSize: 12, color: '#93A5A8', marginBottom: 4 }}>Data e Horário Pretendido:</label>
                                 <input 
                                     type="datetime-local" 
                                     value={scheduledDate}
                                     onChange={(e) => setScheduledDate(e.target.value)}
-                                    style={{ width: '100%', padding: '9px 12px', background: '#0f172a', border: '1px solid #334155', color: '#f8fafc', borderRadius: 6 }}
+                                    style={{ width: '100%', padding: '9px 12px', background: '#0E2A2F', border: '1px solid #2C4A50', color: '#F6F8F8', borderRadius: 4 }}
                                     required
                                 />
                             </div>
@@ -304,7 +304,7 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
                             <button 
                                 type="submit" 
                                 disabled={actionLoading}
-                                style={{ background: '#0284c7', color: '#fff', border: 'none', padding: '10px 22px', borderRadius: 6, fontWeight: 'bold', cursor: 'pointer' }}
+                                style={{ background: '#0284c7', color: '#fff', border: 'none', padding: '10px 22px', borderRadius: 4, fontWeight: 'bold', cursor: 'pointer' }}
                             >
                                 {actionLoading ? 'Processando...' : 'Confirmar e Pagar Vistoria'}
                             </button>
@@ -315,26 +315,26 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
 
             {/* MODAL DE EMISSÃO DE LAUDO (PERITO / CREDENCIADA) */}
             {selectedInspectionToEvaluate && (
-                <div style={{ background: '#1e293b', padding: 20, borderRadius: 10, marginBottom: 24, border: '2px solid #38bdf8' }}>
+                <div style={{ background: '#16393F', padding: 20, borderRadius: 4, marginBottom: 24, border: '2px solid #4A9AA6' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                        <h3 style={{ margin: 0, color: '#38bdf8' }}>
+                        <h3 style={{ margin: 0, color: '#4A9AA6' }}>
                             📝 Avaliação Pericial do Veículo ({selectedInspectionToEvaluate.vehicle_plate})
                         </h3>
                         <button 
                             onClick={() => setSelectedInspectionToEvaluate(null)}
-                            style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer', fontSize: 16 }}
+                            style={{ background: 'transparent', border: 'none', color: '#93A5A8', cursor: 'pointer', fontSize: 16 }}
                         >
                             ✕
                         </button>
                     </div>
 
-                    <p style={{ color: '#cbd5e1', fontSize: 13, marginBottom: 16 }}>
+                    <p style={{ color: '#CBD6D7', fontSize: 13, marginBottom: 16 }}>
                         Motorista: <strong>{selectedInspectionToEvaluate.driver_name}</strong> | Modelo: <strong>{selectedInspectionToEvaluate.vehicle_model}</strong>
                     </p>
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10, marginBottom: 16 }}>
                         {Object.keys(checklist).map(itemKey => (
-                            <label key={itemKey} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#e2e8f0', cursor: 'pointer' }}>
+                            <label key={itemKey} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#DDE5E6', cursor: 'pointer' }}>
                                 <input 
                                     type="checkbox" 
                                     checked={(checklist as any)[itemKey]}
@@ -347,34 +347,34 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 14 }}>
                         <div>
-                            <label style={{ display: 'block', fontSize: 12, color: '#94a3b8', marginBottom: 4 }}>Nome do Perito Responsável:</label>
+                            <label style={{ display: 'block', fontSize: 12, color: '#93A5A8', marginBottom: 4 }}>Nome do Perito Responsável:</label>
                             <input 
                                 type="text"
                                 value={inspectorName}
                                 onChange={(e) => setInspectorName(e.target.value)}
-                                style={{ width: '100%', padding: '8px 12px', background: '#0f172a', border: '1px solid #334155', color: '#fff', borderRadius: 6 }}
+                                style={{ width: '100%', padding: '8px 12px', background: '#0E2A2F', border: '1px solid #2C4A50', color: '#fff', borderRadius: 4 }}
                             />
                         </div>
                         <div>
-                            <label style={{ display: 'block', fontSize: 12, color: '#94a3b8', marginBottom: 4 }}>URL do Laudo Técnico (PDF/Certificado):</label>
+                            <label style={{ display: 'block', fontSize: 12, color: '#93A5A8', marginBottom: 4 }}>URL do Laudo Técnico (PDF/Certificado):</label>
                             <input 
                                 type="text"
                                 placeholder="https://drivehora.app/laudos/laudo-123.pdf"
                                 value={reportUrl}
                                 onChange={(e) => setReportUrl(e.target.value)}
-                                style={{ width: '100%', padding: '8px 12px', background: '#0f172a', border: '1px solid #334155', color: '#fff', borderRadius: 6 }}
+                                style={{ width: '100%', padding: '8px 12px', background: '#0E2A2F', border: '1px solid #2C4A50', color: '#fff', borderRadius: 4 }}
                             />
                         </div>
                     </div>
 
                     <div style={{ marginBottom: 16 }}>
-                        <label style={{ display: 'block', fontSize: 12, color: '#94a3b8', marginBottom: 4 }}>Apontamentos / Motivo de Reprovação (se houver):</label>
+                        <label style={{ display: 'block', fontSize: 12, color: '#93A5A8', marginBottom: 4 }}>Apontamentos / Motivo de Reprovação (se houver):</label>
                         <textarea 
                             rows={2}
                             value={rejectionReasons}
                             placeholder="Descreva pendências caso o veículo seja reprovado..."
                             onChange={(e) => setRejectionReasons(e.target.value)}
-                            style={{ width: '100%', padding: '8px 12px', background: '#0f172a', border: '1px solid #334155', color: '#fff', borderRadius: 6 }}
+                            style={{ width: '100%', padding: '8px 12px', background: '#0E2A2F', border: '1px solid #2C4A50', color: '#fff', borderRadius: 4 }}
                         />
                     </div>
 
@@ -382,14 +382,14 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
                         <button 
                             onClick={() => handleEvaluateInspection('rejected')}
                             disabled={actionLoading}
-                            style={{ background: '#b91c1c', color: '#fff', border: 'none', padding: '10px 20px', borderRadius: 6, fontWeight: 'bold', cursor: 'pointer' }}
+                            style={{ background: '#922B21', color: '#fff', border: 'none', padding: '10px 20px', borderRadius: 4, fontWeight: 'bold', cursor: 'pointer' }}
                         >
                             ⚠️ Reprovar Veículo
                         </button>
                         <button 
                             onClick={() => handleEvaluateInspection('approved')}
                             disabled={actionLoading}
-                            style={{ background: '#15803d', color: '#fff', border: 'none', padding: '10px 20px', borderRadius: 6, fontWeight: 'bold', cursor: 'pointer' }}
+                            style={{ background: '#15803d', color: '#fff', border: 'none', padding: '10px 20px', borderRadius: 4, fontWeight: 'bold', cursor: 'pointer' }}
                         >
                             ✅ Aprovar e Emitir Laudo
                         </button>
@@ -398,16 +398,16 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
             )}
 
             {/* TABELA DE VISTORIAS REGISTRADAS */}
-            <h3 style={{ margin: '0 0 12px 0', fontSize: 16, color: '#f1f5f9' }}>📋 Histórico de Vistorias e Laudos</h3>
+            <h3 style={{ margin: '0 0 12px 0', fontSize: 16, color: '#EEF2F2' }}>📋 Histórico de Vistorias e Laudos</h3>
             {loading ? (
-                <p style={{ color: '#94a3b8' }}>Carregando dados do banco de dados...</p>
+                <p style={{ color: '#93A5A8' }}>Carregando dados do banco de dados...</p>
             ) : inspections.length === 0 ? (
-                <p style={{ color: '#94a3b8' }}>Nenhuma vistoria registrada no momento.</p>
+                <p style={{ color: '#93A5A8' }}>Nenhuma vistoria registrada no momento.</p>
             ) : (
                 <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: 13 }}>
                         <thead>
-                            <tr style={{ borderBottom: '1px solid #334155', color: '#94a3b8' }}>
+                            <tr style={{ borderBottom: '1px solid #2C4A50', color: '#93A5A8' }}>
                                 <th style={{ padding: '8px 12px' }}>Placa</th>
                                 <th style={{ padding: '8px 12px' }}>Motorista</th>
                                 <th style={{ padding: '8px 12px' }}>Credenciada</th>
@@ -419,8 +419,8 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
                         </thead>
                         <tbody>
                             {inspections.map(insp => (
-                                <tr key={insp.$id} style={{ borderBottom: '1px solid #1e293b' }}>
-                                    <td style={{ padding: '10px 12px', fontWeight: 'bold', color: '#38bdf8' }}>{insp.vehicle_plate}</td>
+                                <tr key={insp.$id} style={{ borderBottom: '1px solid #16393F' }}>
+                                    <td style={{ padding: '10px 12px', fontWeight: 'bold', color: '#4A9AA6' }}>{insp.vehicle_plate}</td>
                                     <td style={{ padding: '10px 12px' }}>{insp.driver_name || insp.driver_id}</td>
                                     <td style={{ padding: '10px 12px' }}>{insp.partner_name || 'Credenciada Homologada'}</td>
                                     <td style={{ padding: '10px 12px' }}>{insp.scheduled_for ? new Date(insp.scheduled_for).toLocaleString('pt-BR') : '-'}</td>
@@ -432,10 +432,10 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
                                             fontWeight: 'bold',
                                             background: 
                                                 insp.inspection_status === 'approved' ? '#064e3b' :
-                                                insp.inspection_status === 'rejected' ? '#7f1d1d' : '#1e3a8a',
+                                                insp.inspection_status === 'rejected' ? '#7f1d1d' : '#0A2D33',
                                             color: 
-                                                insp.inspection_status === 'approved' ? '#6ee7b7' :
-                                                insp.inspection_status === 'rejected' ? '#fca5a5' : '#93c5fd'
+                                                insp.inspection_status === 'approved' ? '#9FD0B8' :
+                                                insp.inspection_status === 'rejected' ? '#fca5a5' : '#9CC4CA'
                                         }}>
                                             {insp.inspection_status.toUpperCase()}
                                         </span>
@@ -445,7 +445,7 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
                                         {currentUser.role !== 'driver' && (
                                             <button 
                                                 onClick={() => setSelectedInspectionToEvaluate(insp)}
-                                                style={{ background: '#334155', color: '#f8fafc', border: 'none', padding: '4px 10px', borderRadius: 4, cursor: 'pointer', fontSize: 12, marginRight: 6 }}
+                                                style={{ background: '#2C4A50', color: '#F6F8F8', border: 'none', padding: '4px 10px', borderRadius: 4, cursor: 'pointer', fontSize: 12, marginRight: 6 }}
                                             >
                                                 Avaliar Laudo
                                             </button>
@@ -455,7 +455,7 @@ export const InspectionManager: React.FC<InspectionManagerProps> = ({ currentUse
                                                 href={insp.report_url} 
                                                 target="_blank" 
                                                 rel="noreferrer"
-                                                style={{ color: '#38bdf8', textDecoration: 'none', fontSize: 12, fontWeight: 'bold' }}
+                                                style={{ color: '#4A9AA6', textDecoration: 'none', fontSize: 12, fontWeight: 'bold' }}
                                             >
                                                 Ver Laudo 📄
                                             </a>
