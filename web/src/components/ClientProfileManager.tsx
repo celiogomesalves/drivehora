@@ -162,12 +162,12 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
             width: '36px',
             height: '36px',
             borderRadius: '4px',
-            background: 'rgba(28,28,30, 0.15)',
-            border: '1px solid rgba(28,28,30, 0.3)',
+            background: 'rgba(11, 22, 40, 0.15)',
+            border: '1px solid rgba(11, 22, 40, 0.3)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#5E5E63',
+            color: '#55607A',
             flexShrink: 0
           }}>
             <User size={18} />
@@ -187,7 +187,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
             fontSize: '0.7rem',
             background: 'rgba(185,134,0, 0.15)',
             border: '1px solid rgba(185,134,0, 0.35)',
-            color: '#B98600',
+            color: '#058560',
             padding: '2px 8px',
             borderRadius: '4px',
             fontWeight: 700
@@ -204,8 +204,8 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
         gap: '16px',
         marginBottom: '18px',
         padding: '14px 16px',
-        background: 'rgba(28,28,30, 0.06)',
-        border: '1px solid rgba(28,28,30, 0.2)',
+        background: 'rgba(11, 22, 40, 0.06)',
+        border: '1px solid rgba(11, 22, 40, 0.2)',
         borderRadius: '6px'
       }}>
         <div
@@ -214,8 +214,8 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
             width: '64px',
             height: '64px',
             borderRadius: '50%',
-            background: profilePhotoUrl ? 'transparent' : '#1C1C1E',
-            border: '2px solid rgba(28,28,30, 0.5)',
+            background: profilePhotoUrl ? 'transparent' : '#0B1628',
+            border: '2px solid rgba(11, 22, 40, 0.5)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -250,7 +250,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
           <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary, #fff)' }}>
             Foto de Perfil
           </div>
-          <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary, #9A9A9F)', marginTop: '2px' }}>
+          <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary, #8A94A8)', marginTop: '2px' }}>
             {profilePhotoUrl ? 'Toque para alterar sua foto' : 'Adicione uma foto para facilitar sua identificação'}
           </div>
         </div>
@@ -308,10 +308,10 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
               background: 'rgba(62,142,90, 0.2)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
             }}>
-              <Lock size={16} color="#3E8E5A" />
+              <Lock size={16} color="#058560" />
             </div>
             <div>
-              <p style={{ fontSize: '0.86rem', fontWeight: 800, color: '#3E8E5A', margin: 0 }}>
+              <p style={{ fontSize: '0.86rem', fontWeight: 800, color: '#058560', margin: 0 }}>
                 Cadastro Homologado • Endereço Editável
               </p>
               <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', margin: '2px 0 0' }}>
@@ -327,7 +327,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
               padding: '6px 12px', borderRadius: '4px',
               background: 'rgba(62,142,90, 0.2)',
               border: '1px solid rgba(62,142,90, 0.4)',
-              color: '#3E8E5A', fontWeight: 700, fontSize: '0.78rem',
+              color: '#058560', fontWeight: 700, fontSize: '0.78rem',
               cursor: 'pointer', flexShrink: 0,
               whiteSpace: 'nowrap'
             }}
@@ -362,14 +362,14 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
           borderRadius: '4px',
           background: 'rgba(62,142,90, 0.15)',
           border: '1px solid rgba(62,142,90, 0.4)',
-          color: '#A9D7BC',
+          color: '#B7E6D6',
           fontSize: '0.82rem',
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
           marginBottom: '14px'
         }}>
-          <CheckCircle2 size={16} color="#3E8E5A" style={{ flexShrink: 0 }} />
+          <CheckCircle2 size={16} color="#058560" style={{ flexShrink: 0 }} />
           <span>Dados cadastrais atualizados e validados com sucesso!</span>
         </div>
       )}
@@ -378,7 +378,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
         {/* Dados Pessoais & Fiscais Obrigatórios */}
         <div className="profile-section-card">
           <div className="profile-section-title">
-            <FileText size={14} color="#5E5E63" />
+            <FileText size={14} color="#55607A" />
             <span>1. Dados Pessoais Obrigatórios</span>
           </div>
 
@@ -420,7 +420,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
                   style={{
                     width: '100%',
                     fontSize: '0.82rem',
-                    borderColor: cpf.length === 14 ? (isCpfValid ? '#3E8E5A' : '#B3261E') : undefined,
+                    borderColor: cpf.length === 14 ? (isCpfValid ? '#058560' : '#B3261E') : undefined,
                     ...(isIdentityLocked ? { opacity: 0.75, cursor: 'not-allowed', background: 'rgba(255, 255, 255, 0.02)' } : {})
                   }}
                 />
@@ -432,7 +432,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
                     transform: 'translateY(-50%)',
                     fontSize: '0.7rem',
                     fontWeight: 700,
-                    color: isCpfValid ? '#3E8E5A' : '#B3261E'
+                    color: isCpfValid ? '#058560' : '#B3261E'
                   }}>
                     {isCpfValid ? 'Válido' : 'Inválido'}
                   </span>
@@ -456,7 +456,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
                   style={{
                     width: '100%',
                     fontSize: '0.82rem',
-                    borderColor: phone.length >= 14 ? (isPhoneValid ? '#3E8E5A' : '#B3261E') : undefined
+                    borderColor: phone.length >= 14 ? (isPhoneValid ? '#058560' : '#B3261E') : undefined
                   }}
                 />
                 {phone.length >= 14 && (
@@ -467,7 +467,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
                     transform: 'translateY(-50%)',
                     fontSize: '0.7rem',
                     fontWeight: 700,
-                    color: isPhoneValid ? '#3E8E5A' : '#B3261E'
+                    color: isPhoneValid ? '#058560' : '#B3261E'
                   }}>
                     {isPhoneValid ? 'Válido' : 'Inválido'}
                   </span>
@@ -493,7 +493,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
         {/* Endereço Residencial (Para Faturamento e Embarque) */}
         <div className="profile-section-card">
           <div className="profile-section-title">
-            <MapPin size={14} color="#7FAAC0" />
+            <MapPin size={14} color="#8FA3C0" />
             <span>2. Endereço Residencial (Busca Automática por CEP)</span>
           </div>
 
@@ -504,7 +504,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
                   CEP *
                 </label>
                 {isLoadingCep && (
-                  <span style={{ fontSize: '0.7rem', color: '#7FAAC0', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <span style={{ fontSize: '0.7rem', color: '#8FA3C0', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
                     <RefreshCw size={11} className="animate-spin" />
                     Buscando endereço...
                   </span>
@@ -526,7 +526,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
                 />
                 {isLoadingCep && (
                   <span style={{ position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)' }}>
-                    <RefreshCw size={14} className="animate-spin" color="#7FAAC0" />
+                    <RefreshCw size={14} className="animate-spin" color="#8FA3C0" />
                   </span>
                 )}
               </div>
@@ -646,7 +646,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
         {/* Rodapé de Ações */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px', flexWrap: 'wrap', gap: '10px' }}>
           {isIdentityLocked ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#3E8E5A', fontSize: '0.78rem', fontWeight: 600 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#058560', fontSize: '0.78rem', fontWeight: 600 }}>
               <Lock size={14} />
               <span>Nome e CPF protegidos • Endereço editável</span>
             </div>
@@ -733,8 +733,8 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
                 padding: '18px',
                 textAlign: 'center'
               }}>
-                <CheckCircle2 size={32} color="#3E8E5A" style={{ margin: '0 auto 10px' }} />
-                <p style={{ fontWeight: 700, color: '#3E8E5A', margin: 0, fontSize: '0.9rem' }}>Solicitação enviada com sucesso!</p>
+                <CheckCircle2 size={32} color="#058560" style={{ margin: '0 auto 10px' }} />
+                <p style={{ fontWeight: 700, color: '#058560', margin: 0, fontSize: '0.9rem' }}>Solicitação enviada com sucesso!</p>
                 <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
                   O suporte/administrador foi notificado e atualizará seus dados após a conferência.
                 </p>

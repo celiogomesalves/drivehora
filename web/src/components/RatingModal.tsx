@@ -120,7 +120,7 @@ export function RatingModal({
         position: 'fixed',
         inset: 0,
         zIndex: 999999,
-        background: 'rgba(28,28,30, 0.88)',
+        background: 'rgba(11, 22, 40, 0.88)',
         backdropFilter: 'blur(12px)',
         display: 'flex',
         alignItems: 'center',
@@ -134,10 +134,10 @@ export function RatingModal({
           width: '100%',
           maxWidth: '460px',
           background: '#0b1120',
-          border: '1.5px solid rgba(28,28,30, 0.4)',
+          border: '1.5px solid rgba(11, 22, 40, 0.4)',
           borderRadius: '8px',
           padding: '28px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(28,28,30, 0.25)',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 40px rgba(11, 22, 40, 0.25)',
           position: 'relative'
         }}
       >
@@ -153,10 +153,10 @@ export function RatingModal({
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 12px',
-              color: '#B98600'
+              color: '#058560'
             }}
           >
-            <Star size={32} fill="#B98600" />
+            <Star size={32} fill="#058560" />
           </div>
 
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', margin: 0 }}>
@@ -173,7 +173,7 @@ export function RatingModal({
               borderRadius: '6px',
               background: 'rgba(255, 255, 255, 0.05)',
               fontSize: '0.8rem',
-              color: '#9A9A9F',
+              color: '#8A94A8',
               border: '1px solid rgba(255, 255, 255, 0.1)'
             }}
           >
@@ -205,8 +205,8 @@ export function RatingModal({
                 >
                   <Star
                     size={38}
-                    fill={active ? '#B98600' : 'none'}
-                    color={active ? '#B98600' : 'rgba(255, 255, 255, 0.25)'}
+                    fill={active ? '#058560' : 'none'}
+                    color={active ? '#058560' : 'rgba(255, 255, 255, 0.25)'}
                     style={{ transition: 'all 0.2s ease' }}
                   />
                 </button>
@@ -215,9 +215,9 @@ export function RatingModal({
           </div>
 
           <div style={{ textAlign: 'center', fontSize: '0.85rem', fontWeight: 700 }}>
-            {score === 5 && <span style={{ color: '#3E8E5A' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Excelente! Superou as expectativas</span>}
-            {score === 4 && <span style={{ color: '#7FAAC0' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Muito bom! Atendimento de qualidade</span>}
-            {score === 3 && <span style={{ color: '#B98600' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Regular (Justificativa obrigatória)</span>}
+            {score === 5 && <span style={{ color: '#058560' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Excelente! Superou as expectativas</span>}
+            {score === 4 && <span style={{ color: '#8FA3C0' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Muito bom! Atendimento de qualidade</span>}
+            {score === 3 && <span style={{ color: '#058560' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Regular (Justificativa obrigatória)</span>}
             {score === 2 && <span style={{ color: '#fb923c' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Ruim (Justificativa obrigatória)</span>}
             {score === 1 && <span style={{ color: '#B3261E' }}><IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Péssimo (A equipe avaliará o caso)</span>}
           </div>
@@ -231,7 +231,7 @@ export function RatingModal({
                 gap: '6px',
                 fontSize: '0.78rem',
                 fontWeight: 600,
-                color: score >= 4 ? '#6DB889' : '#fca5a5',
+                color: score >= 4 ? '#4CC9A0' : '#fca5a5',
                 marginBottom: '8px'
               }}
             >
@@ -263,7 +263,7 @@ export function RatingModal({
                       borderRadius: '8px',
                       border: isSelected
                         ? score >= 4
-                          ? '1px solid #3E8E5A'
+                          ? '1px solid #058560'
                           : '1px solid #B3261E'
                         : '1px solid rgba(255, 255, 255, 0.12)',
                       background: isSelected
@@ -273,9 +273,9 @@ export function RatingModal({
                         : 'rgba(255, 255, 255, 0.05)',
                       color: isSelected
                         ? score >= 4
-                          ? '#A9D7BC'
+                          ? '#B7E6D6'
                           : '#fca5a5'
-                        : 'var(--text-secondary, #9A9A9F)',
+                        : 'var(--text-secondary, #8A94A8)',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
                       display: 'inline-flex',
@@ -327,7 +327,7 @@ export function RatingModal({
                 fontSize: '0.85rem',
                 padding: '10px 12px',
                 borderRadius: '6px',
-                borderColor: score <= 3 && !comment.trim() ? '#B98600' : undefined
+                borderColor: score <= 3 && !comment.trim() ? '#058560' : undefined
               }}
             />
           </div>
@@ -377,7 +377,7 @@ export function RatingModal({
                       lineHeight: 1.3
                     }}
                   >
-                    <span style={{ fontWeight: 700, color: wantsToFavorite ? '#f87171' : '#E4E3DE' }}>
+                    <span style={{ fontWeight: 700, color: wantsToFavorite ? '#f87171' : '#E2E8F0' }}>
                       <IcStar size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Adicionar aos meus Motoristas Favoritos
                     </span>
                     <br />
@@ -416,7 +416,7 @@ export function RatingModal({
               padding: '14px',
               fontSize: '0.95rem',
               fontWeight: 800,
-              background: '#3E8E5A',
+              background: '#058560',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

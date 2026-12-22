@@ -70,20 +70,20 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
           display: 'flex',
           flexDirection: 'column',
           borderRadius: '6px',
-          background: isLight ? '#ffffff' : '#1C1C1E',
-          color: isLight ? '#2A2A2D' : '#FAF9F4',
-          border: isLight ? '1px solid #D4D3CE' : '1px solid rgba(255, 255, 255, 0.12)',
+          background: isLight ? '#ffffff' : '#0B1628',
+          color: isLight ? '#13233D' : '#F4F7FC',
+          border: isLight ? '1px solid #CBD5E1' : '1px solid rgba(255, 255, 255, 0.12)',
           boxShadow: isLight 
             ? '0 25px 50px -12px rgba(0, 0, 0, 0.2)' 
-            : '0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 25px rgba(28,28,30, 0.15)',
+            : '0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 25px rgba(11, 22, 40, 0.15)',
           overflow: 'hidden'
         }}
       >
         {/* CABEÇALHO LIMPO E DIRETO */}
         <div style={{
           padding: '18px 24px',
-          borderBottom: isLight ? '1px solid #E4E3DE' : '1px solid rgba(255, 255, 255, 0.08)',
-          background: isLight ? '#FAF9F4' : '#2A2A2D',
+          borderBottom: isLight ? '1px solid #E2E8F0' : '1px solid rgba(255, 255, 255, 0.08)',
+          background: isLight ? '#F4F7FC' : '#13233D',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -93,14 +93,14 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
             <h3 style={{
               fontSize: '1.15rem',
               fontWeight: 800,
-              color: isLight ? '#1C1C1E' : '#ffffff',
+              color: isLight ? '#0B1628' : '#ffffff',
               margin: 0
             }}>
               Termos de Uso & Privacidade
             </h3>
             <p style={{
               fontSize: '0.78rem',
-              color: isLight ? '#77777C' : '#9A9A9F',
+              color: isLight ? '#6B7690' : '#8A94A8',
               margin: '3px 0 0'
             }}>
               Versão {LEGAL_TERMS_METADATA.version} • Conforme Lei Geral de Proteção de Dados (LGPD)
@@ -114,7 +114,7 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
               aria-label="Fechar"
               style={{
                 background: isLight ? '#ffffff' : 'rgba(255, 255, 255, 0.08)',
-                border: isLight ? '1px solid #D4D3CE' : '1px solid rgba(255, 255, 255, 0.12)',
+                border: isLight ? '1px solid #CBD5E1' : '1px solid rgba(255, 255, 255, 0.12)',
                 borderRadius: '50%',
                 width: '32px',
                 height: '32px',
@@ -122,7 +122,7 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
-                color: isLight ? '#5E5E63' : '#9A9A9F',
+                color: isLight ? '#55607A' : '#8A94A8',
                 transition: 'all 0.15s',
                 flexShrink: 0
               }}
@@ -135,8 +135,8 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
         {/* SELETOR DE ABAS ELEGANTE */}
         <div style={{
           padding: '10px 24px',
-          background: isLight ? '#F1F0EB' : '#0b1120',
-          borderBottom: isLight ? '1px solid #E4E3DE' : '1px solid rgba(255, 255, 255, 0.06)',
+          background: isLight ? '#EAF0F7' : '#0b1120',
+          borderBottom: isLight ? '1px solid #E2E8F0' : '1px solid rgba(255, 255, 255, 0.06)',
           display: 'flex',
           gap: '10px'
         }}>
@@ -150,8 +150,8 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
               fontWeight: 700,
               cursor: 'pointer',
               border: 'none',
-              background: activeTab === 'terms' ? (isLight ? '#22506B' : '#22506B') : 'transparent',
-              color: activeTab === 'terms' ? '#ffffff' : (isLight ? '#5E5E63' : '#9A9A9F'),
+              background: activeTab === 'terms' ? (isLight ? '#1E3A5F' : '#1E3A5F') : 'transparent',
+              color: activeTab === 'terms' ? '#ffffff' : (isLight ? '#55607A' : '#8A94A8'),
               transition: 'all 0.15s',
               display: 'flex',
               alignItems: 'center',
@@ -172,8 +172,8 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
               fontWeight: 700,
               cursor: 'pointer',
               border: 'none',
-              background: activeTab === 'privacy' ? (isLight ? '#2F5D3F' : '#3E8E5A') : 'transparent',
-              color: activeTab === 'privacy' ? '#ffffff' : (isLight ? '#5E5E63' : '#9A9A9F'),
+              background: activeTab === 'privacy' ? (isLight ? '#046C4E' : '#058560') : 'transparent',
+              color: activeTab === 'privacy' ? '#ffffff' : (isLight ? '#55607A' : '#8A94A8'),
               transition: 'all 0.15s',
               display: 'flex',
               alignItems: 'center',
@@ -194,7 +194,7 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
             display: 'flex',
             flexDirection: 'column',
             gap: '24px',
-            background: isLight ? '#ffffff' : '#1C1C1E',
+            background: isLight ? '#ffffff' : '#0B1628',
             lineHeight: 1.7
           }}
         >
@@ -206,13 +206,13 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
                 flexDirection: 'column',
                 gap: '10px',
                 paddingBottom: '18px',
-                borderBottom: isLight ? '1px solid #F1F0EB' : '1px solid rgba(255, 255, 255, 0.05)'
+                borderBottom: isLight ? '1px solid #EAF0F7' : '1px solid rgba(255, 255, 255, 0.05)'
               }}
             >
               <h4 style={{
                 fontSize: '1.02rem',
                 fontWeight: 800,
-                color: isLight ? '#1C1C1E' : '#ffffff',
+                color: isLight ? '#0B1628' : '#ffffff',
                 margin: 0,
                 letterSpacing: '-0.01em'
               }}>
@@ -224,7 +224,7 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
                 flexDirection: 'column',
                 gap: '10px',
                 fontSize: '0.88rem',
-                color: isLight ? '#444449' : '#D4D3CE'
+                color: isLight ? '#33415C' : '#CBD5E1'
               }}>
                 {section.content.map((paragraph, pIdx) => (
                   <p key={pIdx} style={{ margin: 0, textAlign: 'justify' }}>
@@ -237,14 +237,14 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
                 <div style={{
                   marginTop: '8px',
                   paddingLeft: '16px',
-                  borderLeft: `2px solid ${isLight ? '#22506B' : '#1C1C1E'}`,
+                  borderLeft: `2px solid ${isLight ? '#1E3A5F' : '#0B1628'}`,
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '8px'
                 }}>
                   {section.subsections.map((sub, sIdx) => (
                     <div key={sIdx}>
-                      <strong style={{ fontSize: '0.85rem', color: isLight ? '#1C1C1E' : '#FAF9F4' }}>
+                      <strong style={{ fontSize: '0.85rem', color: isLight ? '#0B1628' : '#F4F7FC' }}>
                         {sub.subtitle}
                       </strong>
                       <ul style={{ margin: '4px 0 0', paddingLeft: '18px', fontSize: '0.84rem' }}>
@@ -264,10 +264,10 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
             padding: '16px',
             marginTop: '10px',
             borderRadius: '6px',
-            background: isLight ? '#FAF9F4' : 'rgba(255, 255, 255, 0.02)',
-            border: isLight ? '1px solid #E4E3DE' : '1px solid rgba(255, 255, 255, 0.06)',
+            background: isLight ? '#F4F7FC' : 'rgba(255, 255, 255, 0.02)',
+            border: isLight ? '1px solid #E2E8F0' : '1px solid rgba(255, 255, 255, 0.06)',
             fontSize: '0.78rem',
-            color: isLight ? '#77777C' : '#9A9A9F',
+            color: isLight ? '#6B7690' : '#8A94A8',
             textAlign: 'center',
             lineHeight: 1.6
           }}>
@@ -275,7 +275,7 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
             Encarregado pelo Tratamento de Dados Pessoais (DPO):{' '}
             <a 
               href={`mailto:${LEGAL_TERMS_METADATA.dpoEmail}`}
-              style={{ color: isLight ? '#22506B' : '#60a5fa', textDecoration: 'underline' }}
+              style={{ color: isLight ? '#1E3A5F' : '#60a5fa', textDecoration: 'underline' }}
             >
               {LEGAL_TERMS_METADATA.dpoEmail}
             </a>
@@ -285,8 +285,8 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
         {/* ÁREA DE ACEITE / CONFIRMAÇÃO */}
         <div style={{
           padding: '16px 24px',
-          borderTop: isLight ? '1px solid #E4E3DE' : '1px solid rgba(255, 255, 255, 0.08)',
-          background: isLight ? '#FAF9F4' : '#2A2A2D',
+          borderTop: isLight ? '1px solid #E2E8F0' : '1px solid rgba(255, 255, 255, 0.08)',
+          background: isLight ? '#F4F7FC' : '#13233D',
           display: 'flex',
           flexDirection: 'column',
           gap: '12px'
@@ -299,7 +299,7 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
                 gap: '10px',
                 cursor: 'pointer',
                 fontSize: '0.84rem',
-                color: isLight ? '#2A2A2D' : '#FAF9F4',
+                color: isLight ? '#13233D' : '#F4F7FC',
                 lineHeight: 1.4
               }}>
                 <input
@@ -309,7 +309,7 @@ export const TermsAndPrivacyModal: React.FC<TermsAndPrivacyModalProps> = ({
                   style={{
                     width: '18px',
                     height: '18px',
-                    accentColor: '#22506B',
+                    accentColor: '#1E3A5F',
                     cursor: 'pointer',
                     flexShrink: 0
                   }}

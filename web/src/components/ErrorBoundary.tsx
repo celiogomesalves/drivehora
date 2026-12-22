@@ -48,7 +48,7 @@ export class ErrorBoundary extends Component<Props, State> {
           <div style={{
             maxWidth: '500px',
             width: '100%',
-            background: 'rgba(28,28,30, 0.95)',
+            background: 'rgba(11, 22, 40, 0.95)',
             border: '1px solid rgba(179,38,30, 0.4)',
             borderRadius: '6px',
             padding: '32px 24px',
@@ -74,7 +74,7 @@ export class ErrorBoundary extends Component<Props, State> {
               {this.props.fallbackTitle || 'Algo inesperado aconteceu'}
             </h3>
 
-            <p style={{ fontSize: '0.85rem', color: '#9A9A9F', marginBottom: '20px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '0.85rem', color: '#8A94A8', marginBottom: '20px', lineHeight: 1.5 }}>
               Ocorreu um erro ao processar a exibição da tela. Seus dados estão seguros no sistema.
             </p>
 

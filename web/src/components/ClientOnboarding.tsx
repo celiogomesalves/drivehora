@@ -161,7 +161,7 @@ export const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
         {/* Cabeçalho */}
         <div style={{ textAlign: 'center', marginBottom: '28px' }}>
           <div style={{
-            background: 'rgba(28,28,30, 0.15)',
+            background: 'rgba(11, 22, 40, 0.15)',
             width: '56px',
             height: '56px',
             borderRadius: '6px',
@@ -169,7 +169,7 @@ export const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
             alignItems: 'center',
             justifyContent: 'center',
             margin: '0 auto 12px',
-            color: '#5E5E63'
+            color: '#55607A'
           }}>
             <MapPin size={30} />
           </div>
@@ -232,12 +232,12 @@ export const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <label>CEP (Busca Automática de Endereço) *</label>
               {isLoadingCep && (
-                <span style={{ fontSize: '0.75rem', color: '#5E5E63', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ fontSize: '0.75rem', color: '#55607A', display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <RefreshCw size={12} className="animate-spin" /> Buscando no ViaCEP...
                 </span>
               )}
               {cepSuccess && (
-                <span style={{ fontSize: '0.75rem', color: '#3E8E5A', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.75rem', color: '#058560', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
                   <CheckCircle2 size={12} /> Endereço Localizado!
                 </span>
               )}

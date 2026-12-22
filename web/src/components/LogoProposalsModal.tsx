@@ -185,7 +185,7 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
       icon: Cpu,
       imageSrc: logoOption1,
       description: 'Monograma "D" aerodinâmico com mostrador de cronógrafo interno e rastro de vento neon.',
-      palette: ['#1C1C1E', '#1C1C1E', '#5E5E63', '#7FAAC0'],
+      palette: ['#0B1628', '#0B1628', '#55607A', '#8FA3C0'],
       highlights: 'Alta visibilidade em telas mobile, ideal para perfil tech moderno.'
     },
     {
@@ -195,7 +195,7 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
       icon: Sparkles,
       imageSrc: logoOption2,
       description: 'Fusão contínua da letra "D" com o símbolo do infinito em aço escovado e ponteiro cobalto.',
-      palette: ['#0a0d14', '#2A2A2D', '#22506B', '#E4E3DE'],
+      palette: ['#0a0d14', '#13233D', '#1E3A5F', '#E2E8F0'],
       highlights: 'Extrema elegância, padrão de montadoras como Porsche e Tesla.'
     },
     {
@@ -205,7 +205,7 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
       icon: Shield,
       imageSrc: logoOption3,
       description: 'Emblema em formato de escudo heráldico com asas em titânio e relógio suíço no centro.',
-      palette: ['#111827', '#173A4F', '#9A9A9F', '#ffffff'],
+      palette: ['#111827', '#0B1628', '#8A94A8', '#ffffff'],
       highlights: 'Transmite máxima solidez, segurança e pontualidade executiva.'
     }
   ];
@@ -251,9 +251,9 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
           maxHeight: '94vh',
           display: 'flex',
           flexDirection: 'column',
-          backgroundColor: 'var(--bg-surface, #1C1C1E)',
-          color: 'var(--text-primary, #FAF9F4)',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(28,28,30, 0.3)',
+          backgroundColor: 'var(--bg-surface, #0B1628)',
+          color: 'var(--text-primary, #F4F7FC)',
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(11, 22, 40, 0.3)',
           overflow: 'hidden'
         }}
         onClick={e => e.stopPropagation()}
@@ -266,7 +266,7 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: 'var(--bg-secondary, #2A2A2D)',
+            backgroundColor: 'var(--bg-secondary, #13233D)',
             borderBottom: '1px solid var(--border-subtle)'
           }}
         >
@@ -276,7 +276,7 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
                 width: '42px',
                 height: '42px',
                 borderRadius: '6px',
-                background: '#22506B',
+                background: '#1E3A5F',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -343,7 +343,7 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
                 className="modal-themed-card"
                 style={{
                   borderRadius: '6px',
-                  border: isSelected ? '2px solid #22506B' : '1px solid var(--border-subtle)',
+                  border: isSelected ? '2px solid #1E3A5F' : '1px solid var(--border-subtle)',
                   background: isSelected ? 'rgba(34,80,107, 0.08)' : undefined,
                   padding: '16px',
                   display: 'flex',
@@ -363,13 +363,13 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
                       padding: '3px 8px',
                       borderRadius: '4px',
                       background: isSelected ? 'rgba(34,80,107, 0.15)' : 'var(--border-subtle)',
-                      color: isSelected ? '#22506B' : 'var(--text-secondary)'
+                      color: isSelected ? '#1E3A5F' : 'var(--text-secondary)'
                     }}
                   >
                     {p.tag}
                   </span>
                   {isSelected && (
-                    <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#3E8E5A', fontSize: '0.75rem', fontWeight: 700 }}>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#058560', fontSize: '0.75rem', fontWeight: 700 }}>
                       <CheckCircle2 size={16} /> Ativa
                     </span>
                   )}
@@ -419,8 +419,8 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
                   style={{
                     padding: '7px 10px',
                     borderRadius: '4px',
-                    background: 'rgba(28,28,30, 0.08)',
-                    border: '1px solid rgba(28,28,30, 0.2)',
+                    background: 'rgba(11, 22, 40, 0.08)',
+                    border: '1px solid rgba(11, 22, 40, 0.2)',
                     fontSize: '0.74rem',
                     color: 'var(--text-primary)',
                     fontWeight: 500,
@@ -448,7 +448,7 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
             className="modal-themed-card"
             style={{
               borderRadius: '6px',
-              border: selectedId === 'custom' ? '2px solid #3E8E5A' : '1px dashed var(--border-subtle)',
+              border: selectedId === 'custom' ? '2px solid #058560' : '1px dashed var(--border-subtle)',
               background: selectedId === 'custom' ? 'rgba(62,142,90, 0.08)' : undefined,
               padding: '16px',
               display: 'flex',
@@ -476,13 +476,13 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
                   padding: '3px 8px',
                   borderRadius: '4px',
                   background: selectedId === 'custom' ? 'rgba(62,142,90, 0.2)' : 'var(--border-subtle)',
-                  color: selectedId === 'custom' ? '#3E8E5A' : 'var(--text-secondary)'
+                  color: selectedId === 'custom' ? '#058560' : 'var(--text-secondary)'
                 }}
               >
                 Personalizada • Upload
               </span>
               {selectedId === 'custom' && customLogoUrl && (
-                <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#3E8E5A', fontSize: '0.75rem', fontWeight: 700 }}>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#058560', fontSize: '0.75rem', fontWeight: 700 }}>
                   <CheckCircle2 size={16} /> Ativa
                 </span>
               )}
@@ -539,7 +539,7 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      color: '#22506B'
+                      color: '#1E3A5F'
                     }}
                   >
                     <UploadCloud size={24} />
@@ -627,7 +627,7 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: '12px',
-            backgroundColor: 'var(--bg-secondary, #2A2A2D)',
+            backgroundColor: 'var(--bg-secondary, #13233D)',
             borderTop: '1px solid var(--border-subtle)'
           }}
         >
@@ -659,7 +659,7 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
                 padding: '7px 20px',
                 borderRadius: '4px',
                 border: 'none',
-                background: '#22506B',
+                background: '#1E3A5F',
                 color: '#ffffff',
                 fontWeight: 700,
                 fontSize: '0.84rem',

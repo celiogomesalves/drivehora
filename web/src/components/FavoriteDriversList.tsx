@@ -46,7 +46,7 @@ export function FavoriteDriversList({
   if (loading) {
     return (
       <div className="glass-panel" style={{ padding: '40px', textAlign: 'center' }}>
-        <div style={{ color: '#5E5E63', fontWeight: 600 }}>Carregando seus motoristas favoritos...</div>
+        <div style={{ color: '#55607A', fontWeight: 600 }}>Carregando seus motoristas favoritos...</div>
       </div>
     );
   }
@@ -100,7 +100,7 @@ export function FavoriteDriversList({
             borderRadius: '4px'
           }}
         >
-          <Zap size={14} color="#3E8E5A" />
+          <Zap size={14} color="#058560" />
           <span>Explorar Radar</span>
         </button>
       </div>
@@ -154,7 +154,7 @@ export function FavoriteDriversList({
               }}
               onClick={() => onOpenDriverProfile(driver)}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(28,28,30, 0.4)';
+                e.currentTarget.style.borderColor = 'rgba(11, 22, 40, 0.4)';
                 e.currentTarget.style.transform = 'translateY(-2px)';
               }}
               onMouseLeave={(e) => {
@@ -170,7 +170,7 @@ export function FavoriteDriversList({
                     height: '50px',
                     minWidth: '50px',
                     borderRadius: '6px',
-                    background: '#3E8E5A',
+                    background: '#058560',
                     overflow: 'hidden',
                     display: 'flex',
                     alignItems: 'center',
@@ -204,7 +204,7 @@ export function FavoriteDriversList({
                     <span 
                       style={{ 
                         fontSize: '0.75rem', 
-                        color: '#9A9A9F', 
+                        color: '#8A94A8', 
                         display: 'block', 
                         whiteSpace: 'nowrap', 
                         overflow: 'hidden', 
@@ -214,8 +214,8 @@ export function FavoriteDriversList({
                       {driver.vehicleBrand} {driver.vehicleModel}
                     </span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px', fontSize: '0.75rem' }}>
-                      <span style={{ color: '#B98600', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '2px' }}>
-                        <Star size={12} fill="#B98600" /> {driver.rating ? Number(driver.rating).toFixed(1) : '5.0'}
+                      <span style={{ color: '#058560', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '2px' }}>
+                        <Star size={12} fill="#058560" /> {driver.rating ? Number(driver.rating).toFixed(1) : '5.0'}
                       </span>
                       <span style={{ color: 'var(--text-muted)' }}>•</span>
                       <span style={{ color: 'var(--text-muted)' }}>{driver.totalRides || 0} corridas</span>
@@ -246,7 +246,7 @@ export function FavoriteDriversList({
 
               {/* Status Online & Comodidades */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.75rem', background: 'rgba(255, 255, 255, 0.03)', padding: '8px 12px', borderRadius: '4px' }}>
-                <span style={{ color: driver.isOnline ? '#3E8E5A' : 'var(--text-muted)', fontWeight: 700 }}>
+                <span style={{ color: driver.isOnline ? '#058560' : 'var(--text-muted)', fontWeight: 700 }}>
                   {driver.isOnline ? 'Online no Radar' : 'Offline no momento'}
                 </span>
                 <span style={{ color: 'var(--text-secondary)' }}>

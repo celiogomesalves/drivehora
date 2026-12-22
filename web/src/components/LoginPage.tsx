@@ -176,8 +176,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                 textTransform: 'uppercase',
                 fontWeight: 700,
                 letterSpacing: '0.05em',
-                background: 'var(--amarelo)',
-                color: 'var(--tinta)',
+                background: 'var(--verde)',
+                color: '#ffffff',
                 padding: '2px 8px',
                 borderRadius: '6px',
                 border: 'none'
@@ -205,7 +205,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
           <div style={{
             fontSize: '0.85rem',
             fontWeight: 700,
-            color: 'var(--ouro)',
+            color: 'var(--verde-esc)',
             textTransform: 'uppercase',
             letterSpacing: '0.06em',
             marginBottom: '16px'
@@ -223,7 +223,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-              <div style={{ background: 'var(--caixa)', padding: '8px', borderRadius: '4px', color: 'var(--grafite)' }}>
+              <div style={{ background: 'var(--verde-cl)', padding: '8px', borderRadius: '6px', color: 'var(--verde)' }}>
                 <Clock size={18} />
               </div>
               <div>
@@ -233,7 +233,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-              <div style={{ background: 'var(--caixa)', padding: '8px', borderRadius: '4px', color: 'var(--grafite)' }}>
+              <div style={{ background: 'var(--verde-cl)', padding: '8px', borderRadius: '6px', color: 'var(--verde)' }}>
                 <DollarSign size={18} />
               </div>
               <div>
@@ -243,7 +243,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-              <div style={{ background: 'var(--caixa)', padding: '8px', borderRadius: '4px', color: 'var(--grafite)' }}>
+              <div style={{ background: 'var(--verde-cl)', padding: '8px', borderRadius: '6px', color: 'var(--verde)' }}>
                 <ShieldCheck size={18} />
               </div>
               <div>
@@ -262,7 +262,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
             gap: '8px',
-            background: 'var(--caixa)',
+            background: 'var(--fundo-2)',
             padding: '6px',
             borderRadius: '6px',
             marginBottom: '24px',
@@ -305,7 +305,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                 cursor: 'pointer',
                 fontWeight: 700,
                 fontSize: '0.9rem',
-                background: selectedRole === 'driver' ? '#1C1C1E' : 'transparent',
+                background: selectedRole === 'driver' ? '#0B1628' : 'transparent',
                 color: selectedRole === 'driver' ? '#fff' : 'var(--text-secondary)',
                 transition: 'all 0.2s'
               }}
@@ -402,11 +402,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               padding: '12px 14px',
               borderRadius: '6px',
               background: acceptedTerms 
-                ? (theme === 'light' ? '#EAF3F8' : 'rgba(28,28,30, 0.12)') 
-                : (termsError ? (theme === 'light' ? '#fef2f2' : 'rgba(179,38,30, 0.12)') : (theme === 'light' ? '#FAF9F4' : 'rgba(255, 255, 255, 0.03)')),
+                ? (theme === 'light' ? '#EAF0F8' : 'rgba(11, 22, 40, 0.12)') 
+                : (termsError ? (theme === 'light' ? '#fef2f2' : 'rgba(179,38,30, 0.12)') : (theme === 'light' ? '#F4F7FC' : 'rgba(255, 255, 255, 0.03)')),
               border: acceptedTerms 
-                ? (theme === 'light' ? '1px solid #B7D1DE' : '1px solid rgba(28,28,30, 0.35)') 
-                : (termsError ? '1px solid #B3261E' : (theme === 'light' ? '1px solid #D4D3CE' : '1px solid var(--border-subtle)')),
+                ? (theme === 'light' ? '1px solid #C3D0E3' : '1px solid rgba(11, 22, 40, 0.35)') 
+                : (termsError ? '1px solid #B3261E' : (theme === 'light' ? '1px solid #CBD5E1' : '1px solid var(--border-subtle)')),
               fontSize: '0.8rem',
               color: 'var(--text-secondary)',
               transition: 'all 0.2s'
@@ -422,7 +422,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                 style={{
                   width: '18px',
                   height: '18px',
-                  accentColor: '#22506B',
+                  accentColor: '#1E3A5F',
                   marginTop: '2px',
                   cursor: 'pointer',
                   flexShrink: 0
@@ -441,7 +441,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                     background: 'none',
                     border: 'none',
                     padding: 0,
-                    color: theme === 'light' ? '#173A4F' : '#5E5E63',
+                    color: theme === 'light' ? '#0B1628' : '#55607A',
                     fontWeight: 700,
                     textDecoration: 'underline',
                     cursor: 'pointer'
@@ -460,7 +460,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                     background: 'none',
                     border: 'none',
                     padding: 0,
-                    color: theme === 'light' ? '#173A4F' : '#5E5E63',
+                    color: theme === 'light' ? '#0B1628' : '#55607A',
                     fontWeight: 700,
                     textDecoration: 'underline',
                     cursor: 'pointer'
@@ -495,7 +495,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               style={{
                 background: 'none',
                 border: 'none',
-                color: '#5E5E63',
+                color: '#55607A',
                 fontSize: '0.85rem',
                 cursor: 'pointer',
                 fontWeight: 600
@@ -542,7 +542,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               borderRadius: '6px',
               background: 'rgba(185,134,0, 0.15)',
               border: '1px solid rgba(185,134,0, 0.3)',
-              color: '#B98600',
+              color: '#058560',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -555,8 +555,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', margin: '0 0 6px' }}>
                 Sessão Ativa em Outro Dispositivo
               </h3>
-              <p style={{ fontSize: '0.85rem', color: '#9A9A9F', margin: 0, lineHeight: 1.5 }}>
-                Esta conta já está conectada em <strong style={{ color: '#B98600' }}>{concurrentSessionData.existingDevice}</strong>.
+              <p style={{ fontSize: '0.85rem', color: '#8A94A8', margin: 0, lineHeight: 1.5 }}>
+                Esta conta já está conectada em <strong style={{ color: '#058560' }}>{concurrentSessionData.existingDevice}</strong>.
               </p>
             </div>
 
@@ -585,7 +585,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                   fontSize: '0.9rem',
                   fontWeight: 700,
                   justifyContent: 'center',
-                  background: '#B98600',
+                  background: '#058560',
                   color: '#000'
                 }}
               >
@@ -640,7 +640,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               border: 'none',
               padding: 0,
               fontSize: '0.78rem',
-              color: theme === 'light' ? '#22506B' : '#5E5E63',
+              color: theme === 'light' ? '#1E3A5F' : '#55607A',
               cursor: 'pointer',
               textDecoration: 'underline'
             }}
@@ -659,7 +659,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               border: 'none',
               padding: 0,
               fontSize: '0.78rem',
-              color: theme === 'light' ? '#22506B' : '#5E5E63',
+              color: theme === 'light' ? '#1E3A5F' : '#55607A',
               cursor: 'pointer',
               textDecoration: 'underline'
             }}

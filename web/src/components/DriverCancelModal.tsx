@@ -61,7 +61,7 @@ export function DriverCancelModal({
         position: 'fixed',
         inset: 0,
         zIndex: 999999,
-        background: 'rgba(28,28,30, 0.85)',
+        background: 'rgba(11, 22, 40, 0.85)',
         backdropFilter: 'blur(10px)',
         display: 'flex',
         alignItems: 'center',
@@ -132,7 +132,7 @@ export function DriverCancelModal({
         {/* Informação sobre o Passageiro e Estorno de Crédito */}
         <div
           style={{
-            background: 'rgba(28,28,30, 0.65)',
+            background: 'rgba(11, 22, 40, 0.65)',
             border: '1px solid rgba(255, 255, 255, 0.1)',
             borderRadius: '6px',
             padding: '12px 14px',
@@ -148,12 +148,12 @@ export function DriverCancelModal({
             Destino: {ride.destination}
           </div>
           {willRefundCredit ? (
-            <div style={{ marginTop: '8px', color: '#3E8E5A', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <div style={{ marginTop: '8px', color: '#058560', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
               <CheckCircle2 size={15} />
               <span>O valor de {formatCurrency(ride.total)} será estornado automaticamente como crédito para o passageiro.</span>
             </div>
           ) : (
-            <div style={{ marginTop: '8px', color: '#D4D3CE' }}>
+            <div style={{ marginTop: '8px', color: '#CBD5E1' }}>
               Pagamento em dinheiro presencial: nenhum estorno digital é necessário.
             </div>
           )}
@@ -161,7 +161,7 @@ export function DriverCancelModal({
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div>
-            <label style={{ fontSize: '0.8rem', color: '#D4D3CE', fontWeight: 600, display: 'block', marginBottom: '6px' }}>
+            <label style={{ fontSize: '0.8rem', color: '#CBD5E1', fontWeight: 600, display: 'block', marginBottom: '6px' }}>
               Selecione o motivo do cancelamento:
             </label>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -197,7 +197,7 @@ export function DriverCancelModal({
 
           {selectedReason === 'Outro motivo' && (
             <div>
-              <label style={{ fontSize: '0.8rem', color: '#D4D3CE', display: 'block', marginBottom: '6px' }}>
+              <label style={{ fontSize: '0.8rem', color: '#CBD5E1', display: 'block', marginBottom: '6px' }}>
                 Descreva o motivo detalhado:
               </label>
               <textarea

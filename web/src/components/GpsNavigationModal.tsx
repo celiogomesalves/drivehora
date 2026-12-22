@@ -60,7 +60,7 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
         width: '100%',
         padding: '28px',
         borderRadius: '8px',
-        border: '1px solid rgba(28,28,30, 0.4)',
+        border: '1px solid rgba(11, 22, 40, 0.4)',
         boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8)',
         animation: 'fadeIn 0.2s ease-out'
       }}>
@@ -71,12 +71,12 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
               width: '42px',
               height: '42px',
               borderRadius: '6px',
-              background: '#1C1C1E',
+              background: '#0B1628',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               color: '#fff',
-              boxShadow: '0 4px 15px rgba(28,28,30, 0.4)'
+              boxShadow: '0 4px 15px rgba(11, 22, 40, 0.4)'
             }}>
               <Navigation size={22} />
             </div>
@@ -84,7 +84,7 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
               <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fff', margin: 0 }}>
                 Navegação GPS em Tempo Real
               </h3>
-              <span style={{ fontSize: '0.78rem', color: '#9A9A9F' }}>
+              <span style={{ fontSize: '0.78rem', color: '#8A94A8' }}>
                 Selecione o aplicativo para iniciar a rota
               </span>
             </div>
@@ -96,7 +96,7 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
             style={{
               background: 'rgba(255, 255, 255, 0.08)',
               border: 'none',
-              color: '#D4D3CE',
+              color: '#CBD5E1',
               borderRadius: '50%',
               width: '34px',
               height: '34px',
@@ -112,7 +112,7 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
 
         {/* Local de Destino */}
         <div style={{
-          background: 'rgba(28,28,30, 0.7)',
+          background: 'rgba(11, 22, 40, 0.7)',
           border: '1px solid rgba(255, 255, 255, 0.08)',
           borderRadius: '6px',
           padding: '14px 16px',
@@ -121,9 +121,9 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
           alignItems: 'flex-start',
           gap: '10px'
         }}>
-          <MapPin size={18} color="#3E8E5A" style={{ flexShrink: 0, marginTop: '2px' }} />
+          <MapPin size={18} color="#058560" style={{ flexShrink: 0, marginTop: '2px' }} />
           <div>
-            <div style={{ fontSize: '0.72rem', color: '#3E8E5A', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <div style={{ fontSize: '0.72rem', color: '#058560', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
               {destinationLabel}
             </div>
             <div style={{ fontSize: '0.9rem', color: '#fff', fontWeight: 600, marginTop: '2px', lineHeight: 1.4 }}>
@@ -141,7 +141,7 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
               padding: '14px 16px',
               borderRadius: '6px',
               cursor: 'pointer',
-              border: selectedApp === 'waze' ? '2px solid #7FAAC0' : '1px solid rgba(255, 255, 255, 0.08)',
+              border: selectedApp === 'waze' ? '2px solid #8FA3C0' : '1px solid rgba(255, 255, 255, 0.08)',
               background: selectedApp === 'waze' ? 'rgba(34,80,107, 0.12)' : 'rgba(255, 255, 255, 0.03)',
               display: 'flex',
               alignItems: 'center',
@@ -154,7 +154,7 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
                 width: '40px',
                 height: '40px',
                 borderRadius: '6px',
-                background: '#7FAAC0',
+                background: '#8FA3C0',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -170,7 +170,7 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
                     fontSize: '0.68rem',
                     fontWeight: 800,
                     background: 'rgba(34,80,107, 0.25)',
-                    color: '#7FAAC0',
+                    color: '#8FA3C0',
                     padding: '2px 8px',
                     borderRadius: '4px'
                   }}>
@@ -187,8 +187,8 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
               width: '22px',
               height: '22px',
               borderRadius: '50%',
-              border: selectedApp === 'waze' ? '2px solid #7FAAC0' : '2px solid rgba(255, 255, 255, 0.3)',
-              background: selectedApp === 'waze' ? '#7FAAC0' : 'transparent',
+              border: selectedApp === 'waze' ? '2px solid #8FA3C0' : '2px solid rgba(255, 255, 255, 0.3)',
+              background: selectedApp === 'waze' ? '#8FA3C0' : 'transparent',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -257,7 +257,7 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
               padding: '14px 16px',
               borderRadius: '6px',
               cursor: 'pointer',
-              border: selectedApp === 'apple_maps' ? '2px solid #1C1C1E' : '1px solid rgba(255, 255, 255, 0.08)',
+              border: selectedApp === 'apple_maps' ? '2px solid #0B1628' : '1px solid rgba(255, 255, 255, 0.08)',
               background: selectedApp === 'apple_maps' ? 'rgba(168, 85, 247, 0.12)' : 'rgba(255, 255, 255, 0.03)',
               display: 'flex',
               alignItems: 'center',
@@ -270,7 +270,7 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
                 width: '40px',
                 height: '40px',
                 borderRadius: '6px',
-                background: '#1C1C1E',
+                background: '#0B1628',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -290,8 +290,8 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
               width: '22px',
               height: '22px',
               borderRadius: '50%',
-              border: selectedApp === 'apple_maps' ? '2px solid #1C1C1E' : '2px solid rgba(255, 255, 255, 0.3)',
-              background: selectedApp === 'apple_maps' ? '#1C1C1E' : 'transparent',
+              border: selectedApp === 'apple_maps' ? '2px solid #0B1628' : '2px solid rgba(255, 255, 255, 0.3)',
+              background: selectedApp === 'apple_maps' ? '#0B1628' : 'transparent',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -317,7 +317,7 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
             type="checkbox"
             checked={rememberPreference}
             onChange={(e) => setRememberPreference(e.target.checked)}
-            style={{ width: '18px', height: '18px', accentColor: '#1C1C1E' }}
+            style={{ width: '18px', height: '18px', accentColor: '#0B1628' }}
           />
           <span>Lembrar minha escolha para as próximas corridas</span>
         </label>

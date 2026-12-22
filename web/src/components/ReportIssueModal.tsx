@@ -19,7 +19,7 @@ const CLIENT_ISSUE_CATEGORIES = [
     label: 'Esqueci um objeto no veículo',
     desc: 'Celular, carteira, documentos, chaves ou outros pertences esquecidos no carro.',
     icon: Package,
-    color: '#7FAAC0'
+    color: '#8FA3C0'
   },
   {
     id: 'safety',
@@ -33,21 +33,21 @@ const CLIENT_ISSUE_CATEGORIES = [
     label: 'Conduta ou Comportamento Inadequado',
     desc: 'Falta de cordialidade, grosseria, conduta inapropriada ou atitude desrespeitosa.',
     icon: UserX,
-    color: '#B98600'
+    color: '#058560'
   },
   {
     id: 'vehicle_condition',
     label: 'Problema com o Veículo ou Comodidades',
     desc: 'Veículo/placa diferente do aplicativo, falta de limpeza, ar-condicionado ou acessibilidade recusada.',
     icon: Car,
-    color: '#1C1C1E'
+    color: '#0B1628'
   },
   {
     id: 'route_billing',
     label: 'Divergência de Horas ou Cobrança',
     desc: 'Cobrança indevida, discordância sobre o tempo contratado ou rota divergente.',
     icon: DollarSign,
-    color: '#3E8E5A'
+    color: '#058560'
   },
   {
     id: 'cancellation_issue',
@@ -61,7 +61,7 @@ const CLIENT_ISSUE_CATEGORIES = [
     label: 'Outro Problema',
     desc: 'Qualquer outra situação não listada acima que demande intervenção da moderação.',
     icon: AlertTriangle,
-    color: '#9A9A9F'
+    color: '#8A94A8'
   }
 ] as const;
 
@@ -79,7 +79,7 @@ const DRIVER_ISSUE_CATEGORIES = [
     label: 'Conduta ou Agressividade do Passageiro',
     desc: 'Desrespeito verbal, agressividade, desacato ou passageiro alterado/embriagado.',
     icon: ShieldAlert,
-    color: '#B98600'
+    color: '#058560'
   },
   {
     id: 'vehicle_damage_dirt',
@@ -93,21 +93,21 @@ const DRIVER_ISSUE_CATEGORIES = [
     label: 'Encontrei um objeto esquecido no carro',
     desc: 'Localizei um celular, bolsa, carteira ou documento deixado para trás e desejo registrar a devolução.',
     icon: Package,
-    color: '#7FAAC0'
+    color: '#8FA3C0'
   },
   {
     id: 'payment_fraud',
     label: 'Problema no Pagamento / Recusa de Pagar',
     desc: 'Passageiro se recusou a pagar o valor em dinheiro, exigiu desconto indevido ou tentou fraude.',
     icon: DollarSign,
-    color: '#3E8E5A'
+    color: '#058560'
   },
   {
     id: 'excess_passengers_luggage',
     label: 'Excesso de Passageiros ou Bagagem Imprópria',
     desc: 'Tentativa de embarcar mais pessoas que a lotação legal ou bagagens perigosas/incompatíveis.',
     icon: Users,
-    color: '#1C1C1E'
+    color: '#0B1628'
   },
   {
     id: 'dangerous_area_route',
@@ -121,7 +121,7 @@ const DRIVER_ISSUE_CATEGORIES = [
     label: 'Outra Ocorrência Operacional',
     desc: 'Qualquer outro incidente durante a prestação do serviço que necessite de suporte.',
     icon: AlertTriangle,
-    color: '#9A9A9F'
+    color: '#8A94A8'
   }
 ] as const;
 
@@ -247,9 +247,9 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
 
         {submittedSuccess ? (
           <div style={{ textAlign: 'center', padding: '36px 16px' }}>
-            <CheckCircle2 size={56} color="#3E8E5A" style={{ margin: '0 auto 16px' }} />
+            <CheckCircle2 size={56} color="#058560" style={{ margin: '0 auto 16px' }} />
             <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fff' }}>Relato Enviado com Sucesso!</h4>
-            <p style={{ fontSize: '0.85rem', color: '#D4D3CE', marginTop: '8px', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '0.85rem', color: '#CBD5E1', marginTop: '8px', lineHeight: 1.5 }}>
               Nossa equipe de moderação e suporte já recebeu os dados desta ocorrência e analisará o caso com prioridade.
             </p>
             <div style={{
@@ -259,7 +259,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
               background: 'rgba(62,142,90, 0.1)',
               border: '1px solid rgba(62,142,90, 0.3)',
               fontSize: '0.78rem',
-              color: '#A9D7BC'
+              color: '#B7E6D6'
             }}>
               Protocolo registrado no Painel de Moderação.
             </div>
@@ -267,7 +267,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
         ) : (
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div>
-              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#E4E3DE', display: 'block', marginBottom: '8px' }}>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#E2E8F0', display: 'block', marginBottom: '8px' }}>
                 {isDriver ? 'Qual ocorrência deseja registrar?' : 'Qual foi o problema ocorrido?'}
               </label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -282,8 +282,8 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
                         padding: '12px 14px',
                         borderRadius: '6px',
                         cursor: 'pointer',
-                        background: isSelected ? 'rgba(28,28,30, 0.15)' : 'rgba(255, 255, 255, 0.04)',
-                        border: `1px solid ${isSelected ? '#1C1C1E' : 'rgba(255, 255, 255, 0.08)'}`,
+                        background: isSelected ? 'rgba(11, 22, 40, 0.15)' : 'rgba(255, 255, 255, 0.04)',
+                        border: `1px solid ${isSelected ? '#0B1628' : 'rgba(255, 255, 255, 0.08)'}`,
                         display: 'flex',
                         alignItems: 'center',
                         gap: '12px',
@@ -303,7 +303,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
                         <Icon size={18} color={cat.color} />
                       </div>
                       <div style={{ flex: 1 }}>
-                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: isSelected ? '#fff' : '#D4D3CE' }}>
+                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: isSelected ? '#fff' : '#CBD5E1' }}>
                           {cat.label}
                         </div>
                         <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '2px', lineHeight: 1.3 }}>
@@ -315,7 +315,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
                         name="issueCategory"
                         checked={isSelected}
                         onChange={() => setSelectedCategory(cat.id)}
-                        style={{ accentColor: '#1C1C1E' }}
+                        style={{ accentColor: '#0B1628' }}
                       />
                     </div>
                   );
@@ -324,7 +324,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
             </div>
 
             <div>
-              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#E4E3DE', display: 'block', marginBottom: '6px' }}>
+              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#E2E8F0', display: 'block', marginBottom: '6px' }}>
                 Descreva detalhadamente o ocorrido:
               </label>
               <textarea

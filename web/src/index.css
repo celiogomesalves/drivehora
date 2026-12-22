@@ -1,40 +1,39 @@
 :root {
   color-scheme: light;
   /* Manual de marca Agenc-IA (módulo 2): papel, creme, tinta e o amarelo como assinatura */
-  --papel: #FFFFFF;
-  --creme: #FAF9F4;
-  --caixa: #F1F0EB;
-  --tinta: #1C1C1E;
-  --grafite: #5E5E63;
-  --cinza: #9A9A9F;
-  --separador: rgba(60, 60, 67, 0.15);
-  --amarelo: #FFC700;
-  --marca: #FFE97A;
-  --ouro: #B98600;
-  --destaque: #FDECC8;
+  --branco: #FFFFFF;
+  --fundo: #F4F7FC;
+  --fundo-2: #EAF0F7;
+  --navy: #0B1628;
+  --grafite: #55607A;
+  --cinza: #8A94A8;
+  --linha: #E2E8F0;
+  --verde: #06A273;
+  --verde-cl: #E3F5EE;
+  --verde-esc: #058560;
 
-  --bg-primary: #FAF9F4;
+  --bg-primary: #F4F7FC;
   --bg-secondary: #FFFFFF;
   --surface-color: #FFFFFF;
   --bg-surface: #FFFFFF;
   --bg-card: #FFFFFF;
-  --bg-card-hover: #F1F0EB;
+  --bg-card-hover: #EAF0F7;
   --bg-glass: #FFFFFF;
-  --border-subtle: rgba(60, 60, 67, 0.15);
-  --border-focus: #B98600;
+  --border-subtle: rgba(11, 22, 40, 0.15);
+  --border-focus: #058560;
 
-  --primary: #1C1C1E;
+  --primary: #06A273;
   --primary-glow: transparent;
-  --primary-gradient: linear-gradient(#1C1C1E, #1C1C1E);
-  --secondary-gradient: linear-gradient(#1C1C1E, #1C1C1E);
-  --accent-amber: #B98600;
-  --accent-emerald: #3E8E5A;
-  --accent-cyan: #22506B;
+  --primary-gradient: linear-gradient(#06A273, #06A273);
+  --secondary-gradient: linear-gradient(#06A273, #06A273);
+  --accent-amber: #058560;
+  --accent-emerald: #058560;
+  --accent-cyan: #1E3A5F;
   --accent-rose: #B3261E;
 
-  --text-primary: #1C1C1E;
-  --text-secondary: #5E5E63;
-  --text-muted: #77777C;
+  --text-primary: #0B1628;
+  --text-secondary: #55607A;
+  --text-muted: #6B7690;
 
   --radius-sm: 4px;
   --radius-md: 4px;
@@ -45,8 +44,8 @@
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --shadow-sm: 0 1px 2px rgba(28, 28, 30, 0.06);
-  --shadow-lg: 0 6px 16px rgba(28, 28, 30, 0.10);
+  --shadow-sm: 0 1px 2px rgba(11, 22, 40, 0.06);
+  --shadow-lg: 0 6px 16px rgba(11, 22, 40, 0.10);
   --shadow-glow: none;
 }
 
@@ -57,26 +56,26 @@ html.theme-light,
 }
 
 html.theme-light body {
-  background-color: #FAF9F4 !important;
-  color: #1C1C1E !important;
+  background-color: #F4F7FC !important;
+  color: #0B1628 !important;
   background-image: none;
 }
 
 /* Adaptação de componentes ao Tema Claro */
 html.theme-light .glass-panel {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02) !important;
-  color: #1C1C1E;
+  color: #0B1628;
 }
 
 html.theme-light .glass-panel:hover {
-  border-color: #D4D3CE !important;
+  border-color: #CBD5E1 !important;
 }
 
 html.theme-light .app-header {
   background: rgba(255, 255, 255, 0.96) !important;
-  border-bottom: 1px solid #E4E3DE !important;
+  border-bottom: 1px solid #E2E8F0 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
 }
 
@@ -100,60 +99,60 @@ html.theme-light input[type="search"],
 html.theme-light select,
 html.theme-light textarea {
   background-color: #ffffff !important;
-  color: #1C1C1E !important;
-  border: 1px solid #D4D3CE !important;
+  color: #0B1628 !important;
+  border: 1px solid #CBD5E1 !important;
 }
 
 html.theme-light .custom-input:focus,
 html.theme-light input:focus,
 html.theme-light textarea:focus,
 html.theme-light select:focus {
-  border-color: #22506B !important;
+  border-color: #1E3A5F !important;
   box-shadow: 0 0 0 3px rgba(34,80,107, 0.15) !important;
 }
 
 html.theme-light .custom-input::placeholder,
 html.theme-light input::placeholder,
 html.theme-light textarea::placeholder {
-  color: #9A9A9F !important;
+  color: #8A94A8 !important;
 }
 
 html.theme-light .btn-outline {
   background: #ffffff !important;
-  color: #444449 !important;
-  border: 1px solid #D4D3CE !important;
+  color: #33415C !important;
+  border: 1px solid #CBD5E1 !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 html.theme-light .btn-outline:hover {
-  background: #FAF9F4 !important;
-  border-color: #9A9A9F !important;
-  color: #1C1C1E !important;
+  background: #F4F7FC !important;
+  border-color: #8A94A8 !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .btn-primary {
-  background: #1C1C1E !important;
+  background: #06A273 !important;
   color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(28,28,30, 0.12) !important;
+  box-shadow: 0 2px 8px rgba(11, 22, 40, 0.12) !important;
 }
 
 html.theme-light .btn-primary:hover:not(:disabled) {
-  background: #000000 !important;
-  box-shadow: 0 4px 12px rgba(28,28,30, 0.12) !important;
+  background: #058560 !important;
+  box-shadow: 0 4px 12px rgba(11, 22, 40, 0.12) !important;
 }
 
 /* Header, Subnav e Navegação Mobile no Tema Claro */
 html.theme-light .header-nav-container {
-  background: #F1F0EB !important;
-  border: 1px solid #E4E3DE !important;
+  background: #EAF0F7 !important;
+  border: 1px solid #E2E8F0 !important;
 }
 
 html.theme-light .header-tab-btn {
-  color: #77777C !important;
+  color: #6B7690 !important;
 }
 
 html.theme-light .header-tab-btn:hover {
-  color: #2A2A2D !important;
+  color: #13233D !important;
 }
 
 html.theme-light .header-tab-btn.active {
@@ -166,51 +165,51 @@ html.theme-light .header-tab-btn.active.mobile {
 }
 
 html.theme-light .header-saldo-badge {
-  background: #EAF3F8 !important;
-  border: 1px solid #D3E5EF !important;
+  background: #EAF0F8 !important;
+  border: 1px solid #DCE6F3 !important;
 }
 
 html.theme-light .header-saldo-badge .saldo-label {
-  color: #22506B !important;
+  color: #1E3A5F !important;
 }
 
 html.theme-light .header-saldo-badge .saldo-value {
-  color: #173A4F !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .mobile-bottom-nav {
   background: rgba(255, 255, 255, 0.96) !important;
-  border-top: 1px solid #E4E3DE !important;
+  border-top: 1px solid #E2E8F0 !important;
   box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.04) !important;
 }
 
 html.theme-light .mobile-nav-item {
-  color: #77777C !important;
+  color: #6B7690 !important;
 }
 
 html.theme-light .mobile-nav-item .icon-wrapper {
-  color: #77777C !important;
+  color: #6B7690 !important;
 }
 
 html.theme-light .mobile-nav-item.active {
-  color: #22506B !important;
+  color: #1E3A5F !important;
 }
 
 html.theme-light .mobile-nav-item.active .icon-wrapper {
-  background: #EAF3F8 !important;
-  color: #22506B !important;
-  border: 1px solid #D3E5EF !important;
+  background: #EAF0F8 !important;
+  color: #1E3A5F !important;
+  border: 1px solid #DCE6F3 !important;
   box-shadow: 0 2px 8px rgba(34,80,107, 0.15) !important;
 }
 
 html.theme-light .mobile-nav-item.active.driver-active {
-  color: #2F5D3F !important;
+  color: #046C4E !important;
 }
 
 html.theme-light .mobile-nav-item.active.driver-active .icon-wrapper {
-  background: #EFF7EF !important;
-  color: #2F5D3F !important;
-  border: 1px solid #DBEDDB !important;
+  background: #F1FAF6 !important;
+  color: #046C4E !important;
+  border: 1px solid #E3F5EE !important;
   box-shadow: 0 2px 8px rgba(62,142,90, 0.15) !important;
 }
 
@@ -218,29 +217,29 @@ html.theme-light .mobile-nav-item.active.driver-active .icon-wrapper {
 html.theme-light .dialog-backdrop,
 html.theme-light div[style*="background: 'rgba(0, 0, 0, 0.85)'"],
 html.theme-light div[style*="background: rgba(0, 0, 0, 0.85)"] {
-  background: rgba(28,28,30, 0.5) !important;
+  background: rgba(11, 22, 40, 0.5) !important;
   backdrop-filter: blur(8px) !important;
 }
 
 /* Subnavegação e Abas do Admin no Tema Claro */
 html.theme-light .admin-subnav-desktop {
-  background: #F1F0EB !important;
-  border: 1px solid #E4E3DE !important;
+  background: #EAF0F7 !important;
+  border: 1px solid #E2E8F0 !important;
 }
 
 html.theme-light .admin-subnav-desktop button {
-  color: #77777C !important;
+  color: #6B7690 !important;
 }
 
 html.theme-light .admin-subnav-desktop button:hover {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 /* Chips de Comodidades do Veículo */
 .amenity-chip-btn {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #D4D3CE;
+  color: #CBD5E1;
   border-radius: 4px;
   padding: 6px 12px;
   font-size: 0.78rem;
@@ -257,29 +256,29 @@ html.theme-light .admin-subnav-desktop button:hover {
 }
 
 .amenity-chip-btn.selected {
-  background: rgba(28,28,30, 0.12);
-  border: 1.5px solid #22506B;
-  color: #B7D1DE;
+  background: rgba(11, 22, 40, 0.12);
+  border: 1.5px solid #1E3A5F;
+  color: #C3D0E3;
   font-weight: 700;
 }
 
 /* No Tema Claro: textos das comodidades ficam pretos/grafite de alto contraste */
 html.theme-light .amenity-chip-btn {
-  background: #FAF9F4 !important;
-  border: 1px solid #D4D3CE !important;
-  color: #1C1C1E !important;
+  background: #F4F7FC !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0B1628 !important;
   font-weight: 600;
 }
 
 html.theme-light .amenity-chip-btn:hover {
-  background: #F1F0EB !important;
-  border-color: #9A9A9F !important;
+  background: #EAF0F7 !important;
+  border-color: #8A94A8 !important;
 }
 
 html.theme-light .amenity-chip-btn.selected {
-  background: #EAF3F8 !important;
-  border: 1.5px solid #22506B !important;
-  color: #173A4F !important;
+  background: #EAF0F8 !important;
+  border: 1.5px solid #1E3A5F !important;
+  color: #0B1628 !important;
   font-weight: 800;
   box-shadow: 0 1px 3px rgba(34,80,107, 0.12) !important;
 }
@@ -308,27 +307,27 @@ html.theme-light .amenity-chip-btn.selected {
   color: #ffffff !important;
   border-color: var(--primary) !important;
   font-weight: 700;
-  box-shadow: 0 2px 6px rgba(28,28,30, 0.3);
+  box-shadow: 0 2px 6px rgba(11, 22, 40, 0.3);
 }
 
 /* Filtros no Tema Claro: fundo branco/gelo, borda sutil e texto escuro nítido */
 html.theme-light .filter-pill-btn {
   background: #ffffff !important;
-  border: 1px solid #D4D3CE !important;
-  color: #444449 !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #33415C !important;
 }
 
 html.theme-light .filter-pill-btn:hover {
-  background: #F1F0EB !important;
-  border-color: #9A9A9F !important;
-  color: #1C1C1E !important;
+  background: #EAF0F7 !important;
+  border-color: #8A94A8 !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .filter-pill-btn.active {
-  background: #1C1C1E !important;
+  background: #06A273 !important;
   color: #ffffff !important;
-  border-color: #22506B !important;
-  box-shadow: 0 2px 8px rgba(28,28,30, 0.12) !important;
+  border-color: #058560 !important;
+  box-shadow: 0 2px 8px rgba(11, 22, 40, 0.12) !important;
 }
 
 /* Botões de Exclusão / Ações Destrutivas (Cor Vermelha Elegante) */
@@ -390,7 +389,7 @@ html.theme-light .btn-danger-outline:hover {
 
 /* Cards do Histórico de Corridas */
 .ride-history-card {
-  background: rgba(28,28,30, 0.85);
+  background: rgba(11, 22, 40, 0.85);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   overflow: hidden;
@@ -399,12 +398,12 @@ html.theme-light .btn-danger-outline:hover {
 
 html.theme-light .ride-history-card {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 
 html.theme-light .ride-history-card:hover {
-  border-color: #D4D3CE !important;
+  border-color: #CBD5E1 !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
 }
 
@@ -415,7 +414,7 @@ html.theme-light .ride-history-card:hover {
 }
 
 html.theme-light .ride-title-text {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 .ride-price-text {
@@ -425,41 +424,41 @@ html.theme-light .ride-title-text {
 }
 
 html.theme-light .ride-price-text {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 /* Corpo Expandido do Card de Corrida */
 .ride-card-expanded {
   padding: 14px 16px 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(28,28,30, 0.6);
+  background: rgba(11, 22, 40, 0.6);
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 html.theme-light .ride-card-expanded {
-  background: #FAF9F4 !important;
-  border-top: 1px solid #E4E3DE !important;
+  background: #F4F7FC !important;
+  border-top: 1px solid #E2E8F0 !important;
 }
 
 .ride-card-details-box {
-  background: rgba(28,28,30, 0.6);
+  background: rgba(11, 22, 40, 0.6);
   border: 1px solid var(--border-subtle);
   border-radius: 4px;
 }
 
 html.theme-light .ride-card-details-box {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
 }
 
 /* Badges de Comodidades dentro do card no Tema Claro */
 html.theme-light .amenity-badge-tag {
-  background: #F1F0EB !important;
-  color: #1C1C1E !important;
-  border-color: #D4D3CE !important;
+  background: #EAF0F7 !important;
+  color: #0B1628 !important;
+  border-color: #CBD5E1 !important;
 }
 
 /* ======================================================== */
@@ -471,7 +470,7 @@ html.theme-light .amenity-badge-tag {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(28,28,30, 0.85);
+  background: rgba(11, 22, 40, 0.85);
   padding: 5px 10px;
   border-radius: 6px;
   border: 1px solid var(--border-subtle);
@@ -480,16 +479,16 @@ html.theme-light .amenity-badge-tag {
 }
 
 html.theme-light .user-header-card {
-  background: #F1F0EB !important;
-  border: 1px solid #D4D3CE !important;
+  background: #EAF0F7 !important;
+  border: 1px solid #CBD5E1 !important;
 }
 
 html.theme-light .user-header-card .user-name {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .user-header-card .user-role {
-  color: #77777C !important;
+  color: #6B7690 !important;
 }
 
 /* Marca / Nome do Sistema no Topo */
@@ -500,7 +499,7 @@ html.theme-light .user-header-card .user-role {
 }
 
 html.theme-light .app-brand-title {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 /* Abas de Histórico (Principal / Arquivadas) */
@@ -509,7 +508,7 @@ html.theme-light .app-brand-title {
   align-items: center;
   gap: 6px;
   margin-bottom: 14px;
-  background: rgba(28,28,30, 0.8);
+  background: rgba(11, 22, 40, 0.8);
   padding: 3px;
   border-radius: 4px;
   border: 1px solid var(--border-subtle);
@@ -517,12 +516,12 @@ html.theme-light .app-brand-title {
 }
 
 html.theme-light .history-subnav-box {
-  background: #F1F0EB !important;
-  border: 1px solid #D4D3CE !important;
+  background: #EAF0F7 !important;
+  border: 1px solid #CBD5E1 !important;
 }
 
 html.theme-light .history-subnav-btn {
-  color: #77777C !important;
+  color: #6B7690 !important;
 }
 
 html.theme-light .history-subnav-btn.active {
@@ -543,14 +542,14 @@ html.theme-light .history-subnav-btn.archived-active {
 
 html.theme-light .profile-section-card {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
 }
 
 .profile-section-title {
   font-size: 0.78rem;
   font-weight: 800;
-  color: #E4E3DE;
+  color: #E2E8F0;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 12px;
@@ -560,38 +559,38 @@ html.theme-light .profile-section-card {
 }
 
 html.theme-light .profile-section-title {
-  color: #173A4F !important;
+  color: #0B1628 !important;
 }
 
 .profile-field-label {
   font-size: 0.76rem;
-  color: #D4D3CE;
+  color: #CBD5E1;
   font-weight: 600;
   display: block;
   margin-bottom: 4px;
 }
 
 html.theme-light .profile-field-label {
-  color: #2A2A2D !important;
+  color: #13233D !important;
 }
 
 html.theme-light .user-header-card {
-  background: #F1F0EB !important;
-  border: 1px solid #D4D3CE !important;
+  background: #EAF0F7 !important;
+  border: 1px solid #CBD5E1 !important;
 }
 
 html.theme-light .user-header-card .user-name {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .user-header-card .user-role {
-  color: #77777C !important;
+  color: #6B7690 !important;
 }
 
 /* 2. Card de Agendamento de Viagem (Data e Horário) */
 .scheduled-ride-card {
   background: rgba(34,80,107, 0.08);
-  border: 1px solid rgba(28,28,30, 0.12);
+  border: 1px solid rgba(11, 22, 40, 0.12);
   border-radius: 6px;
   padding: 14px;
   margin-bottom: 16px;
@@ -601,20 +600,20 @@ html.theme-light .user-header-card .user-role {
 }
 
 html.theme-light .scheduled-ride-card {
-  background: #EAF3F8 !important;
-  border: 1px solid #D3E5EF !important;
+  background: #EAF0F8 !important;
+  border: 1px solid #DCE6F3 !important;
 }
 
 html.theme-light .scheduled-ride-card .schedule-title {
-  color: #173A4F !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .scheduled-ride-card .schedule-hint {
-  color: #444449 !important;
+  color: #33415C !important;
 }
 
 html.theme-light .scheduled-ride-card .schedule-hint strong {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 /* 3. Seletor de Formas de Pagamento */
@@ -634,72 +633,72 @@ html.theme-light .scheduled-ride-card .schedule-hint strong {
 
 html.theme-light .payment-method-card {
   background: #ffffff !important;
-  border: 1px solid #D4D3CE !important;
-  color: #444449 !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #33415C !important;
 }
 
 html.theme-light .payment-method-card strong {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .payment-method-card span {
-  color: #77777C !important;
+  color: #6B7690 !important;
 }
 
 .payment-method-card.selected {
-  border: 2px solid #3E8E5A !important;
+  border: 2px solid #058560 !important;
   background: rgba(62,142,90, 0.15) !important;
-  color: #3E8E5A !important;
+  color: #058560 !important;
 }
 
 html.theme-light .payment-method-card.selected {
-  background: #EFF7EF !important;
-  border: 2px solid #2F5D3F !important;
-  color: #2F5D3F !important;
+  background: #F1FAF6 !important;
+  border: 2px solid #046C4E !important;
+  color: #046C4E !important;
 }
 
 html.theme-light .payment-method-card.selected strong {
-  color: #2F5D3F !important;
+  color: #046C4E !important;
 }
 
 html.theme-light .payment-method-card.selected span {
-  color: #2F5D3F !important;
+  color: #046C4E !important;
 }
 
 /* 4. Card de Resumo de Preço / Contratação */
 .ride-checkout-summary-card {
-  background: rgba(28,28,30, 0.85);
-  border: 1px solid rgba(28,28,30, 0.25);
+  background: rgba(11, 22, 40, 0.85);
+  border: 1px solid rgba(11, 22, 40, 0.25);
   border-radius: 6px;
   padding: 16px;
   margin-top: 4px;
 }
 
 html.theme-light .ride-checkout-summary-card {
-  background: #FAF9F4 !important;
-  border: 1px solid #E4E3DE !important;
+  background: #F4F7FC !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 
 html.theme-light .ride-checkout-summary-card .summary-label {
-  color: #5E5E63 !important;
+  color: #55607A !important;
 }
 
 html.theme-light .ride-checkout-summary-card .summary-price {
-  color: #2F5D3F !important;
+  color: #046C4E !important;
 }
 
 html.theme-light .ride-checkout-summary-card .summary-subtext {
-  color: #77777C !important;
+  color: #6B7690 !important;
 }
 
 html.theme-light .ride-checkout-summary-card .summary-subtext strong {
-  color: #444449 !important;
+  color: #33415C !important;
 }
 
 /* 5. Aba Compartilhar (Link e Instruções Smartphone) */
 .share-link-card {
-  background: rgba(28,28,30, 0.85);
+  background: rgba(11, 22, 40, 0.85);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 14px 16px;
@@ -712,7 +711,7 @@ html.theme-light .ride-checkout-summary-card .summary-subtext strong {
 
 html.theme-light .share-link-card {
   background: #ffffff !important;
-  border: 1px solid #D4D3CE !important;
+  border: 1px solid #CBD5E1 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 
@@ -728,23 +727,23 @@ html.theme-light .share-link-card {
 }
 
 html.theme-light .share-link-card .link-box {
-  background: #F1F0EB !important;
-  border: 1px solid #D4D3CE !important;
+  background: #EAF0F7 !important;
+  border: 1px solid #CBD5E1 !important;
 }
 
 html.theme-light .share-link-card .link-url-text {
-  color: #22506B !important;
+  color: #1E3A5F !important;
 }
 
 html.theme-light .share-link-card .btn-copy-link {
-  background: #EAF3F8 !important;
-  border-color: #D3E5EF !important;
-  color: #173A4F !important;
+  background: #EAF0F8 !important;
+  border-color: #DCE6F3 !important;
+  color: #0B1628 !important;
 }
 
 .share-instructions-card {
   text-align: left;
-  background: rgba(28,28,30, 0.5);
+  background: rgba(11, 22, 40, 0.5);
   padding: 16px 18px;
   border-radius: 6px;
   border: 1px solid var(--border-subtle);
@@ -753,26 +752,26 @@ html.theme-light .share-link-card .btn-copy-link {
 }
 
 html.theme-light .share-instructions-card {
-  background: #FAF9F4 !important;
-  border: 1px solid #E4E3DE !important;
+  background: #F4F7FC !important;
+  border: 1px solid #E2E8F0 !important;
 }
 
 html.theme-light .share-instructions-card h4 {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .share-instructions-card ol,
 html.theme-light .share-instructions-card li {
-  color: #444449 !important;
+  color: #33415C !important;
 }
 
 html.theme-light .share-instructions-card strong {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 /* 6. Painel do Motorista (Métricas, Abas, Chamados) */
 .driver-metric-card {
-  background: rgba(28,28,30, 0.8);
+  background: rgba(11, 22, 40, 0.8);
   padding: 16px;
   border-radius: 6px;
   border: 1px solid var(--border-subtle);
@@ -780,29 +779,29 @@ html.theme-light .share-instructions-card strong {
 
 html.theme-light .driver-metric-card {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 
 html.theme-light .driver-metric-card .metric-label {
-  color: #5E5E63 !important;
+  color: #55607A !important;
 }
 
 html.theme-light .driver-metric-card .metric-value {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .driver-metric-card .metric-value.earnings {
-  color: #2F5D3F !important;
+  color: #046C4E !important;
 }
 
 html.theme-light .driver-metric-card .metric-desc {
-  color: #77777C !important;
+  color: #6B7690 !important;
 }
 
 .driver-subnav-box {
   display: flex;
-  background: rgba(28,28,30, 0.8);
+  background: rgba(11, 22, 40, 0.8);
   padding: 3px;
   borderRadius: 10px;
   border: 1px solid var(--border-subtle);
@@ -810,21 +809,21 @@ html.theme-light .driver-metric-card .metric-desc {
 }
 
 html.theme-light .driver-subnav-box {
-  background: #F1F0EB !important;
-  border: 1px solid #D4D3CE !important;
+  background: #EAF0F7 !important;
+  border: 1px solid #CBD5E1 !important;
 }
 
 html.theme-light .driver-subnav-btn {
-  color: #77777C !important;
+  color: #6B7690 !important;
 }
 
 html.theme-light .driver-subnav-btn.active {
-  background: #1C1C1E !important;
+  background: #06A273 !important;
   color: #ffffff !important;
 }
 
 .driver-pending-ride-card {
-  background: rgba(28,28,30, 0.7);
+  background: rgba(11, 22, 40, 0.7);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 16px;
@@ -833,13 +832,13 @@ html.theme-light .driver-subnav-btn.active {
 
 html.theme-light .driver-pending-ride-card {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 
 html.theme-light .driver-pending-ride-card strong,
 html.theme-light .driver-pending-ride-card span.ride-label {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 /* 7. Radar do Passageiro */
@@ -847,8 +846,8 @@ html.theme-light .driver-pending-ride-card span.ride-label {
   display: flex;
   align-items: center;
   gap: 16px;
-  background: rgba(28, 28, 30, 0.35);
-  border: 1px solid rgba(28,28,30, 0.35);
+  background: rgba(11, 22, 40, 0.35);
+  border: 1px solid rgba(11, 22, 40, 0.35);
   border-radius: 6px;
   padding: 16px 20px;
   margin-bottom: 20px;
@@ -857,16 +856,16 @@ html.theme-light .driver-pending-ride-card span.ride-label {
 }
 
 html.theme-light .passenger-radar-box {
-  background: #EAF3F8 !important;
-  border: 1px solid #D3E5EF !important;
+  background: #EAF0F8 !important;
+  border: 1px solid #DCE6F3 !important;
 }
 
 html.theme-light .passenger-radar-box strong {
-  color: #2A2A2D !important;
+  color: #13233D !important;
 }
 
 html.theme-light .passenger-radar-box p {
-  color: #444449 !important;
+  color: #33415C !important;
 }
 
 /* 8. Sobrescrita de Segurança Geral para o Tema Claro */
@@ -876,11 +875,11 @@ html.theme-light h3,
 html.theme-light h4,
 html.theme-light h5,
 html.theme-light h6 {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light label {
-  color: #2A2A2D !important;
+  color: #13233D !important;
 }
 
 /* Transição global suave entre temas */
@@ -945,8 +944,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(28,28,30, 0.5);
-  filter: brightness(1.1);
+  box-shadow: 0 6px 20px rgba(11, 22, 40, 0.5);
+  filter: none;
 }
 
 .btn-primary:active:not(:disabled) {
@@ -1013,7 +1012,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .custom-input {
-  background: rgba(28,28,30, 0.8);
+  background: rgba(11, 22, 40, 0.8);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
   padding: 12px 14px;
@@ -1026,8 +1025,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .custom-input:focus {
-  border-color: #1C1C1E;
-  box-shadow: 0 0 0 3px rgba(28,28,30, 0.25);
+  border-color: #0B1628;
+  box-shadow: 0 0 0 3px rgba(11, 22, 40, 0.25);
 }
 
 /* Animations */
@@ -1087,12 +1086,12 @@ h1, h2, h3, h4, h5, h6 {
 
 @keyframes alert-card-pulse {
   0%, 100% {
-    box-shadow: 0 0 15px rgba(28,28,30, 0.2), inset 0 0 15px rgba(28,28,30, 0.05);
-    border-color: rgba(28,28,30, 0.4);
+    box-shadow: 0 0 15px rgba(11, 22, 40, 0.2), inset 0 0 15px rgba(11, 22, 40, 0.05);
+    border-color: rgba(11, 22, 40, 0.4);
   }
   50% {
-    box-shadow: 0 0 35px rgba(28,28,30, 0.5), 0 0 50px rgba(62,142,90, 0.25), inset 0 0 25px rgba(28,28,30, 0.15);
-    border-color: rgba(28,28,30, 0.85);
+    box-shadow: 0 0 35px rgba(11, 22, 40, 0.5), 0 0 50px rgba(62,142,90, 0.25), inset 0 0 25px rgba(11, 22, 40, 0.15);
+    border-color: rgba(11, 22, 40, 0.85);
   }
 }
 
@@ -1211,8 +1210,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .input-field:focus {
-  border-color: #1C1C1E;
-  box-shadow: 0 0 0 3px rgba(28,28,30, 0.25);
+  border-color: #0B1628;
+  box-shadow: 0 0 0 3px rgba(11, 22, 40, 0.25);
 }
 
 .select-field {
@@ -1299,7 +1298,7 @@ h1, h2, h3, h4, h5, h6 {
     left: 0;
     right: 0;
     z-index: 999;
-    background: rgba(28,28,30, 0.98);
+    background: rgba(11, 22, 40, 0.98);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -1408,24 +1407,24 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .mobile-nav-item.active.driver-active {
-    color: #3E8E5A;
+    color: #058560;
   }
 
   .mobile-nav-item.active.driver-active .icon-wrapper {
     background: rgba(62,142,90, 0.2);
-    color: #3E8E5A;
+    color: #058560;
     border: 1px solid rgba(62,142,90, 0.4);
     box-shadow: 0 0 12px rgba(62,142,90, 0.35);
   }
 
   .driver-status-item.is-online {
-    color: #3E8E5A !important;
+    color: #058560 !important;
   }
 
   .driver-status-item.is-online .icon-wrapper {
     background: rgba(62,142,90, 0.25);
-    color: #3E8E5A;
-    border: 1.5px solid #3E8E5A;
+    color: #058560;
+    border: 1.5px solid #058560;
     box-shadow: 0 0 14px rgba(62,142,90, 0.5);
   }
 
@@ -1444,7 +1443,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .mobile-nav-item.active {
-    color: #5E5E63;
+    color: #55607A;
     font-weight: 700;
   }
 
@@ -1459,10 +1458,10 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .mobile-nav-item.active .icon-wrapper {
-    background: rgba(28,28,30, 0.2);
-    color: #5E5E63;
-    border: 1px solid rgba(28,28,30, 0.4);
-    box-shadow: 0 0 12px rgba(28,28,30, 0.35);
+    background: rgba(11, 22, 40, 0.2);
+    color: #55607A;
+    border: 1px solid rgba(11, 22, 40, 0.4);
+    box-shadow: 0 0 12px rgba(11, 22, 40, 0.35);
   }
 
   .mobile-nav-spacer {
@@ -1562,7 +1561,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .radar-header-icon {
   background: rgba(62,142,90, 0.15);
-  color: #3E8E5A;
+  color: #058560;
   padding: 10px;
   border-radius: 6px;
   display: flex;
@@ -1654,8 +1653,8 @@ h1, h2, h3, h4, h5, h6 {
 
 @keyframes alert-card-pulse {
   0%, 100% {
-    box-shadow: 0 0 25px rgba(28,28,30, 0.3), inset 0 0 15px rgba(28,28,30, 0.1);
-    border-color: rgba(28,28,30, 0.5);
+    box-shadow: 0 0 25px rgba(11, 22, 40, 0.3), inset 0 0 15px rgba(11, 22, 40, 0.1);
+    border-color: rgba(11, 22, 40, 0.5);
   }
   50% {
     box-shadow: 0 0 45px rgba(94,94,99, 0.6), inset 0 0 25px rgba(94,94,99, 0.25);
@@ -1665,8 +1664,8 @@ h1, h2, h3, h4, h5, h6 {
 
 @keyframes alert-modal-glow {
   0%, 100% {
-    box-shadow: 0 0 40px rgba(28,28,30, 0.6), 0 20px 40px rgba(0,0,0,0.8);
-    border-color: #1C1C1E;
+    box-shadow: 0 0 40px rgba(11, 22, 40, 0.6), 0 20px 40px rgba(0,0,0,0.8);
+    border-color: #0B1628;
   }
   50% {
     box-shadow: 0 0 70px rgba(179,38,30, 0.8), 0 20px 40px rgba(0,0,0,0.8);
@@ -1789,40 +1788,40 @@ button {
 .driver-step-tab-btn.done {
   border: 1px solid rgba(62,142,90, 0.3);
   background: rgba(62,142,90, 0.1);
-  color: #3E8E5A;
+  color: #058560;
 }
 
 .driver-step-tab-btn.active {
-  border: 1px solid #1C1C1E;
-  background: rgba(28,28,30, 0.35);
+  border: 1px solid #0B1628;
+  background: rgba(11, 22, 40, 0.35);
   color: #ffffff !important;
-  box-shadow: 0 2px 10px rgba(28,28,30, 0.3);
+  box-shadow: 0 2px 10px rgba(11, 22, 40, 0.3);
 }
 
 /* No Tema Claro: Steps do Motorista */
 html.theme-light .driver-step-tab-btn {
-  background: #FAF9F4 !important;
-  border: 1px solid #E4E3DE !important;
-  color: #5E5E63 !important;
+  background: #F4F7FC !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #55607A !important;
 }
 
 html.theme-light .driver-step-tab-btn:hover {
-  background: #F1F0EB !important;
-  color: #1C1C1E !important;
-  border-color: #D4D3CE !important;
+  background: #EAF0F7 !important;
+  color: #0B1628 !important;
+  border-color: #CBD5E1 !important;
 }
 
 html.theme-light .driver-step-tab-btn.done {
-  background: #EFF7EF !important;
-  border: 1px solid #DBEDDB !important;
-  color: #2F5D3F !important;
+  background: #F1FAF6 !important;
+  border: 1px solid #E3F5EE !important;
+  color: #046C4E !important;
 }
 
 html.theme-light .driver-step-tab-btn.active {
-  background: #1C1C1E !important;
-  border: 1px solid #22506B !important;
+  background: #06A273 !important;
+  border: 1px solid #1E3A5F !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(28,28,30, 0.12) !important;
+  box-shadow: 0 4px 12px rgba(11, 22, 40, 0.12) !important;
 }
 
 /* Títulos de Etapas do Motorista */
@@ -1834,7 +1833,7 @@ html.theme-light .driver-step-tab-btn.active {
 }
 
 html.theme-light .driver-step-title {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 /* Cards de Categorias (Etapa 2) */
@@ -1842,7 +1841,7 @@ html.theme-light .driver-step-title {
   padding: 14px;
   border-radius: 6px;
   border: 1px solid var(--border-subtle);
-  background: rgba(28,28,30, 0.6);
+  background: rgba(11, 22, 40, 0.6);
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
@@ -1856,34 +1855,34 @@ html.theme-light .driver-step-title {
 }
 
 .driver-category-card.selected {
-  border: 2px solid #1C1C1E;
-  background: rgba(28,28,30, 0.18);
+  border: 2px solid #0B1628;
+  background: rgba(11, 22, 40, 0.18);
 }
 
 html.theme-light .driver-category-card {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 
 html.theme-light .driver-category-card strong {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .driver-category-card.selected {
-  border: 2px solid #22506B !important;
-  background: #EAF3F8 !important;
+  border: 2px solid #1E3A5F !important;
+  background: #EAF0F8 !important;
 }
 
 html.theme-light .driver-category-card.selected strong {
-  color: #173A4F !important;
+  color: #0B1628 !important;
 }
 
 /* Cards de Comodidades (Etapa 3) */
 .driver-amenity-card {
   padding: 12px 14px;
   border-radius: 6px;
-  background: rgba(28,28,30, 0.6);
+  background: rgba(11, 22, 40, 0.6);
   border: 1px solid var(--border-subtle);
   cursor: pointer;
   display: flex;
@@ -1899,25 +1898,25 @@ html.theme-light .driver-category-card.selected strong {
 
 .driver-amenity-card.checked {
   background: rgba(62,142,90, 0.15);
-  border: 1px solid #3E8E5A;
+  border: 1px solid #058560;
 }
 
 html.theme-light .driver-amenity-card {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
 }
 
 html.theme-light .driver-amenity-card strong {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .driver-amenity-card.checked {
-  background: #EFF7EF !important;
-  border: 1px solid #3E8E5A !important;
+  background: #F1FAF6 !important;
+  border: 1px solid #058560 !important;
 }
 
 html.theme-light .driver-amenity-card.checked strong {
-  color: #2F5D3F !important;
+  color: #046C4E !important;
 }
 
 /* Cards de Pagamento (Etapa 4) */
@@ -1929,7 +1928,7 @@ html.theme-light .driver-amenity-card.checked strong {
   align-items: center;
   justify-content: space-between;
   transition: all 0.2s;
-  background: rgba(28,28,30, 0.6);
+  background: rgba(11, 22, 40, 0.6);
   border: 1px solid var(--border-subtle);
 }
 
@@ -1940,30 +1939,30 @@ html.theme-light .driver-amenity-card.checked strong {
 
 .driver-payment-card.active {
   background: rgba(62,142,90, 0.12);
-  border: 1px solid #3E8E5A;
+  border: 1px solid #058560;
 }
 
 html.theme-light .driver-payment-card {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
 }
 
 html.theme-light .driver-payment-card strong {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .driver-payment-card.active {
-  background: #EFF7EF !important;
-  border: 1px solid #3E8E5A !important;
+  background: #F1FAF6 !important;
+  border: 1px solid #058560 !important;
 }
 
 html.theme-light .driver-payment-card.active strong {
-  color: #2F5D3F !important;
+  color: #046C4E !important;
 }
 
 /* Card de Chave Pix (Etapa 4) */
 .driver-pix-card {
-  background: rgba(28,28,30, 0.75);
+  background: rgba(11, 22, 40, 0.75);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 16px;
@@ -1975,16 +1974,16 @@ html.theme-light .driver-payment-card.active strong {
 
 html.theme-light .driver-pix-card {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
 }
 
 html.theme-light .driver-pix-card label {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 /* Cards de Upload de Documentos (Etapa 5) */
 .driver-doc-card {
-  background: rgba(28,28,30, 0.8);
+  background: rgba(11, 22, 40, 0.8);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 16px;
@@ -2006,21 +2005,21 @@ html.theme-light .driver-pix-card label {
 
 html.theme-light .driver-doc-card {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 
 html.theme-light .driver-doc-card strong {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .driver-doc-card.attached {
-  border: 1px solid #DBEDDB !important;
+  border: 1px solid #E3F5EE !important;
 }
 
 /* Card de Resumo de Homologação (Etapa 6) */
 .driver-summary-card {
-  background: rgba(28,28,30, 0.8);
+  background: rgba(11, 22, 40, 0.8);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 16px;
@@ -2032,18 +2031,18 @@ html.theme-light .driver-doc-card.attached {
 
 html.theme-light .driver-summary-card {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
 }
 
 html.theme-light .driver-summary-card strong {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 /* ======================================================== */
 /* COMPONENTES DO PAINEL DO ADMIN                           */
 /* ======================================================== */
 .admin-card-container {
-  background: rgba(28,28,30, 0.85);
+  background: rgba(11, 22, 40, 0.85);
   border: 1px solid var(--border-subtle);
   border-radius: 6px;
   padding: 16px 20px;
@@ -2051,7 +2050,7 @@ html.theme-light .driver-summary-card strong {
 
 html.theme-light .admin-card-container {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 
@@ -2063,7 +2062,7 @@ html.theme-light .admin-card-container {
 }
 
 html.theme-light .admin-stat-num {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 .admin-card-title {
@@ -2073,7 +2072,7 @@ html.theme-light .admin-stat-num {
 }
 
 html.theme-light .admin-card-title {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 .admin-card-subtext {
@@ -2082,7 +2081,7 @@ html.theme-light .admin-card-title {
 }
 
 html.theme-light .admin-card-subtext {
-  color: #5E5E63 !important;
+  color: #55607A !important;
 }
 
 /* Regra ampla de garantia para Modo Claro */
@@ -2093,7 +2092,7 @@ html.theme-light .glass-panel h3,
 html.theme-light .glass-panel h4,
 html.theme-light .glass-panel h5,
 html.theme-light .glass-panel h6 {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .glass-panel p,
@@ -2131,19 +2130,19 @@ html.theme-light .glass-panel span:not([style*="color: rgb"], [style*="color:#"]
 .admin-metric-badge.pending .metric-badge-val { color: #B3261E; }
 
 .admin-metric-badge.in-review { background: rgba(185,134,0, 0.1); border-color: rgba(185,134,0, 0.3); }
-.admin-metric-badge.in-review .metric-badge-label { color: #FDECC8; }
-.admin-metric-badge.in-review .metric-badge-val { color: #B98600; }
+.admin-metric-badge.in-review .metric-badge-label { color: #E3F5EE; }
+.admin-metric-badge.in-review .metric-badge-val { color: #058560; }
 
 .admin-metric-badge.resolved { background: rgba(62,142,90, 0.1); border-color: rgba(62,142,90, 0.3); }
-.admin-metric-badge.resolved .metric-badge-label { color: #DBEDDB; }
-.admin-metric-badge.resolved .metric-badge-val { color: #3E8E5A; }
+.admin-metric-badge.resolved .metric-badge-label { color: #E3F5EE; }
+.admin-metric-badge.resolved .metric-badge-val { color: #058560; }
 
 html.theme-light .admin-metric-badge.total {
-  background: #FAF9F4 !important;
-  border: 1px solid #E4E3DE !important;
+  background: #F4F7FC !important;
+  border: 1px solid #E2E8F0 !important;
 }
-html.theme-light .admin-metric-badge.total .metric-badge-label { color: #77777C !important; }
-html.theme-light .admin-metric-badge.total .metric-badge-val { color: #1C1C1E !important; }
+html.theme-light .admin-metric-badge.total .metric-badge-label { color: #6B7690 !important; }
+html.theme-light .admin-metric-badge.total .metric-badge-val { color: #0B1628 !important; }
 
 html.theme-light .admin-metric-badge.pending {
   background: #fef2f2 !important;
@@ -2154,13 +2153,13 @@ html.theme-light .admin-metric-badge.pending .metric-badge-val { color: #8F1D17 
 
 html.theme-light .admin-metric-badge.in-review {
   background: #fffbeb !important;
-  border: 1px solid #FDECC8 !important;
+  border: 1px solid #E3F5EE !important;
 }
 html.theme-light .admin-metric-badge.in-review .metric-badge-label { color: #b45309 !important; }
 html.theme-light .admin-metric-badge.in-review .metric-badge-val { color: #7A4423 !important; }
 
 html.theme-light .admin-metric-badge.resolved {
-  background: #EFF7EF !important;
+  background: #F1FAF6 !important;
   border: 1px solid #bbf7d0 !important;
 }
 html.theme-light .admin-metric-badge.resolved .metric-badge-label { color: #15803d !important; }
@@ -2170,20 +2169,20 @@ html.theme-light .admin-metric-badge.resolved .metric-badge-val { color: #16a34a
 /* BANNERS INFORMATIVOS (REQUISITO LEGAL, EDIÇÃO LIVRE)     */
 /* ======================================================== */
 .info-banner-blue {
-  background: rgba(28,28,30, 0.1);
-  border: 1px solid rgba(28,28,30, 0.25);
+  background: rgba(11, 22, 40, 0.1);
+  border: 1px solid rgba(11, 22, 40, 0.25);
   border-radius: 4px;
   padding: 12px 14px;
   font-size: 0.8rem;
   color: #c7d2fe;
 }
 html.theme-light .info-banner-blue {
-  background: #EAF3F8 !important;
-  border: 1px solid #D3E5EF !important;
-  color: #173A4F !important;
+  background: #EAF0F8 !important;
+  border: 1px solid #DCE6F3 !important;
+  color: #0B1628 !important;
 }
 html.theme-light .info-banner-blue strong {
-  color: #173A4F !important;
+  color: #0B1628 !important;
 }
 
 .info-banner-green {
@@ -2192,19 +2191,19 @@ html.theme-light .info-banner-blue strong {
   border-radius: 6px;
   padding: 12px 16px;
   font-size: 0.8rem;
-  color: #DBEDDB;
+  color: #E3F5EE;
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 18px;
 }
 html.theme-light .info-banner-green {
-  background: #EFF7EF !important;
-  border: 1px solid #DBEDDB !important;
-  color: #2F5D3F !important;
+  background: #F1FAF6 !important;
+  border: 1px solid #E3F5EE !important;
+  color: #046C4E !important;
 }
 html.theme-light .info-banner-green strong {
-  color: #2F5D3F !important;
+  color: #046C4E !important;
 }
 
 /* ======================================================== */
@@ -2228,16 +2227,16 @@ html.theme-light .info-banner-green strong {
 }
 
 html.theme-light .admin-audit-card {
-  background: #FAF9F4 !important;
-  border: 1px solid #E4E3DE !important;
+  background: #F4F7FC !important;
+  border: 1px solid #E2E8F0 !important;
 }
 html.theme-light .admin-audit-card .audit-title {
-  color: #2A2A2D !important;
+  color: #13233D !important;
 }
 html.theme-light .admin-audit-card button {
-  background: #EAF3F8 !important;
-  border: 1px solid #D3E5EF !important;
-  color: #173A4F !important;
+  background: #EAF0F8 !important;
+  border: 1px solid #DCE6F3 !important;
+  color: #0B1628 !important;
 }
 html.theme-light .admin-audit-card button:hover {
   background: #dbeafe !important;
@@ -2257,19 +2256,19 @@ html.theme-light h1[style*="color: '#fff'"],
 html.theme-light h2[style*="color: '#fff'"],
 html.theme-light h3[style*="color: '#fff'"],
 html.theme-light h4[style*="color: '#fff'"] {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light div[style*="background: 'rgba(0, 0, 0, 0.3)'"],
 html.theme-light div[style*="background: rgba(0, 0, 0, 0.3)"] {
-  background: #FAF9F4 !important;
-  border: 1px solid #E4E3DE !important;
+  background: #F4F7FC !important;
+  border: 1px solid #E2E8F0 !important;
 }
 
 html.theme-light div[style*="background: 'rgba(28,28,30"],
 html.theme-light div[style*="background: rgba(28,28,30"] {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 
@@ -2279,15 +2278,15 @@ html.theme-light div[style*="background: 'rgba(255, 255, 255, 0.04)'"],
 html.theme-light div[style*="background: rgba(255, 255, 255, 0.02)"],
 html.theme-light div[style*="background: rgba(255, 255, 255, 0.03)"],
 html.theme-light div[style*="background: rgba(255, 255, 255, 0.04)"] {
-  background: #FAF9F4 !important;
-  border: 1px solid #E4E3DE !important;
+  background: #F4F7FC !important;
+  border: 1px solid #E2E8F0 !important;
 }
 
-html.theme-light div[style*="background: '#1C1C1E'"],
-html.theme-light div[style*="background: #1C1C1E"],
-html.theme-light div[style*="background: 'var(--bg-card, #1C1C1E)'"] {
+html.theme-light div[style*="background: '#0B1628'"],
+html.theme-light div[style*="background: #0B1628"],
+html.theme-light div[style*="background: 'var(--bg-card, #0B1628)'"] {
   background: #ffffff !important;
-  border: 1px solid #E4E3DE !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
 }
 
@@ -2336,7 +2335,7 @@ html.theme-light div[style*="background: 'var(--bg-card, #1C1C1E)'"] {
 }
 
 html.theme-light .skeleton {
-  background: #F1F0EB;
+  background: #EAF0F7;
   background-size: 400% 100%;
 }
 
@@ -2349,7 +2348,7 @@ html.theme-light .skeleton {
 
 html.theme-light .skeleton-card {
   background: #ffffff;
-  border: 1px solid #E4E3DE;
+  border: 1px solid #E2E8F0;
 }
 
 .skeleton-avatar {
@@ -2374,7 +2373,7 @@ button:active:not(:disabled) {
    OVERLAY FLUTUANTE DO RADAR (ALTO CONTRASTE CLARO/ESCURO)
    ======================================================== */
 .radar-floating-badge {
-  background: rgba(28,28,30, 0.92);
+  background: rgba(11, 22, 40, 0.92);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 4px;
@@ -2394,23 +2393,23 @@ button:active:not(:disabled) {
 
 html.theme-light .radar-floating-badge {
   background: #ffffff !important;
-  border: 1px solid #D4D3CE !important;
+  border: 1px solid #CBD5E1 !important;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
 }
 
 html.theme-light .radar-floating-badge-text,
 html.theme-light .radar-floating-badge-text strong {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 .radar-floating-btn {
-  background: rgba(28,28,30, 0.92);
+  background: rgba(11, 22, 40, 0.92);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(28,28,30, 0.5);
+  border: 1px solid rgba(11, 22, 40, 0.5);
   border-radius: 4px;
   padding: 6px 10px;
   font-size: 0.72rem;
-  color: #5E5E63;
+  color: #55607A;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -2422,86 +2421,86 @@ html.theme-light .radar-floating-badge-text strong {
 }
 
 .radar-floating-btn:hover {
-  background: rgba(28,28,30, 0.25);
+  background: rgba(11, 22, 40, 0.25);
   color: #ffffff;
 }
 
 html.theme-light .radar-floating-btn {
   background: #ffffff !important;
-  border: 1px solid #1C1C1E !important;
-  color: #1C1C1E !important;
-  box-shadow: 0 4px 12px rgba(28,28,30, 0.15) !important;
+  border: 1px solid #0B1628 !important;
+  color: #0B1628 !important;
+  box-shadow: 0 4px 12px rgba(11, 22, 40, 0.15) !important;
 }
 
 html.theme-light .radar-floating-btn:hover {
   background: #eef2ff !important;
-  color: #0F0F10 !important;
+  color: #050B16 !important;
 }
 
 /* Modais Customizados: Suporte Total aos Temas Claro e Escuro */
 .modal-themed-surface {
-  background-color: var(--bg-surface, #1C1C1E) !important;
-  color: var(--text-primary, #FAF9F4) !important;
+  background-color: var(--bg-surface, #0B1628) !important;
+  color: var(--text-primary, #F4F7FC) !important;
   border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1)) !important;
 }
 
 .modal-themed-card {
-  background-color: var(--bg-card, #2A2A2D) !important;
-  color: var(--text-primary, #FAF9F4) !important;
+  background-color: var(--bg-card, #13233D) !important;
+  color: var(--text-primary, #F4F7FC) !important;
   border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08)) !important;
 }
 
 .modal-themed-header {
-  background-color: var(--bg-secondary, #2A2A2D) !important;
+  background-color: var(--bg-secondary, #13233D) !important;
   border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08)) !important;
-  color: var(--text-primary, #FAF9F4) !important;
+  color: var(--text-primary, #F4F7FC) !important;
 }
 
 .modal-themed-footer {
   border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08)) !important;
-  background-color: var(--bg-secondary, #2A2A2D) !important;
-  color: var(--text-secondary, #9A9A9F) !important;
+  background-color: var(--bg-secondary, #13233D) !important;
+  color: var(--text-secondary, #8A94A8) !important;
 }
 
 html.theme-light .modal-themed-surface,
 .theme-light .modal-themed-surface {
   background-color: #ffffff !important;
-  color: #1C1C1E !important;
-  border: 1px solid #E4E3DE !important;
+  color: #0B1628 !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15) !important;
 }
 
 html.theme-light .modal-themed-card,
 .theme-light .modal-themed-card {
   background-color: #ffffff !important;
-  color: #1C1C1E !important;
-  border: 1px solid #E4E3DE !important;
+  color: #0B1628 !important;
+  border: 1px solid #E2E8F0 !important;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03) !important;
 }
 
 html.theme-light .modal-themed-header,
 .theme-light .modal-themed-header {
-  background-color: #FAF9F4 !important;
-  background-image: #EAF3F8 !important;
-  color: #1C1C1E !important;
-  border-bottom: 1px solid #E4E3DE !important;
+  background-color: #F4F7FC !important;
+  background-image: #EAF0F8 !important;
+  color: #0B1628 !important;
+  border-bottom: 1px solid #E2E8F0 !important;
 }
 
 html.theme-light .modal-themed-header h3,
 .theme-light .modal-themed-header h3 {
-  color: #1C1C1E !important;
+  color: #0B1628 !important;
 }
 
 html.theme-light .modal-themed-header p,
 .theme-light .modal-themed-header p {
-  color: #5E5E63 !important;
+  color: #55607A !important;
 }
 
 html.theme-light .modal-themed-footer,
 .theme-light .modal-themed-footer {
-  background-color: #FAF9F4 !important;
-  border-top: 1px solid #E4E3DE !important;
-  color: #5E5E63 !important;
+  background-color: #F4F7FC !important;
+  border-top: 1px solid #E2E8F0 !important;
+  color: #55607A !important;
 }
 
 /* ======================================================== */
@@ -2540,8 +2539,8 @@ html.theme-light .modal-themed-footer,
 .driver-online-pulsing-btn {
   animation: driver-online-pulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
   background: rgba(62,142,90, 0.22) !important;
-  border: 1.5px solid #3E8E5A !important;
-  color: #3E8E5A !important;
+  border: 1.5px solid #058560 !important;
+  color: #058560 !important;
   position: relative;
   overflow: visible !important;
 }
@@ -2561,7 +2560,7 @@ html.theme-light .modal-themed-footer,
   animation: driver-online-pulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
   background: rgba(62,142,90, 0.18) !important;
   border: 1px solid rgba(62,142,90, 0.45) !important;
-  color: #3E8E5A !important;
+  color: #058560 !important;
 }
 
 /* ========================================================
@@ -2569,7 +2568,7 @@ html.theme-light .modal-themed-footer,
    ======================================================== */
 .app-toast-item,
 html.theme-light .app-toast-item {
-  background: #1C1C1E !important;
+  background: #06A273 !important;
   color: #ffffff !important;
   border-radius: 6px !important;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45) !important;
@@ -2595,13 +2594,13 @@ html.theme-light .app-toast-item span {
   margin-top: 4px;
   max-height: 250px;
   overflow-y: auto;
-  background: #1C1C1E;
-  border: 1px solid rgba(28,28,30, 0.35);
+  background: #0B1628;
+  border: 1px solid rgba(11, 22, 40, 0.35);
 }
 
 html.theme-light .address-suggestions-dropdown {
   background: #ffffff !important;
-  border: 1px solid #D4D3CE !important;
+  border: 1px solid #CBD5E1 !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15) !important;
 }
 
@@ -2612,23 +2611,23 @@ html.theme-light .address-suggestions-dropdown {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #F1F0EB;
+  color: #EAF0F7;
   transition: background 0.15s;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 html.theme-light .address-suggestion-item {
-  color: #1C1C1E !important;
-  border-bottom: 1px solid #F1F0EB !important;
+  color: #0B1628 !important;
+  border-bottom: 1px solid #EAF0F7 !important;
 }
 
 .address-suggestion-item:hover {
-  background: rgba(28,28,30, 0.15);
+  background: rgba(11, 22, 40, 0.15);
 }
 
 html.theme-light .address-suggestion-item:hover {
-  background: #F1F0EB !important;
-  color: #22506B !important;
+  background: #EAF0F7 !important;
+  color: #1E3A5F !important;
 }
 
 

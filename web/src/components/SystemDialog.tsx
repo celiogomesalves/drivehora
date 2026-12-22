@@ -96,7 +96,7 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
           <div style={{
             maxWidth: '440px',
             width: '100%',
-            background: '#1C1C1E',
+            background: '#0B1628',
             border: `1.5px solid ${
               dialog.type === 'error' || dialog.type === 'confirm' 
                 ? 'rgba(179,38,30, 0.6)' 
@@ -104,11 +104,11 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
                 ? 'rgba(62,142,90, 0.6)' 
                 : dialog.type === 'warning'
                 ? 'rgba(185,134,0, 0.6)'
-                : 'rgba(28,28,30, 0.6)'
+                : 'rgba(11, 22, 40, 0.6)'
             }`,
             borderRadius: '6px',
             padding: '24px',
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(28,28,30, 0.3)',
+            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(11, 22, 40, 0.3)',
             position: 'relative',
             animation: 'fadeInScale 0.2s ease-out'
           }}>
@@ -128,14 +128,14 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
                   ? 'rgba(62,142,90, 0.15)'
                   : dialog.type === 'warning'
                   ? 'rgba(185,134,0, 0.15)'
-                  : 'rgba(28,28,30, 0.15)',
+                  : 'rgba(11, 22, 40, 0.15)',
                 color: dialog.type === 'error' || dialog.type === 'confirm'
                   ? '#B3261E'
                   : dialog.type === 'success'
-                  ? '#3E8E5A'
+                  ? '#058560'
                   : dialog.type === 'warning'
-                  ? '#B98600'
-                  : '#5E5E63'
+                  ? '#058560'
+                  : '#55607A'
               }}>
                 {dialog.type === 'error' ? (
                   <AlertOctagon size={24} />
@@ -154,7 +154,7 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#fff', margin: 0 }}>
                   {dialog.title}
                 </h3>
-                <span style={{ fontSize: '0.75rem', color: '#5E5E63', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.75rem', color: '#55607A', fontWeight: 600 }}>
                   DriveHora Sistema
                 </span>
               </div>
@@ -163,7 +163,7 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
             {/* Mensagem */}
             <p style={{
               fontSize: '0.92rem',
-              color: '#E4E3DE',
+              color: '#E2E8F0',
               lineHeight: 1.5,
               margin: '0 0 24px 0',
               whiteSpace: 'pre-line'
@@ -233,9 +233,9 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
               key={t.id}
               className="app-toast-item"
               style={{
-                background: '#1C1C1E',
+                background: '#0B1628',
                 border: `1px solid ${
-                  t.type === 'success' ? '#3E8E5A' : t.type === 'error' ? '#B3261E' : t.type === 'warning' ? '#B98600' : '#1C1C1E'
+                  t.type === 'success' ? '#058560' : t.type === 'error' ? '#B3261E' : t.type === 'warning' ? '#058560' : '#0B1628'
                 }`,
                 borderRadius: '6px',
                 padding: '12px 16px',
@@ -248,14 +248,14 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
                 animation: 'slideIn 0.3s ease-out'
               }}
             >
-              {t.type === 'success' ? <CheckCircle2 size={18} color="#3E8E5A" /> :
+              {t.type === 'success' ? <CheckCircle2 size={18} color="#058560" /> :
                t.type === 'error' ? <AlertOctagon size={18} color="#B3261E" /> :
-               t.type === 'warning' ? <AlertTriangle size={18} color="#B98600" /> :
-               <Info size={18} color="#5E5E63" />}
+               t.type === 'warning' ? <AlertTriangle size={18} color="#058560" /> :
+               <Info size={18} color="#55607A" />}
               <span style={{ flex: 1, color: '#ffffff' }}>{t.message}</span>
               <button
                 onClick={() => setToasts(prev => prev.filter(item => item.id !== t.id))}
-                style={{ background: 'none', border: 'none', color: '#9A9A9F', cursor: 'pointer', padding: 0 }}
+                style={{ background: 'none', border: 'none', color: '#8A94A8', cursor: 'pointer', padding: 0 }}
               >
                 <X size={14} />
               </button>
