@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DriveHora · conceito visual 2 (protótipo)</title>
+<style>
+:root{--navy:#0B1628;--navy2:#13233D;--verde:#06A273;--verde-esc:#058560;--verde-cl:#E3F5EE;--fundo:#F4F7FC;--branco:#fff;--tinta:#0B1628;--grafite:#55607A;--linha:#E2E8F0;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.55 var(--sans);letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+.in{max-width:1080px;margin:0 auto;padding:0 24px}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--verde);color:#fff;border:0;border-radius:6px;padding:12px 22px;font:600 15px var(--sans);cursor:pointer}
+.btn:hover{background:var(--verde-esc)}.btn.cl{background:#fff;color:var(--navy)}.btn.ln{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+nav{position:absolute;inset:0 0 auto 0;z-index:3;color:#fff}nav .in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}.logo i{width:26px;height:26px;border-radius:6px;background:var(--verde);display:grid;place-items:center}.logo i svg{width:16px;height:16px}
+nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:14px;opacity:.85}
+.hero{position:relative;background:linear-gradient(90deg,var(--navy) 0 58%,var(--verde) 58% 100%);color:#fff;padding:140px 0 150px;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.04em;margin:0 0 16px;font-weight:700}
+.hero p{color:#B8C2D6;max-width:44ch;margin:0 0 26px}
+.relogio{justify-self:center;width:260px;height:260px;border-radius:50%;border:2px solid rgba(255,255,255,.55);display:grid;place-items:center;position:relative}
+.relogio:before{content:"";position:absolute;inset:26px;border-radius:50%;border:1px dashed rgba(255,255,255,.45)}
+.relogio b{font-size:64px;letter-spacing:-.05em;line-height:1}.relogio small{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;text-align:center;margin-top:4px}
+.reserva{position:relative;z-index:4;margin-top:-84px;background:#fff;border:1px solid var(--linha);border-radius:8px;box-shadow:0 10px 30px rgba(11,22,40,.10);padding:26px}
+.reserva h3{margin:0 0 4px;font-size:20px;letter-spacing:-.025em}.reserva .sub{color:var(--grafite);font-size:14px;margin:0 0 18px}
+.campos{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:12px;align-items:end}
+label{display:block;font-size:12px;font-weight:600;color:var(--grafite);margin-bottom:6px}
+input,select{width:100%;border:1px solid var(--linha);border-radius:6px;background:var(--fundo);padding:12px;font:15px var(--sans);color:var(--tinta)}
+section{padding:64px 0}
+.cab{text-align:center;margin-bottom:34px}.cab h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.03em;margin:0 0 8px}.cab p{margin:0 auto;color:var(--grafite);max-width:52ch}
+.grade4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:8px;padding:22px}
+.card .ic{width:44px;height:44px;border-radius:6px;background:var(--verde-cl);color:var(--verde);display:grid;place-items:center;margin-bottom:14px}
+.card h4{margin:0 0 4px;font-size:16px;letter-spacing:-.02em}.card p{margin:0;color:var(--grafite);font-size:14px}
+.cat{text-align:left;cursor:pointer;position:relative}.cat.sel{border:2px solid var(--verde);background:#F7FCFA}
+.cat .preco{font-size:30px;font-weight:700;letter-spacing:-.04em;margin:12px 0 2px}.cat .preco small{font-size:14px;font-weight:500;color:var(--grafite);letter-spacing:0}
+.cat ul{list-style:none;margin:12px 0 16px;padding:0;font-size:14px;color:var(--grafite)}.cat li{display:flex;gap:8px;align-items:center;padding:3px 0}.cat li svg{width:16px;height:16px;color:var(--verde)}
+.cat .btn{width:100%}
+.etiqueta{position:absolute;top:-11px;left:16px;background:var(--verde);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 9px}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.passo{background:#fff;border:1px solid var(--linha);border-radius:8px;padding:24px;text-align:center}
+.passo .n{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:12px}
+.passo h4{margin:0 0 4px}.passo p{margin:0;color:var(--grafite);font-size:14px}
+.numeros{background:#fff;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}.numeros .in{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding-top:44px;padding-bottom:44px}
+.numeros b{display:block;font-size:40px;letter-spacing:-.04em}.numeros span{color:var(--grafite);font-size:14px}
+.banner{background:var(--navy);color:#fff;border-radius:8px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px}.banner h3{margin:0 0 6px;font-size:26px;letter-spacing:-.03em}.banner p{margin:0;color:#B8C2D6;max-width:50ch}
+footer{background:var(--navy);color:#B8C2D6;padding:40px 0;font-size:14px}footer .in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}footer b{color:#fff}
+.nota{color:var(--grafite);font-size:13px;text-align:center;padding:20px 0 40px}
+@media(max-width:860px){.hero{background:var(--navy)}.hero .in,.grade4,.passos,.numeros .in{grid-template-columns:1fr}.relogio{display:none}.campos{grid-template-columns:1fr 1fr}nav ul{display:none}.banner{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<nav><div class="in"><div class="logo"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>DriveHora</div>
+<ul><li>Como funciona</li><li>Categorias</li><li>Seja motorista</li><li>Ajuda</li></ul><button class="btn cl">Entrar</button></div></nav>
+
+<div class="hero"><div class="in">
+  <div><h1>Seu motorista, pelo tempo que você precisar.</h1>
+  <p>Reserve de 1 a 24 horas com um motorista verificado. Paradas ilimitadas e preço fechado antes de sair.</p>
+  <button class="btn">Reservar agora</button> <button class="btn ln">Ver categorias</button></div>
+  <div class="relogio"><div><b>3h</b><small>reservadas</small></div></div>
+</div></div>
+
+<div class="in">
+  <div class="reserva">
+    <h3>Reserve seu motorista</h3><p class="sub">Informe o embarque e por quanto tempo precisa. O valor aparece na hora.</p>
+    <div class="campos">
+      <div><label>Embarque</label><input placeholder="Endereço de partida"></div>
+      <div><label>Destino (opcional)</label><input placeholder="Onde vai"></div>
+      <div><label>Data e hora</label><input value="Hoje, 14:00"></div>
+      <div><label>Duração</label><select><option>1 hora</option><option>2 horas</option><option selected>3 horas</option><option>4 horas</option><option>6 horas</option><option>8 horas</option><option>12 horas</option></select></div>
+      <button class="btn">Ver motoristas</button>
+    </div>
+  </div>
+</div>
+
+<section><div class="in">
+  <div class="cab"><h2>Por que reservar com a DriveHora</h2><p>Tempo exclusivo, motorista conferido e nenhuma tarifa dinâmica.</p></div>
+  <div class="grade4">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h4>Motorista verificado</h4><p>CNH com EAR, documentos do veículo e biometria facial.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h4>Preço fechado</h4><p>Você vê o total antes de confirmar. Sem surpresa no fim.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2z"/></svg></div><h4>Suporte 24h</h4><p>Atendimento a qualquer hora, durante toda a reserva.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>Pontualidade</h4><p>O motorista chega antes do horário e espera por você.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <div class="cab"><h2>Escolha a categoria</h2><p>Valores por hora de exemplo. Quanto mais horas, mais simples fica a conta.</p></div>
+  <div class="grade4">
+    <div class="card cat"><h4>Básico</h4><p>Compactos e sedãs econômicos</p><div class="preco">R$ 55<small> /hora</small></div><ul><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Ar-condicionado</li><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Até 4 passageiros</li></ul><button class="btn">Reservar</button></div>
+    <div class="card cat sel"><span class="etiqueta">Mais escolhida</span><h4>Clássico</h4><p>Sedãs médios e SUVs</p><div class="preco">R$ 69<small> /hora</small></div><ul><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Espaço extra de bagagem</li><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Carregador USB</li></ul><button class="btn">Reservar</button></div>
+    <div class="card cat"><h4>Executivo</h4><p>Premium, motorista de terno</p><div class="preco">R$ 88<small> /hora</small></div><ul><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Água e mimos a bordo</li><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Wi-Fi</li></ul><button class="btn">Reservar</button></div>
+    <div class="card cat"><h4>Blindado</h4><p>Blindagem nível III-A</p><div class="preco">R$ 121<small> /hora</small></div><ul><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Máxima segurança</li><li><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg>Rota reservada</li></ul><button class="btn">Reservar</button></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+  <div class="cab"><h2>Como funciona</h2></div>
+  <div class="passos">
+    <div class="passo"><div class="n">1</div><h4>Informe horário e duração</h4><p>Escolha a categoria e veja o valor fechado.</p></div>
+    <div class="passo"><div class="n">2</div><h4>Receba o motorista</h4><p>Veja o perfil e acompanhe a chegada.</p></div>
+    <div class="passo"><div class="n">3</div><h4>Use o tempo como quiser</h4><p>Paradas ilimitadas. O relógio corre na tela.</p></div>
+  </div>
+</div></section>
+
+<div class="numeros"><div class="in"><div><b>24h</b><span>de atendimento</span></div><div><b>100%</b><span>motoristas verificados</span></div><div><b>0</b><span>tarifas dinâmicas</span></div></div></div>
+
+<section><div class="in"><div class="banner"><div><h3>Dirija com a DriveHora</h3><p>Receba por hora reservada, com paradas e tempo de espera já pagos.</p></div><button class="btn">Quero ser motorista</button></div></div></section>
+
+<footer><div class="in"><div><b>DriveHora</b><br>Motorista particular sob demanda, por hora.</div><div>Termos de Uso · Política de Privacidade</div><div>© 2026 DriveHora</div></div></footer>
+<div class="nota">Protótipo de direção visual, inspirado na imagem enviada. Valores e textos são exemplos.</div>
+</body>
+</html>
