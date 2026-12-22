@@ -1,4 +1,4 @@
-import { getSupabase } from '../supabase';
+import { getDb } from '../db';
 
 export interface WalletTransaction {
   id: string;
@@ -20,15 +20,15 @@ export interface UserWallet {
 const WALLET_STORAGE_PREFIX = 'drivehora_wallet_';
 
 /**
- * Obtém os dados de carteira do usuário (localStorage com sincronização no Supabase)
+ * Obtém os dados de carteira do usuário (localStorage com sincronização no Appwrite)
  */
 export async function getUserWallet(userId: string): Promise<UserWallet> {
   if (!userId) {
     return { userId: '', balance: 0, transactions: [], hasPendingDebt: false };
   }
 
-  // 1. Tentar ler do Supabase na tabela system_settings (ou legado de transição)
-  const sb = getSupabase();
+  // 1. Tentar ler do Appwrite na tabela system_settings (ou legado de transição)
+  const sb = getDb();
   let remoteWallet: UserWallet | null = null;
 
   if (sb) {
@@ -58,7 +58,7 @@ export async function getUserWallet(userId: string): Promise<UserWallet> {
         }
       }
     } catch (e) {
-      console.warn('Aviso: falha ao buscar carteira no Supabase:', e);
+      console.warn('Aviso: falha ao buscar carteira no Appwrite:', e);
     }
   }
 
@@ -81,7 +81,7 @@ export async function getUserWallet(userId: string): Promise<UserWallet> {
 }
 
 /**
- * Salva e sincroniza a carteira do usuário no Supabase e localStorage
+ * Salva e sincroniza a carteira do usuário no Appwrite e localStorage
  */
 export async function saveUserWallet(wallet: UserWallet): Promise<void> {
   wallet.hasPendingDebt = (wallet.balance || 0) < 0;
@@ -93,7 +93,7 @@ export async function saveUserWallet(wallet: UserWallet): Promise<void> {
     }
   } catch (e) {}
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb && wallet.userId) {
     try {
       // Sincroniza estado da carteira na tabela system_settings (chave isolada)

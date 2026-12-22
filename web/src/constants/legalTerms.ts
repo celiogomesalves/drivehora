@@ -158,7 +158,7 @@ export const PRIVACY_POLICY_LGPD_SECTIONS: LegalSection[] = [
       'O compartilhamento ocorre estritamente com:',
       '• Entre Passageiro e Motorista: Durante a corrida ativa, exibem-se apenas o primeiro nome, nota média, placa e modelo do veículo e localização no mapa. O CPF, endereço completo de residência e chave Pix de passageiros NUNCA são compartilhados com motoristas.',
       '• Gateways de Pagamento e Instituições Financeiras: Asaas, Mercado Pago e Stripe, para processamento seguro de cobranças via Pix e Cartão de Crédito e split automático de repasse.',
-      '• Provedores de Infraestrutura em Nuvem: Supabase (banco de dados relacional com RLS), Google Firebase (Cloud Messaging e armazenamento de imagens) e Vercel (hospedagem de aplicação), todos certificados sob padrões internacionais ISO 27001 e SOC 2.',
+      '• Provedores de Infraestrutura em Nuvem: Appwrite (banco de dados e autenticação), Google Firebase (Cloud Messaging e armazenamento de imagens) e Vercel (hospedagem de aplicação), todos certificados sob padrões internacionais ISO 27001 e SOC 2.',
       '• Autoridades Judiciais ou Policiais: Mediante ordem judicial fundamentada ou em situações de grave emergência reportadas via botão SOS/Ocorrências.'
     ]
   },

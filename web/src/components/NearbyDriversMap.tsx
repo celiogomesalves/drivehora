@@ -168,7 +168,7 @@ export function NearbyDriversMap({
     }
   }, []);
 
-  // 3. Inscrição em Tempo Real (Supabase Realtime) + Polling Suave
+  // 3. Inscrição em Tempo Real (Appwrite Realtime) + Polling Suave
   useEffect(() => {
     loadDrivers();
 

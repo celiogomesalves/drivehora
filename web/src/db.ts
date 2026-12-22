@@ -1,5 +1,5 @@
 // ========================================================
-// ADAPTADOR APPWRITE DATABASE (SUBSTITUIÇÃO TOTAL DO SUPABASE)
+// ADAPTADOR DE BANCO DE DADOS (APPWRITE)
 // Todas as operações de banco são executadas no Appwrite
 // Endpoint: https://appwrite.agenc-ia.net/v1
 // Database: 6afc48a8003363fd02db
@@ -8,10 +8,7 @@
 import { appwriteDatabases, APPWRITE_DATABASE_ID, APPWRITE_COLLECTIONS, getAppwriteConfig, saveAppwriteConfig } from './appwrite';
 import { ID, Query } from 'appwrite';
 
-export const DEFAULT_SUPABASE_URL = 'https://appwrite.agenc-ia.net/v1';
-export const DEFAULT_SUPABASE_ANON_KEY = 'appwrite_standard_key';
-
-export const getSupabaseCredentials = () => {
+export const getDbCredentials = () => {
   const cfg = getAppwriteConfig();
   return {
     url: cfg.endpoint,
@@ -20,15 +17,15 @@ export const getSupabaseCredentials = () => {
   };
 };
 
-export const saveSupabaseCredentials = async (url: string, key: string) => {
+export const saveDbCredentials = async (url: string, key: string) => {
   saveAppwriteConfig(url || 'https://appwrite.agenc-ia.net/v1', key || '6afc487f000271f31bd1', APPWRITE_DATABASE_ID);
 };
 
-export const initGlobalSupabaseConfig = async (): Promise<boolean> => {
+export const initGlobalDbConfig = async (): Promise<boolean> => {
   return true;
 };
 
-// Builder que intercepta chamadas do Supabase e executa diretamente no Appwrite
+// Builder que recebe chamadas no formato from/select/insert e as executa no Appwrite
 class AppwriteQueryBuilder {
   private col: string;
   private filters: any[] = [];
@@ -173,7 +170,7 @@ class AppwriteQueryBuilder {
 }
 
 // Cliente adaptador compatível
-class AppwriteSupabaseAdapter {
+class AppwriteAdapter {
   from(tableName: string) {
     return new AppwriteQueryBuilder(tableName);
   }
@@ -193,8 +190,8 @@ class AppwriteSupabaseAdapter {
   removeChannel(_channel: any) {}
 }
 
-const adapterInstance = new AppwriteSupabaseAdapter();
+const adapterInstance = new AppwriteAdapter();
 
-export const getSupabase = (): any => {
+export const getDb = (): any => {
   return adapterInstance;
 };

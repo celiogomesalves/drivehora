@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { formatPhone, formatCpf, formatPlate, validateCpf, validateCnh, validatePlate, validatePhone } from '../utils/formatters';
-import { dbSaveDriverProfile, dbCheckSupabaseStatus, dbUpdateDriverPaymentPrefs } from '../services/dbService';
+import { dbSaveDriverProfile, dbCheckStatus, dbUpdateDriverPaymentPrefs } from '../services/dbService';
 import { getSystemSettings, type VehicleCategoryConfig } from '../services/settingsService';
 import { useSystemDialog } from './SystemDialog';
 
@@ -16,7 +16,7 @@ interface DriverOnboardingProps {
   initialProfile?: DriverProfile | null;
   initialStep?: number;
   onComplete: (driverProfile: DriverProfile) => void;
-  onOpenSupabaseConfig?: () => void;
+  onOpenDbConfig?: () => void;
 }
 
 // Lista de comodidades padrão com ícones e descrições
@@ -85,7 +85,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
   initialProfile, 
   initialStep,
   onComplete,
-  onOpenSupabaseConfig 
+  onOpenDbConfig 
 }) => {
   const { showAlert } = useSystemDialog();
   const getSavedDraft = () => {
@@ -409,7 +409,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
     });
   };
 
-  // Função de Gravação no Banco de Dados Supabase
+  // Função de Gravação no Banco de Dados Appwrite
   const saveToDatabase = async (status: DriverVerificationStatus): Promise<{ success: boolean; error?: string }> => {
     const profile: DriverProfile = {
       id: 'driver_' + user.id,
@@ -573,10 +573,10 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
 
     setIsSaving(true);
     try {
-      const dbStatus = await dbCheckSupabaseStatus();
+      const dbStatus = await dbCheckStatus();
       if (!dbStatus.connected) {
         setIsDbError(true);
-        setErrorMessage(`⚠️ Não foi possível salvar: Banco Supabase desconectado (${dbStatus.message || 'Erro de conexão'}).`);
+        setErrorMessage(`⚠️ Não foi possível salvar: Banco Appwrite desconectado (${dbStatus.message || 'Erro de conexão'}).`);
         return;
       }
 
@@ -763,15 +763,15 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
           <AlertCircle size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
           <div style={{ flex: 1 }}>
             <strong>Atenção:</strong> {errorMessage}
-            {isDbError && onOpenSupabaseConfig && (
+            {isDbError && onOpenDbConfig && (
               <div style={{ marginTop: '10px' }}>
                 <button
                   type="button"
-                  onClick={onOpenSupabaseConfig}
+                  onClick={onOpenDbConfig}
                   className="btn-primary"
                   style={{ fontSize: '0.75rem', padding: '6px 14px' }}
                 >
-                  <Database size={13} /> Conectar Banco Supabase
+                  <Database size={13} /> Conectar Banco Appwrite
                 </button>
               </div>
             )}

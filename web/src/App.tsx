@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import confetti from 'canvas-confetti';
-import { getSupabase, getSupabaseCredentials, saveSupabaseCredentials, initGlobalSupabaseConfig } from './supabase';
+import { getDb, getDbCredentials, saveDbCredentials, initGlobalDbConfig } from './db';
 import type { UserProfile, ClientProfile, DriverProfile, DriverPublicProfile } from './types/auth';
 import { isSuperAdminEmail, CURRENT_TERMS_VERSION } from './types/auth';
 import { LoginPage } from './components/LoginPage';
@@ -425,8 +425,8 @@ export function App() {
           setCurrentRideId(null);
         }
 
-        // 3. Registra flag opcional no Supabase se suportado, sem deletar a linha de registro financeiro
-        const sb = getSupabase();
+        // 3. Registra flag opcional no Appwrite se suportado, sem deletar a linha de registro financeiro
+        const sb = getDb();
         if (sb) {
           try {
             await sb.from('rides').update({ hidden_for_client: true }).eq('id', rideId);
@@ -512,17 +512,17 @@ export function App() {
 
   const [showDriverProfileEdit, setShowDriverProfileEdit] = useState(false);
 
-  // Supabase state & modal
-  const [supabaseConfig, setSupabaseConfig] = useState(getSupabaseCredentials());
+  // Appwrite state & modal
+  const [dbConfig, setDbConfig] = useState(getDbCredentials());
   const [showConfigModal, setShowConfigModal] = useState(false);
   const [showSoundAuditionModal, setShowSoundAuditionModal] = useState(false);
   const [showLogoModal, setShowLogoModal] = useState(false);
   const [showAboutAppModal, setShowAboutAppModal] = useState(false);
   const [showTermsModal, setShowTermsModal] = useState(false);
   const [termsModalTab, setTermsModalTab] = useState<'terms' | 'privacy'>('terms');
-  const [inputSupabaseUrl, setInputSupabaseUrl] = useState(supabaseConfig.url);
-  const [inputSupabaseKey, setInputSupabaseKey] = useState(supabaseConfig.key);
-  const [supabaseConnected, setSupabaseConnected] = useState(false);
+  const [inputDbUrl, setInputDbUrl] = useState(dbConfig.url);
+  const [inputDbKey, setInputDbKey] = useState(dbConfig.key);
+  const [dbConnected, setAppwriteConnected] = useState(false);
 
   // Formulário do cliente & Busca Automática de Endereços
   const [origin, setOrigin] = useState('Av. Paulista, 1000 - Bela Vista');
@@ -638,7 +638,7 @@ export function App() {
     // 2. Atualiza a lista de corridas na memória
     setRides(prev => prev.map(r => r.id === rideId ? { ...r, driverAcknowledgedAt: Date.now() } : r));
 
-    // 3. Persistência definitiva no banco de dados (Supabase + Backend)
+    // 3. Persistência definitiva no banco de dados (Appwrite + Backend)
     try {
       await dbAcknowledgeRide(rideId);
     } catch (e) {
@@ -795,7 +795,7 @@ export function App() {
     }));
   };
 
-  // Verificação de Sessão Única Concorrente (Supabase Realtime + Polling a cada 5s com Grace Period)
+  // Verificação de Sessão Única Concorrente (Appwrite Realtime + Polling a cada 5s com Grace Period)
   useEffect(() => {
     if (!currentUser?.id) return;
 
@@ -836,8 +836,8 @@ export function App() {
     // Verificação periódica contínua
     const pollInterval = setInterval(verifySession, 5000);
 
-    // Verificação Realtime Supabase
-    const sb = getSupabase();
+    // Verificação Realtime Appwrite
+    const sb = getDb();
     let sessionChannel: any = null;
     if (sb) {
       sessionChannel = sb
@@ -910,10 +910,10 @@ export function App() {
       }
     });
 
-    // Listener de notificações manuais disparadas pelo Administrador em tempo real via Supabase Broadcast
+    // Listener de notificações manuais disparadas pelo Administrador em tempo real via Appwrite Broadcast
     let manualNotifChannel: any = null;
     try {
-      const sb = getSupabase();
+      const sb = getDb();
       if (sb) {
         manualNotifChannel = sb.channel('drivehora_manual_notifications');
         manualNotifChannel
@@ -951,7 +951,7 @@ export function App() {
       if (unsubscribeForeground) unsubscribeForeground();
       if (manualNotifChannel) {
         try {
-          const sb = getSupabase();
+          const sb = getDb();
           if (sb) sb.removeChannel(manualNotifChannel);
         } catch {}
       }
@@ -1221,9 +1221,9 @@ export function App() {
     }
   }, [isDriverOnline, incomingRide?.id, dismissedRideId, isMuted, driverSecondsRemaining > 0]);
 
-  // Carregar configurações atualizadas do sistema (Supabase + LocalStorage) com sincronização em tempo real
+  // Carregar configurações atualizadas do sistema (Appwrite + LocalStorage) com sincronização em tempo real
   useEffect(() => {
-    // 1. Busca inicial imediata do Supabase
+    // 1. Busca inicial imediata do Appwrite
     fetchSystemSettingsFromDb().then(async (settings) => {
       setSystemSettings(settings);
       await checkGatewayHealth(settings);
@@ -1239,8 +1239,8 @@ export function App() {
     window.addEventListener('drivehora_settings_updated', handleSettingsUpdated);
     window.addEventListener('storage', handleSettingsUpdated);
 
-    // 3. Ouvir atualizações remotas em tempo real via Supabase (quando Admin salva de qualquer dispositivo)
-    const sb = getSupabase();
+    // 3. Ouvir atualizações remotas em tempo real via Appwrite (quando Admin salva de qualquer dispositivo)
+    const sb = getDb();
     let channel: any = null;
     if (sb) {
       channel = sb
@@ -1265,7 +1265,7 @@ export function App() {
         sb.removeChannel(channel);
       }
     };
-  }, [supabaseConnected]);
+  }, [dbConnected]);
 
   // Informações da URL de acesso configurável pelo Administrador (Padrão: https://drivehora.agenc-ia.net)
   const appAccessUrl = (systemSettings.appUrl && systemSettings.appUrl.trim()) 
@@ -1334,13 +1334,13 @@ export function App() {
       }
     };
     loadUserProfiles();
-  }, [currentUser?.id, currentUser?.email, supabaseConnected]);
+  }, [currentUser?.id, currentUser?.email, dbConnected]);
 
   // Escuta alterações remotas de status do motorista (ex: Desconexão remota pelo Admin/Suporte)
   useEffect(() => {
     if (!currentUser || currentUser.role !== 'driver') return;
 
-    const sb = getSupabase();
+    const sb = getDb();
     let channel: any = null;
     if (sb) {
       channel = sb
@@ -1430,24 +1430,24 @@ export function App() {
     return () => clearInterval(interval);
   }, []);
 
-  // Verificar conexão Supabase
-  const checkSupabaseConnection = async () => {
-    const sb = getSupabase();
+  // Verificar conexão Appwrite
+  const checkDbConnection = async () => {
+    const sb = getDb();
     if (!sb) {
-      setSupabaseConnected(false);
+      setAppwriteConnected(false);
       return;
     }
     try {
       const { error } = await sb.from('rides').select('id').limit(1);
-      setSupabaseConnected(!error);
+      setAppwriteConnected(!error);
     } catch {
-      setSupabaseConnected(false);
+      setAppwriteConnected(false);
     }
   };
 
-  // Buscar corridas (do Supabase ou do Backend/Memória)
+  // Buscar corridas (do Appwrite ou do Backend/Memória)
   const fetchRides = async () => {
-    const sb = getSupabase();
+    const sb = getDb();
     if (sb) {
       try {
         const [ridesRes, profilesRes] = await Promise.all([
@@ -1628,17 +1628,17 @@ export function App() {
   // Carregar dados na inicialização e subscrever a eventos em tempo real
   useEffect(() => {
     const bootstrap = async () => {
-      await initGlobalSupabaseConfig();
-      const updated = getSupabaseCredentials();
-      setSupabaseConfig(updated);
-      setInputSupabaseUrl(updated.url);
-      setInputSupabaseKey(updated.key);
-      await checkSupabaseConnection();
+      await initGlobalDbConfig();
+      const updated = getDbCredentials();
+      setDbConfig(updated);
+      setInputDbUrl(updated.url);
+      setInputDbKey(updated.key);
+      await checkDbConnection();
       fetchRides();
     };
     bootstrap();
 
-    const sb = getSupabase();
+    const sb = getDb();
     let channel: any = null;
 
     if (sb) {
@@ -1680,17 +1680,17 @@ export function App() {
       window.removeEventListener('drivehora_substatus_updated', handleSubstatusEvent);
       if (channel && sb) sb.removeChannel(channel);
     };
-  }, [supabaseConnected]);
+  }, [dbConnected]);
 
-  // Salvar credenciais Supabase globalmente para todos os usuários
+  // Salvar credenciais Appwrite globalmente para todos os usuários
   const handleSaveConfig = async () => {
-    await saveSupabaseCredentials(inputSupabaseUrl, inputSupabaseKey);
-    const updated = getSupabaseCredentials();
-    setSupabaseConfig(updated);
+    await saveDbCredentials(inputDbUrl, inputDbKey);
+    const updated = getDbCredentials();
+    setDbConfig(updated);
     setShowConfigModal(false);
-    await checkSupabaseConnection();
+    await checkDbConnection();
     fetchRides();
-    showToast('Credenciais do Supabase configuradas com sucesso!', 'success');
+    showToast('Credenciais do Appwrite configuradas com sucesso!', 'success');
   };
 
   // Logout do Usuário -> Volta imediatamente para a Página de Login
@@ -1952,11 +1952,11 @@ export function App() {
       showToast('Corrida contratada e paga com 100% de saldo em créditos!', 'success');
     }
 
-    // 3. Gravação no Supabase
+    // 3. Gravação no Appwrite
     try {
       await dbCreateRide(newRide);
     } catch (err) {
-      console.warn('Erro ao criar corrida no Supabase:', err);
+      console.warn('Erro ao criar corrida no Appwrite:', err);
     }
 
     await fetchRides();
@@ -2231,7 +2231,7 @@ export function App() {
     // Atualizar contagem real de corridas do motorista no banco de dados
     if (targetRide?.driverId) {
       try {
-        const sb = getSupabase();
+        const sb = getDb();
         if (sb) {
           const { count } = await sb.from('rides').select('*', { count: 'exact', head: true })
             .eq('driver_id', targetRide.driverId)
@@ -2278,7 +2278,7 @@ export function App() {
     showToast('Corrida cancelada com sucesso. O passageiro foi notificado da justificativa e ressarcido.', 'info');
   };
 
-  // Alternar modo online do motorista aguardando validação e gravação no Supabase
+  // Alternar modo online do motorista aguardando validação e gravação no Appwrite
   const handleToggleDriverOnline = async () => {
     if (isTogglingOnline) return;
 
@@ -2744,7 +2744,7 @@ export function App() {
           flexDirection: 'column',
           gap: '10px'
         }}>
-          {/* Linha 1: Logo & Marca na Esquerda + Usuário / Supabase na Direita */}
+          {/* Linha 1: Logo & Marca na Esquerda + Usuário / Appwrite na Direita */}
           <div style={{
             display: 'flex',
             alignItems: 'center',
@@ -2808,7 +2808,7 @@ export function App() {
               </div>
             </div>
 
-            {/* Usuário & Logout & Supabase */}
+            {/* Usuário & Logout & Appwrite */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               {isUserAdmin && (
                 <button
@@ -2820,16 +2820,16 @@ export function App() {
                     gap: '6px',
                     fontSize: '0.75rem',
                     padding: '6px 12px',
-                    background: supabaseConnected ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
-                    color: supabaseConnected ? '#10b981' : '#f59e0b',
-                    border: `1px solid ${supabaseConnected ? 'rgba(16, 185, 129, 0.3)' : 'rgba(245, 158, 11, 0.3)'}`,
+                    background: dbConnected ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
+                    color: dbConnected ? '#10b981' : '#f59e0b',
+                    border: `1px solid ${dbConnected ? 'rgba(16, 185, 129, 0.3)' : 'rgba(245, 158, 11, 0.3)'}`,
                     borderRadius: '20px',
                     cursor: 'pointer',
                     fontWeight: 600
                   }}
                 >
                   <Database size={13} />
-                  <span>{supabaseConnected ? 'Supabase ✅' : 'Supabase'}</span>
+                  <span>{dbConnected ? 'Appwrite ✅' : 'Appwrite'}</span>
                 </button>
               )}
 
@@ -3099,7 +3099,7 @@ export function App() {
         </div>
       </header>
 
-      {/* Supabase Config Modal */}
+      {/* Appwrite Config Modal */}
       {showConfigModal && (
         <div style={{
           position: 'fixed',
@@ -3127,38 +3127,34 @@ export function App() {
               <div style={{ background: 'rgba(16, 185, 129, 0.2)', padding: '8px', borderRadius: '10px', color: '#10b981' }}>
                 <Database size={20} />
               </div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 700 }}>Conectar Banco Supabase</h3>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 700 }}>Conectar Banco Appwrite</h3>
             </div>
 
             <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '20px' }}>
-              Cole as credenciais do seu projeto Supabase abaixo para sincronização em tempo real (Realtime):
+              Informe o endereço e o ID do seu projeto Appwrite abaixo para sincronização em tempo real:
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div className="input-group">
-                <label>URL do Projeto Supabase (Project URL)</label>
+                <label>Endpoint do Appwrite</label>
                 <input
                   type="text"
                   className="custom-input"
-                  value={inputSupabaseUrl}
-                  onChange={(e) => setInputSupabaseUrl(e.target.value)}
-                  placeholder="https://xyzcompany.supabase.co"
+                  value={inputDbUrl}
+                  onChange={(e) => setInputDbUrl(e.target.value)}
+                  placeholder="https://appwrite.agenc-ia.net/v1"
                 />
               </div>
 
               <div className="input-group">
-                <label>Chave Pública Anon (Anon Public Key)</label>
+                <label>ID do Projeto Appwrite</label>
                 <input
-                  type="password"
+                  type="text"
                   className="custom-input"
-                  value={inputSupabaseKey}
-                  onChange={(e) => setInputSupabaseKey(e.target.value)}
-                  placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                  value={inputDbKey}
+                  onChange={(e) => setInputDbKey(e.target.value)}
+                  placeholder="6afc487f000271f31bd1"
                 />
-              </div>
-
-              <div style={{ background: 'rgba(99, 102, 241, 0.1)', padding: '12px', borderRadius: '10px', fontSize: '0.75rem', color: '#cbd5e1' }}>
-                💡 <strong>Dica:</strong> O script de criação das tabelas no PostgreSQL está em <code>supabase/schema.sql</code>!
               </div>
 
               <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
@@ -3498,8 +3494,8 @@ export function App() {
         {activeTab === 'admin' && isUserAdmin && (
           <AdminDashboard
             rides={rides}
-            onOpenSupabaseConfig={() => setShowConfigModal(true)}
-            supabaseConnected={supabaseConnected}
+            onOpenDbConfig={() => setShowConfigModal(true)}
+            dbConnected={dbConnected}
             onReloadRides={fetchRides}
             onLogout={handleLogout}
             theme={theme}
@@ -6416,7 +6412,7 @@ export function App() {
                   }
                   showToast('Cadastro do motorista salvo e sincronizado com sucesso!', 'success');
                 }}
-                onOpenSupabaseConfig={isUserAdmin ? () => setShowConfigModal(true) : undefined}
+                onOpenDbConfig={isUserAdmin ? () => setShowConfigModal(true) : undefined}
               />
             ) : showDriverProfileEdit ? (
               <div>
@@ -6449,7 +6445,7 @@ export function App() {
                     }
                     showToast('Cadastro do motorista atualizado em todo o sistema!', 'success');
                   }}
-                  onOpenSupabaseConfig={isUserAdmin ? () => setShowConfigModal(true) : undefined}
+                  onOpenDbConfig={isUserAdmin ? () => setShowConfigModal(true) : undefined}
                 />
               </div>
             ) : (

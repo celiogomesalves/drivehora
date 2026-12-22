@@ -35,7 +35,7 @@ import {
 } from '../services/dbService';
 import { testLocalPushNotification, requestWebPushTokenDetailed, type PushTestResult } from '../services/firebase';
 import { clearUserDebtByAdmin } from '../services/walletService';
-import { getSupabase } from '../supabase';
+import { getDb } from '../db';
 import { getSystemSettings, saveSystemSettings, fetchSystemSettingsFromDb, type SystemSettings } from '../services/settingsService';
 import { testGatewayConnection, type GatewayHealthResult } from '../services/paymentGatewayService';
 import { useSystemDialog } from './SystemDialog';
@@ -55,8 +55,8 @@ export const getMissingDriverDocs = (d: DriverProfile): string[] => {
 
 interface AdminDashboardProps {
   rides: DbRide[];
-  onOpenSupabaseConfig: () => void;
-  supabaseConnected: boolean;
+  onOpenDbConfig: () => void;
+  dbConnected: boolean;
   onReloadRides?: () => void;
   onLogout?: () => void;
   theme?: 'dark' | 'light';
@@ -64,8 +64,8 @@ interface AdminDashboardProps {
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({ 
   rides, 
-  onOpenSupabaseConfig, 
-  supabaseConnected,
+  onOpenDbConfig, 
+  dbConnected,
   onReloadRides,
   onLogout: _onLogout,
   theme = 'dark'
@@ -243,7 +243,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   const [isRegisteringDevice, setIsRegisteringDevice] = useState(false);
 
-  // Registro Manual Imediato do Aparelho Atual no Supabase com Diagnóstico Completo
+  // Registro Manual Imediato do Aparelho Atual no Appwrite com Diagnóstico Completo
   const handleRegisterCurrentDevice = async () => {
     setIsRegisteringDevice(true);
     try {
@@ -257,9 +257,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           'admin@drivehora.app'
         );
         await loadRecentTokens();
-        showToast('Aparelho registrado com sucesso no Hub de Tokens do Supabase!', 'success');
+        showToast('Aparelho registrado com sucesso no Hub de Tokens do Appwrite!', 'success');
         showAlert(
-          `Excelente! O Token FCM deste aparelho foi gerado e salvo no Supabase com sucesso:\n\n${detailed.token.substring(0, 32)}...\n\nO aparelho agora receberá notificações push mesmo com o aplicativo fechado.`,
+          `Excelente! O Token FCM deste aparelho foi gerado e salvo no Appwrite com sucesso:\n\n${detailed.token.substring(0, 32)}...\n\nO aparelho agora receberá notificações push mesmo com o aplicativo fechado.`,
           'success',
           'Aparelho Registrado com Sucesso'
         );
@@ -378,7 +378,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       setSystemSettings(dbSettings);
     });
 
-    const sb = getSupabase();
+    const sb = getDb();
     let channel: any = null;
     if (sb) {
       channel = sb
@@ -3548,7 +3548,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       Device Tokens Recentes ({recentTokens.length})
                     </h4>
                     <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                      Dispositivos com Push FCM ativo registrados no Supabase
+                      Dispositivos com Push FCM ativo registrados no Appwrite
                     </p>
                   </div>
                 </div>
@@ -4053,7 +4053,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               </div>
             </div>
 
-            {/* CARD 4: TARIFAS, COMISSÕES & SUPABASE */}
+            {/* CARD 4: TARIFAS, COMISSÕES & APPWRITE */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               
               {/* Tarifas */}
@@ -4186,31 +4186,31 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 </div>
               </div>
 
-              {/* Conexão com Supabase */}
+              {/* Conexão com Appwrite */}
               <div className="glass-panel" style={{ padding: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <div style={{
-                    background: supabaseConnected ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                    background: dbConnected ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
                     padding: '8px',
                     borderRadius: '10px',
-                    color: supabaseConnected ? '#10b981' : '#ef4444'
+                    color: dbConnected ? '#10b981' : '#ef4444'
                   }}>
                     <Database size={20} />
                   </div>
                   <div>
-                    <h5 style={{ fontSize: '0.9rem', fontWeight: 700 }}>Conexão com Banco de Dados Supabase</h5>
-                    <p style={{ fontSize: '0.75rem', color: supabaseConnected ? '#10b981' : '#ef4444' }}>
-                      {supabaseConnected ? '● Banco em Nuvem Conectado & Operando' : '○ Banco desconectado (Modo local)'}
+                    <h5 style={{ fontSize: '0.9rem', fontWeight: 700 }}>Conexão com Banco de Dados Appwrite</h5>
+                    <p style={{ fontSize: '0.75rem', color: dbConnected ? '#10b981' : '#ef4444' }}>
+                      {dbConnected ? '● Banco em Nuvem Conectado & Operando' : '○ Banco desconectado (Modo local)'}
                     </p>
                   </div>
                 </div>
 
                 <button
-                  onClick={onOpenSupabaseConfig}
+                  onClick={onOpenDbConfig}
                   className="btn-outline"
                   style={{ fontSize: '0.75rem', padding: '6px 14px' }}
                 >
-                  Gerenciar Chaves Supabase
+                  Gerenciar Chaves Appwrite
                 </button>
               </div>
 

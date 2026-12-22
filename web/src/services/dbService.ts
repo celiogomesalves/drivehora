@@ -1,4 +1,4 @@
-import { getSupabase } from '../supabase';
+import { getDb } from '../db';
 import type { UserProfile, ClientProfile, DriverProfile, DriverPublicProfile, DriverVerificationStatus } from '../types/auth';
 import { isSuperAdminEmail } from '../types/auth';
 import { formatDeviceName } from '../utils/sessionHelper';
@@ -74,16 +74,16 @@ export const generateUserIdFromEmail = (email: string): string => {
   return `usr_${safeStr}_${Math.abs(hash).toString(36)}`;
 };
 
-// 0. Testar status da conexão com o banco Supabase
-export const dbCheckSupabaseStatus = async (): Promise<{ connected: boolean; message?: string }> => {
-  const sb = getSupabase();
+// 0. Testar status da conexão com o banco Appwrite
+export const dbCheckStatus = async (): Promise<{ connected: boolean; message?: string }> => {
+  const sb = getDb();
   if (!sb) {
-    return { connected: false, message: 'Credenciais do Supabase não configuradas no sistema.' };
+    return { connected: false, message: 'Credenciais do Appwrite não configuradas no sistema.' };
   }
   try {
     const res: any = await withTimeout(sb.from('profiles').select('id').limit(1), 6000);
     if (res?.error) {
-      return { connected: false, message: `Erro ao conectar com Supabase: ${res.error.message}` };
+      return { connected: false, message: `Erro ao conectar com Appwrite: ${res.error.message}` };
     }
     return { connected: true };
   } catch (e: any) {
@@ -93,7 +93,7 @@ export const dbCheckSupabaseStatus = async (): Promise<{ connected: boolean; mes
 
 // 0.1 Buscar perfil pelo e-mail com busca case-insensitive
 export const dbFindProfileByEmail = async (email: string): Promise<UserProfile | null> => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const res: any = await withTimeout(
@@ -128,7 +128,7 @@ export const dbSaveProfile = async (profile: UserProfile): Promise<{ success: bo
     localStorage.setItem(`drivehora_profile_${profile.id}`, JSON.stringify(profile));
   } catch (e) {}
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const upsertData: any = {
@@ -178,7 +178,7 @@ export const dbSaveProfile = async (profile: UserProfile): Promise<{ success: bo
 
       return { success: true };
     } catch (e: any) {
-      console.warn('Erro ao salvar profile no Supabase:', e);
+      console.warn('Erro ao salvar profile no Appwrite:', e);
       return { success: false, error: e.message };
     }
   }
@@ -192,7 +192,7 @@ export const dbUpdateUserSession = async (
   deviceName: string
 ): Promise<boolean> => {
   if (!userId || !sessionToken) return false;
-  const sb = getSupabase();
+  const sb = getDb();
   if (!sb) return false;
 
   try {
@@ -207,15 +207,15 @@ export const dbUpdateUserSession = async (
     );
     return true;
   } catch (err) {
-    console.warn('Erro ao atualizar sessão no Supabase:', err);
+    console.warn('Erro ao atualizar sessão no Appwrite:', err);
     return false;
   }
 };
 
-// 1.1b Limpar sessão no Supabase ao realizar Logout
+// 1.1b Limpar sessão no Appwrite ao realizar Logout
 export const dbClearUserSession = async (userId: string): Promise<boolean> => {
   if (!userId) return false;
-  const sb = getSupabase();
+  const sb = getDb();
   if (!sb) return false;
 
   try {
@@ -240,7 +240,7 @@ export const dbCheckUserSession = async (
   localSessionToken: string
 ): Promise<{ valid: boolean; activeDevice?: string }> => {
   if (!userId || !localSessionToken) return { valid: true };
-  const sb = getSupabase();
+  const sb = getDb();
   if (!sb) return { valid: true };
 
   try {
@@ -276,7 +276,7 @@ export const dbForceDisconnectOtherSessions = async (
   role?: string
 ): Promise<boolean> => {
   if (!userId || !newSessionToken) return false;
-  const sb = getSupabase();
+  const sb = getDb();
   if (!sb) return false;
 
   try {
@@ -301,7 +301,7 @@ export const dbForceDisconnectOtherSessions = async (
 
     return true;
   } catch (err) {
-    console.warn('Erro ao forçar desconexão no Supabase:', err);
+    console.warn('Erro ao forçar desconexão no Appwrite:', err);
     return false;
   }
 };
@@ -316,7 +316,7 @@ export const dbSaveClientProfile = async (
     localStorage.setItem(`drivehora_client_${client.userId}`, JSON.stringify(client));
   } catch (e) {}
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (!sb) {
     return { success: true };
   }
@@ -367,7 +367,7 @@ export const dbSaveClientProfile = async (
     }), 8000);
 
     if (cRes?.error) {
-      console.warn('Erro ao salvar client no Supabase:', cRes.error);
+      console.warn('Erro ao salvar client no Appwrite:', cRes.error);
     }
 
     // 3. Se o usuário também for motorista cadastrado, sincronizar cpf e telefone na tabela drivers
@@ -393,14 +393,14 @@ export const dbSaveClientProfile = async (
 
     return { success: true };
   } catch (e: any) {
-    console.warn('Erro ao sincronizar client no Supabase (salvo localmente):', e);
+    console.warn('Erro ao sincronizar client no Appwrite (salvo localmente):', e);
     return { success: true };
   }
 };
 
 // 3. Obter Perfil de Cliente (com busca resiliente por userId e email e junção com profiles)
 export const dbGetClientProfile = async (userId: string, email?: string): Promise<ClientProfile | null> => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       let pQuery = sb.from('profiles').select('*');
@@ -470,9 +470,9 @@ export const dbSaveDriverProfile = async (
     console.warn('Armazenamento local cheio, prosseguindo com gravação no banco.');
   }
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (!sb) {
-    return { success: false, error: 'Banco de dados Supabase desconectado.' };
+    return { success: false, error: 'Banco de dados Appwrite desconectado.' };
   }
 
   try {
@@ -592,19 +592,19 @@ export const dbSaveDriverProfile = async (
     } catch (e) {}
 
     if (res?.error) {
-      console.warn('Erro ao salvar driver no Supabase:', res.error);
-      return { success: false, error: `Erro no Supabase: ${res.error.message}` };
+      console.warn('Erro ao salvar driver no Appwrite:', res.error);
+      return { success: false, error: `Erro no Appwrite: ${res.error.message}` };
     }
     return { success: true };
   } catch (e: any) {
-    console.warn('Erro ao salvar driver no Supabase:', e);
+    console.warn('Erro ao salvar driver no Appwrite:', e);
     return { success: false, error: e.message || 'Falha ao salvar no banco de dados.' };
   }
 };
 
 // 5. Obter Perfil de Motorista
 export const dbGetDriverProfile = async (userId: string, email?: string): Promise<DriverProfile | null> => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       let res: any = await withTimeout(
@@ -719,7 +719,7 @@ const dataVerificationStatus = (status: string): DriverVerificationStatus => {
 
 // 6. Criar Corrida
 export const dbCreateRide = async (ride: DbRide): Promise<{ success: boolean; error?: string }> => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const payload: any = {
@@ -762,12 +762,12 @@ export const dbCreateRide = async (ride: DbRide): Promise<{ success: boolean; er
       });
 
       if (res?.error) {
-        console.warn('Erro ao inserir corrida no Supabase:', res.error);
+        console.warn('Erro ao inserir corrida no Appwrite:', res.error);
         return { success: false, error: res.error.message };
       }
       return { success: true };
     } catch (e: any) {
-      console.warn('Erro ao inserir corrida no Supabase:', e);
+      console.warn('Erro ao inserir corrida no Appwrite:', e);
       return { success: false, error: e.message };
     }
   }
@@ -806,7 +806,7 @@ export const dbGetRidesSubstatusMap = async (): Promise<Record<string, {
     if (raw) map = JSON.parse(raw);
   } catch {}
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const { data, error } = await sb
@@ -853,7 +853,7 @@ export const dbSetRideSubstatus = async (
     localStorage.setItem(SUBSTATUS_STORAGE_KEY, JSON.stringify(map));
     window.dispatchEvent(new CustomEvent('drivehora_substatus_updated', { detail: map }));
 
-    const sb = getSupabase();
+    const sb = getDb();
     if (sb) {
       await sb.from('profiles').upsert({
         id: SUBSTATUS_PROFILE_ID,
@@ -878,7 +878,7 @@ export const dbClearRideSubstatus = async (rideId: string): Promise<void> => {
       localStorage.setItem(SUBSTATUS_STORAGE_KEY, JSON.stringify(map));
       window.dispatchEvent(new CustomEvent('drivehora_substatus_updated', { detail: map }));
 
-      const sb = getSupabase();
+      const sb = getDb();
       if (sb) {
         await sb.from('profiles').upsert({
           id: SUBSTATUS_PROFILE_ID,
@@ -912,7 +912,7 @@ export const dbSendRideChatMessage = async (
     localStorage.setItem(SUBSTATUS_STORAGE_KEY, JSON.stringify(map));
     window.dispatchEvent(new CustomEvent('drivehora_substatus_updated', { detail: map }));
 
-    const sb = getSupabase();
+    const sb = getDb();
     if (sb) {
       await sb.from('profiles').upsert({
         id: SUBSTATUS_PROFILE_ID,
@@ -945,7 +945,7 @@ export const dbExtendRideHours = async (
     localStorage.setItem(SUBSTATUS_STORAGE_KEY, JSON.stringify(map));
     window.dispatchEvent(new CustomEvent('drivehora_substatus_updated', { detail: map }));
 
-    const sb = getSupabase();
+    const sb = getDb();
     if (sb) {
       await sb.from('profiles').upsert({
         id: SUBSTATUS_PROFILE_ID,
@@ -963,7 +963,7 @@ export const dbExtendRideHours = async (
 };
 
 export const dbCreditDriverCancellationFee = async (driverId: string, feeAmount: number, _rideId: string): Promise<void> => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const { data: driverData } = await sb
@@ -995,11 +995,11 @@ export const dbUpdateRide = async (
     await dbClearRideSubstatus(rideId);
   }
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const payload: any = {};
-      // Para o Supabase, se status for to_pickup ou arrived_at_pickup, gravamos 'accepted' para não violar a constraint rides_status_check
+      // Para o Appwrite, se status for to_pickup ou arrived_at_pickup, gravamos 'accepted' para não violar a constraint rides_status_check
       if (updates.status) {
         payload.status = isExtendedSubstatus ? 'accepted' : updates.status;
       }
@@ -1012,13 +1012,13 @@ export const dbUpdateRide = async (
       if (updates.cancellationReason) payload.cancellation_reason = updates.cancellationReason;
 
       let res = await sb.from('rides').update(payload).eq('id', rideId);
-      // Fallback: se a constraint de status no Supabase não aceitar status estendido
+      // Fallback: se a constraint de status no Appwrite não aceitar status estendido
       if (res?.error && res.error.code === '23514' && isExtendedSubstatus) {
         payload.status = 'accepted';
         await sb.from('rides').update(payload).eq('id', rideId);
       }
     } catch (e) {
-      console.warn('Erro ao atualizar corrida no Supabase:', e);
+      console.warn('Erro ao atualizar corrida no Appwrite:', e);
     }
   }
 
@@ -1049,7 +1049,7 @@ export const dbCancelRide = async (
     await dbSetRideSubstatus(rideId, 'cancelled', { cancellationReason: reason, cancelledBy });
   }
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const updatePayload: any = { status: 'cancelled' };
@@ -1062,7 +1062,7 @@ export const dbCancelRide = async (
         await sb.from('rides').update(updatePayload).eq('id', rideId);
       }
     } catch (e) {
-      console.warn('Erro ao cancelar corrida no Supabase:', e);
+      console.warn('Erro ao cancelar corrida no Appwrite:', e);
     }
   }
 
@@ -1077,12 +1077,12 @@ export const dbCancelRide = async (
 
 // 7.1.1 Confirmar leitura de cancelamento pelo Motorista no Banco
 export const dbAcknowledgeRide = async (rideId: string): Promise<void> => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       await sb.from('rides').update({ driver_acknowledged_at: new Date().toISOString() }).eq('id', rideId);
     } catch (e) {
-      console.warn('Erro ao atualizar driver_acknowledged_at no Supabase:', e);
+      console.warn('Erro ao atualizar driver_acknowledged_at no Appwrite:', e);
     }
   }
 
@@ -1114,8 +1114,8 @@ export const dbSubmitRating = async (rating: DbRating): Promise<{ success: boole
     localStorage.setItem(RATINGS_STORAGE_KEY, JSON.stringify([rating, ...list.filter(r => r.id !== rating.id)]));
   } catch (e) {}
 
-  // 2. Gravação no Supabase
-  const sb = getSupabase();
+  // 2. Gravação no Appwrite
+  const sb = getDb();
   if (sb) {
     try {
       const res = await sb.from('ratings').insert([{
@@ -1128,7 +1128,7 @@ export const dbSubmitRating = async (rating: DbRating): Promise<{ success: boole
       }]);
 
       if (res?.error) {
-        console.warn('Aviso ao inserir rating no Supabase:', res.error);
+        console.warn('Aviso ao inserir rating no Appwrite:', res.error);
       }
 
       // Recalcula média se o usuário avaliado for motorista
@@ -1152,7 +1152,7 @@ export const dbSubmitRating = async (rating: DbRating): Promise<{ success: boole
 };
 
 export const dbGetRatings = async (): Promise<DbRating[]> => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const [ratingsRes, profilesRes] = await Promise.all([
@@ -1177,7 +1177,7 @@ export const dbGetRatings = async (): Promise<DbRating[]> => {
         }));
       }
     } catch (e) {
-      console.warn('Erro ao buscar ratings no Supabase:', e);
+      console.warn('Erro ao buscar ratings no Appwrite:', e);
     }
   }
 
@@ -1191,17 +1191,17 @@ export const dbGetRatings = async (): Promise<DbRating[]> => {
 
 // 7.2 Excluir Definitivamente Corrida pelo Passageiro / Admin
 export const dbDeleteRide = async (rideId: string): Promise<{ success: boolean; error?: string }> => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const res: any = await sb.from('rides').delete().eq('id', rideId);
       if (res?.error) {
-        console.warn('Erro ao excluir corrida no Supabase:', res.error);
+        console.warn('Erro ao excluir corrida no Appwrite:', res.error);
         return { success: false, error: res.error.message };
       }
       return { success: true };
     } catch (e: any) {
-      console.warn('Erro ao excluir corrida no Supabase:', e);
+      console.warn('Erro ao excluir corrida no Appwrite:', e);
       return { success: false, error: e.message };
     }
   }
@@ -1214,7 +1214,7 @@ export const dbDeleteRide = async (rideId: string): Promise<{ success: boolean; 
 
 // 8. Buscar todos os motoristas cadastrados (unindo profiles, drivers e clients)
 export const dbGetAllDrivers = async (): Promise<DriverProfile[]> => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const [driversRes, profilesRes, clientsRes] = await Promise.all([
@@ -1249,7 +1249,7 @@ export const dbGetAllDrivers = async (): Promise<DriverProfile[]> => {
           }
         });
       } catch (errStats) {
-        console.warn('Aviso ao consultar estatísticas de rides/ratings no Supabase:', errStats);
+        console.warn('Aviso ao consultar estatísticas de rides/ratings no Appwrite:', errStats);
       }
 
       // Sincronizar com cache local de corridas e avaliações para testes offline
@@ -1365,7 +1365,7 @@ export const dbGetAllDrivers = async (): Promise<DriverProfile[]> => {
 
       return list;
     } catch (e) {
-      console.warn('Erro ao buscar motoristas no Supabase:', e);
+      console.warn('Erro ao buscar motoristas no Appwrite:', e);
     }
   }
   return [];
@@ -1373,7 +1373,7 @@ export const dbGetAllDrivers = async (): Promise<DriverProfile[]> => {
 
 // 9. Buscar todos os clientes cadastrados (unindo profiles e clients para o Admin Dashboard)
 export const dbGetAllClients = async (): Promise<ClientProfile[]> => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const [profilesRes, clientsRes, driversRes] = await Promise.all([
@@ -1477,7 +1477,7 @@ export const dbGetAllClients = async (): Promise<ClientProfile[]> => {
 
       return list;
     } catch (e) {
-      console.warn('Erro ao buscar clientes no Supabase:', e);
+      console.warn('Erro ao buscar clientes no Appwrite:', e);
     }
   }
   return [];
@@ -1487,7 +1487,7 @@ export const dbGetAllClients = async (): Promise<ClientProfile[]> => {
 export const dbAdminUpdateDriverProfile = async (
   driver: Partial<DriverProfile> & { id: string; userId: string }
 ): Promise<{ success: boolean; error?: string }> => {
-  const sb = getSupabase();
+  const sb = getDb();
   const resolvedName = driver.fullName || driver.driverName;
 
   try {
@@ -1553,7 +1553,7 @@ export const dbAdminUpdateDriverProfile = async (
 export const dbAdminUpdateClientProfile = async (
   client: Partial<ClientProfile> & { id: string; userId: string }
 ): Promise<{ success: boolean; error?: string }> => {
-  const sb = getSupabase();
+  const sb = getDb();
   try {
     if (sb) {
       if (client.fullName || client.phone) {
@@ -1610,7 +1610,7 @@ export const dbAdminUpdateDriverStatus = async (
   driverId: string, 
   status: DriverVerificationStatus
 ): Promise<{ success: boolean; error?: string }> => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const res: any = await sb
@@ -1618,7 +1618,7 @@ export const dbAdminUpdateDriverStatus = async (
         .update({ verification_status: status })
         .or(`id.eq.${driverId},user_id.eq.${driverId}`);
       if (res?.error) {
-        console.warn('Erro ao atualizar status do motorista no Supabase:', res.error);
+        console.warn('Erro ao atualizar status do motorista no Appwrite:', res.error);
         return { success: false, error: res.error.message };
       }
     } catch (e: any) {
@@ -1652,7 +1652,7 @@ export const dbAdminDeleteDriver = async (
   driverId: string,
   userId?: string
 ): Promise<{ success: boolean; error?: string }> => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       // 1. Excluir da tabela drivers
@@ -1664,7 +1664,7 @@ export const dbAdminDeleteDriver = async (
       }
       const res: any = await query;
       if (res?.error) {
-        console.warn('Erro ao excluir motorista do Supabase:', res.error);
+        console.warn('Erro ao excluir motorista do Appwrite:', res.error);
         return { success: false, error: res.error.message };
       }
     } catch (e: any) {
@@ -1708,7 +1708,7 @@ export const dbAdminDeleteClient = async (
   mode: 'partial' | 'definitive'
 ): Promise<{ success: boolean; error?: string; deletedRidesCount?: number }> => {
   const targetUserId = userId || (clientId.startsWith('client_') ? clientId.replace('client_', '') : clientId);
-  const sb = getSupabase();
+  const sb = getDb();
 
   if (mode === 'partial') {
     // Modo Parcial: Oculta da listagem de passageiros, mas preserva 100% das corridas e financeiro
@@ -1723,7 +1723,7 @@ export const dbAdminDeleteClient = async (
           sb.from('profiles').update({ is_hidden: true }).eq('id', targetUserId)
         ]);
       } catch (e) {
-        console.warn('Aviso ao registrar ocultação no Supabase (prosseguindo com registro local):', e);
+        console.warn('Aviso ao registrar ocultação no Appwrite (prosseguindo com registro local):', e);
       }
     }
 
@@ -1741,7 +1741,7 @@ export const dbAdminDeleteClient = async (
         .delete()
         .or(`client_id.eq.${targetUserId},client_id.eq.${clientId}`);
       if (ridesRes?.error) {
-        console.warn('Aviso ao expurgar corridas do Supabase:', ridesRes.error);
+        console.warn('Aviso ao expurgar corridas do Appwrite:', ridesRes.error);
       }
 
       // 2. Excluir da tabela clients
@@ -1750,7 +1750,7 @@ export const dbAdminDeleteClient = async (
         .delete()
         .or(`user_id.eq.${targetUserId},id.eq.${clientId}`);
       if (clientRes?.error) {
-        console.warn('Aviso ao excluir de clients no Supabase:', clientRes.error);
+        console.warn('Aviso ao excluir de clients no Appwrite:', clientRes.error);
       }
 
       // 3. Excluir da tabela profiles
@@ -1759,7 +1759,7 @@ export const dbAdminDeleteClient = async (
         .delete()
         .eq('id', targetUserId);
       if (profileRes?.error) {
-        console.warn('Aviso ao excluir de profiles no Supabase:', profileRes.error);
+        console.warn('Aviso ao excluir de profiles no Appwrite:', profileRes.error);
       }
 
       // 4. Excluir relatórios / chamados criados por este passageiro se existirem
@@ -1767,7 +1767,7 @@ export const dbAdminDeleteClient = async (
         await sb.from('issue_reports').delete().or(`reporter_id.eq.${targetUserId},reporter_id.eq.${clientId}`);
       } catch (e) {}
     } catch (e: any) {
-      console.warn('Erro durante purga definitiva no Supabase:', e);
+      console.warn('Erro durante purga definitiva no Appwrite:', e);
     }
   }
 
@@ -1813,7 +1813,7 @@ export const dbAdminRestoreClient = async (
   const currentHidden = dbGetHiddenClientIds().filter(id => id !== targetUserId && id !== clientId);
   dbSetHiddenClientIds(currentHidden);
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       await Promise.allSettled([
@@ -1821,14 +1821,14 @@ export const dbAdminRestoreClient = async (
         sb.from('profiles').update({ is_hidden: false }).eq('id', targetUserId)
       ]);
     } catch (e) {
-      console.warn('Aviso ao reativar passageiro no Supabase:', e);
+      console.warn('Aviso ao reativar passageiro no Appwrite:', e);
     }
   }
 
   return { success: true };
 };
 
-// 11. Atualizar Status Online/Offline do Motorista no Banco Supabase
+// 11. Atualizar Status Online/Offline do Motorista no Banco Appwrite
 export const dbUpdateDriverOnlineStatus = async (
   userId: string,
   isOnline: boolean
@@ -1844,7 +1844,7 @@ export const dbUpdateDriverOnlineStatus = async (
     }
   } catch (e) {}
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const res: any = await withTimeout(
@@ -1852,7 +1852,7 @@ export const dbUpdateDriverOnlineStatus = async (
         8000
       );
       if (res?.error) {
-        console.warn('Erro ao atualizar status online no Supabase:', res.error);
+        console.warn('Erro ao atualizar status online no Appwrite:', res.error);
         return { success: false, error: res.error.message };
       }
       return { success: true };
@@ -1881,7 +1881,7 @@ export const dbUpdateDriverPaymentPrefs = async (
     localStorage.setItem(`drivehora_driver_payprefs_${userId}`, JSON.stringify(prefs));
   } catch (e) {}
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       await sb.from('drivers').update({
@@ -1890,7 +1890,7 @@ export const dbUpdateDriverPaymentPrefs = async (
         pix_key: prefs.pixKey
       }).eq('user_id', userId);
     } catch (e) {
-      // Falha silenciosa caso as colunas ainda não existam no Supabase
+      // Falha silenciosa caso as colunas ainda não existam no Appwrite
     }
   }
   return { success: true };
@@ -1916,7 +1916,7 @@ export const dbUpdateDriverLocation = async (
     }));
   } catch {}
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       await sb.from('drivers').update({
@@ -1932,9 +1932,9 @@ export const dbUpdateDriverLocation = async (
   return { success: true };
 };
 
-// 13. Assinar Atualizações em Tempo Real de Motoristas (Realtime Supabase)
+// 13. Assinar Atualizações em Tempo Real de Motoristas (Realtime Appwrite)
 export const dbSubscribeToDrivers = (onUpdate: () => void) => {
-  const sb = getSupabase();
+  const sb = getDb();
   if (!sb) return () => {};
 
   try {
@@ -1960,7 +1960,7 @@ export const dbSubscribeToDrivers = (onUpdate: () => void) => {
 // 14. Buscar Lista de IDs de Motoristas Favoritos do Cliente
 export const dbGetFavoriteDriverIds = async (clientId: string): Promise<string[]> => {
   if (!clientId) return [];
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const res: any = await sb
@@ -1971,7 +1971,7 @@ export const dbGetFavoriteDriverIds = async (clientId: string): Promise<string[]
         return res.data.map((item: any) => item.driver_id);
       }
     } catch (e) {
-      console.warn('Erro ao buscar favoritos no Supabase:', e);
+      console.warn('Erro ao buscar favoritos no Appwrite:', e);
     }
   }
 
@@ -2005,7 +2005,7 @@ export const dbToggleFavoriteDriver = async (
     localStorage.setItem(`drivehora_favs_${clientId}`, JSON.stringify(nextFavs));
   } catch (e) {}
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       if (exists) {
@@ -2024,7 +2024,7 @@ export const dbToggleFavoriteDriver = async (
           }]);
       }
     } catch (e) {
-      console.warn('Erro ao sincronizar favorito no Supabase:', e);
+      console.warn('Erro ao sincronizar favorito no Appwrite:', e);
     }
   }
 
@@ -2137,7 +2137,7 @@ export const dbSaveUserDeviceToken = async (
 ): Promise<boolean> => {
   if (!userId || !token) return false;
   try {
-    const sb = getSupabase();
+    const sb = getDb();
     if (!sb) return false;
 
     const deviceInfo = typeof navigator !== 'undefined'
@@ -2201,7 +2201,7 @@ export const dbSaveUserDeviceToken = async (
     console.log(`[FCM] Device token registrado com sucesso para o usuário ${userId}`);
     return true;
   } catch (err) {
-    console.warn('Erro ao salvar device token no Supabase:', err);
+    console.warn('Erro ao salvar device token no Appwrite:', err);
     return false;
   }
 };
@@ -2209,7 +2209,7 @@ export const dbSaveUserDeviceToken = async (
 // 18.1 Buscar Device Tokens Recentes Cadastrados
 export const dbGetRecentDeviceTokens = async (): Promise<DeviceTokenRecord[]> => {
   try {
-    const sb = getSupabase();
+    const sb = getDb();
     if (!sb) return [];
 
     // Lê do Hub Global
@@ -2285,9 +2285,9 @@ export const dbSendManualNotification = async (payload: ManualNotificationPayloa
   message: string;
 }> => {
   try {
-    const sb = getSupabase();
+    const sb = getDb();
     if (!sb) {
-      return { success: false, sentCount: 0, message: 'Banco Supabase não conectado.' };
+      return { success: false, sentCount: 0, message: 'Banco Appwrite não conectado.' };
     }
 
     const allTokens = await dbGetRecentDeviceTokens();
@@ -2305,7 +2305,7 @@ export const dbSendManualNotification = async (payload: ManualNotificationPayloa
       targetTokens = allTokens.filter(t => t.userId === payload.target);
     }
 
-    // 1. Broadcast em tempo real via Supabase Realtime para todos os navegadores/apps abertos
+    // 1. Broadcast em tempo real via Appwrite Realtime para todos os navegadores/apps abertos
     const channel = sb.channel('drivehora_manual_notifications');
     await channel.send({
       type: 'broadcast',
@@ -2405,7 +2405,7 @@ export const dbGetRideReports = async (): Promise<RideReport[]> => {
     if (raw) localReports = JSON.parse(raw);
   } catch {}
 
-  const sb = getSupabase();
+  const sb = getDb();
   if (sb) {
     try {
       const { data, error } = await sb
@@ -2425,7 +2425,7 @@ export const dbGetRideReports = async (): Promise<RideReport[]> => {
         return merged;
       }
     } catch (e) {
-      console.warn('Erro ao buscar ocorrências no Supabase:', e);
+      console.warn('Erro ao buscar ocorrências no Appwrite:', e);
     }
   }
   return localReports;
@@ -2443,7 +2443,7 @@ export const dbCreateRideReport = async (report: RideReport): Promise<{ success:
       }
     } catch {}
 
-    const sb = getSupabase();
+    const sb = getDb();
     if (sb) {
       try {
         await sb.from('profiles').upsert({
@@ -2491,7 +2491,7 @@ export const dbUpdateRideReportStatus = async (
       }
     } catch {}
 
-    const sb = getSupabase();
+    const sb = getDb();
     if (sb) {
       await sb.from('profiles').upsert({
         id: DB_REPORTS_PROFILE_ID,
