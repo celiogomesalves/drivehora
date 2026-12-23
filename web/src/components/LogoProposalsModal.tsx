@@ -535,7 +535,7 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
                       width: '46px',
                       height: '46px',
                       borderRadius: '50%',
-                      background: 'rgba(34,80,107, 0.12)',
+                      background: 'rgba(30,58,95, 0.12)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',

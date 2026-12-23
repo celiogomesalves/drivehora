@@ -364,7 +364,7 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
                             fontSize: '0.75rem',
                             fontWeight: 700,
                             color: '#046C4E',
-                            background: 'rgba(62,142,90, 0.12)',
+                            background: 'rgba(6,162,115, 0.12)',
                             padding: '6px 12px',
                             borderRadius: '4px',
                             border: '1px solid rgba(62,142,90, 0.3)'
@@ -388,7 +388,7 @@ export const SoundAuditionModal: React.FC<SoundAuditionModalProps> = ({
                             fontSize: '0.75rem',
                             fontWeight: 700,
                             color: '#b45309',
-                            background: 'rgba(185,134,0, 0.12)',
+                            background: 'rgba(217,119,6, 0.12)',
                             padding: '6px 12px',
                             borderRadius: '4px',
                             border: '1px solid rgba(185,134,0, 0.35)',

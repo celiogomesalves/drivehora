@@ -221,7 +221,7 @@ export function DriverCancelModal({
                 padding: '8px 12px',
                 borderRadius: '4px',
                 background: 'rgba(179,38,30, 0.2)',
-                color: '#fca5a5',
+                color: '#8E1B14',
                 fontSize: '0.78rem'
               }}
             >

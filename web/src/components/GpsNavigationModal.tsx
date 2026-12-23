@@ -169,8 +169,8 @@ export const GpsNavigationModal: React.FC<GpsNavigationModalProps> = ({
                   <span style={{
                     fontSize: '0.68rem',
                     fontWeight: 800,
-                    background: 'rgba(34,80,107, 0.25)',
-                    color: '#8FA3C0',
+                    background: 'rgba(30,58,95, 0.25)',
+                    color: '#1E3A5F',
                     padding: '2px 8px',
                     borderRadius: '4px'
                   }}>

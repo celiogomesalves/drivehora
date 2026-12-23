@@ -223,7 +223,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-              <div style={{ background: 'var(--verde-cl)', padding: '8px', borderRadius: '6px', color: 'var(--verde)' }}>
+              <div style={{ background: 'var(--verde-cl)', padding: '8px', borderRadius: '6px', color: 'var(--verde-esc)' }}>
                 <Clock size={18} />
               </div>
               <div>
@@ -233,7 +233,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-              <div style={{ background: 'var(--verde-cl)', padding: '8px', borderRadius: '6px', color: 'var(--verde)' }}>
+              <div style={{ background: 'var(--verde-cl)', padding: '8px', borderRadius: '6px', color: 'var(--verde-esc)' }}>
                 <DollarSign size={18} />
               </div>
               <div>
@@ -243,7 +243,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-              <div style={{ background: 'var(--verde-cl)', padding: '8px', borderRadius: '6px', color: 'var(--verde)' }}>
+              <div style={{ background: 'var(--verde-cl)', padding: '8px', borderRadius: '6px', color: 'var(--verde-esc)' }}>
                 <ShieldCheck size={18} />
               </div>
               <div>
@@ -305,7 +305,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                 cursor: 'pointer',
                 fontWeight: 700,
                 fontSize: '0.9rem',
-                background: selectedRole === 'driver' ? '#0B1628' : 'transparent',
+                background: selectedRole === 'driver' ? 'var(--verde)' : 'transparent',
                 color: selectedRole === 'driver' ? '#fff' : 'var(--text-secondary)',
                 transition: 'all 0.2s'
               }}
@@ -540,7 +540,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               width: '64px',
               height: '64px',
               borderRadius: '6px',
-              background: 'rgba(185,134,0, 0.15)',
+              background: 'rgba(217,119,6, 0.15)',
               border: '1px solid rgba(185,134,0, 0.3)',
               color: '#058560',
               display: 'flex',

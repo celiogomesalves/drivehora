@@ -183,7 +183,7 @@ export const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
           <div style={{
             background: 'rgba(179,38,30, 0.15)',
             border: '1px solid rgba(179,38,30, 0.4)',
-            color: '#fca5a5',
+            color: '#8E1B14',
             padding: '14px 16px',
             borderRadius: '6px',
             fontSize: '0.85rem',

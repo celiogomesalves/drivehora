@@ -185,7 +185,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
         {isUserAdmin && (
           <span style={{
             fontSize: '0.7rem',
-            background: 'rgba(185,134,0, 0.15)',
+            background: 'rgba(217,119,6, 0.15)',
             border: '1px solid rgba(185,134,0, 0.35)',
             color: '#058560',
             padding: '2px 8px',
@@ -291,7 +291,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
       {/* Banner de Cadastro Homologado (Nome e CPF Protegidos, Endereço Editável) */}
       {isIdentityLocked && (
         <div style={{
-          background: 'rgba(62,142,90, 0.12)',
+          background: 'rgba(6,162,115, 0.12)',
           border: '1px solid rgba(62,142,90, 0.35)',
           borderRadius: '6px',
           padding: '12px 14px',
@@ -305,7 +305,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <div style={{
               width: '32px', height: '32px', borderRadius: '50%',
-              background: 'rgba(62,142,90, 0.2)',
+              background: 'rgba(6,162,115, 0.2)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
             }}>
               <Lock size={16} color="#058560" />
@@ -325,7 +325,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
             style={{
               display: 'inline-flex', alignItems: 'center', gap: '6px',
               padding: '6px 12px', borderRadius: '4px',
-              background: 'rgba(62,142,90, 0.2)',
+              background: 'rgba(6,162,115, 0.2)',
               border: '1px solid rgba(62,142,90, 0.4)',
               color: '#058560', fontWeight: 700, fontSize: '0.78rem',
               cursor: 'pointer', flexShrink: 0,
@@ -344,7 +344,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
           borderRadius: '4px',
           background: 'rgba(179,38,30, 0.12)',
           border: '1px solid rgba(179,38,30, 0.35)',
-          color: '#fca5a5',
+          color: '#8E1B14',
           fontSize: '0.8rem',
           display: 'flex',
           alignItems: 'center',
@@ -360,9 +360,9 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
         <div style={{
           padding: '10px 14px',
           borderRadius: '4px',
-          background: 'rgba(62,142,90, 0.15)',
+          background: 'rgba(6,162,115, 0.15)',
           border: '1px solid rgba(62,142,90, 0.4)',
-          color: '#B7E6D6',
+          color: '#046C4E',
           fontSize: '0.82rem',
           display: 'flex',
           alignItems: 'center',
@@ -727,7 +727,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
 
             {changeRequestSent ? (
               <div style={{
-                background: 'rgba(62,142,90, 0.12)',
+                background: 'rgba(6,162,115, 0.12)',
                 border: '1px solid rgba(62,142,90, 0.3)',
                 borderRadius: '6px',
                 padding: '18px',

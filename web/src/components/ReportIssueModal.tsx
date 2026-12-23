@@ -256,10 +256,10 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
               marginTop: '16px',
               padding: '10px 16px',
               borderRadius: '4px',
-              background: 'rgba(62,142,90, 0.1)',
+              background: 'rgba(6,162,115, 0.1)',
               border: '1px solid rgba(62,142,90, 0.3)',
               fontSize: '0.78rem',
-              color: '#B7E6D6'
+              color: '#046C4E'
             }}>
               Protocolo registrado no Painel de Moderação.
             </div>
@@ -346,7 +346,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
               background: 'rgba(179,38,30, 0.08)',
               border: '1px solid rgba(179,38,30, 0.25)',
               fontSize: '0.74rem',
-              color: '#fca5a5',
+              color: '#8E1B14',
               lineHeight: 1.4
             }}>
               <IcShieldCheck size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> <strong>Atenção:</strong> Seu relato será encaminhado com prioridade para a central de moderação. O administrador analisará os dados da corrida e tomará as medidas cabíveis.

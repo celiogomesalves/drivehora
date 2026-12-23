@@ -176,15 +176,13 @@ class AppwriteAdapter {
   }
 
   channel(_name: string) {
-    return {
-      on: (_event: any, _config: any, _callback: any) => ({
-        on: (_e2: any, _c2: any, _cb2: any) => ({
-          subscribe: () => ({})
-        }),
-        subscribe: () => ({})
-      }),
-      subscribe: () => ({})
+    // Tempo real não está ativo neste adaptador: devolve um objeto encadeável (on/subscribe/unsubscribe)
+    const chain: any = {
+      on: (..._args: any[]) => chain,
+      subscribe: (..._args: any[]) => chain,
+      unsubscribe: () => Promise.resolve('ok')
     };
+    return chain;
   }
 
   removeChannel(_channel: any) {}

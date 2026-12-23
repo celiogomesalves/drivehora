@@ -340,7 +340,7 @@ export const ActiveRidePanel: React.FC<ActiveRidePanelProps> = ({
             {/* Aviso de Término Próximo ou Excedido */}
             {isExpiringSoon && (
               <div style={{
-                background: 'rgba(185,134,0, 0.15)',
+                background: 'rgba(217,119,6, 0.15)',
                 border: '1px solid rgba(185,134,0, 0.4)',
                 borderRadius: '4px',
                 padding: '8px 12px',
@@ -701,7 +701,7 @@ export const ActiveRidePanel: React.FC<ActiveRidePanelProps> = ({
                   width: '16px',
                   height: '16px',
                   borderRadius: '50%',
-                  background: 'rgba(185,134,0, 0.2)',
+                  background: 'rgba(217,119,6, 0.2)',
                   border: '1.5px solid #058560',
                   color: '#058560',
                   fontSize: '0.62rem',

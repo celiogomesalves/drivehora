@@ -75,7 +75,7 @@ export function FavoriteDriversList({
                 Motoristas Favoritos
               </h2>
               {favorites.length > 0 && (
-                <span style={{ fontSize: '0.7rem', background: 'rgba(179,38,30, 0.2)', color: '#f87171', padding: '1px 6px', borderRadius: '4px', fontWeight: 800 }}>
+                <span style={{ fontSize: '0.7rem', background: 'rgba(179,38,30, 0.2)', color: '#8E1B14', padding: '1px 6px', borderRadius: '4px', fontWeight: 800 }}>
                   {favorites.length}
                 </span>
               )}

@@ -2650,7 +2650,7 @@ export function App() {
                 borderRadius: '6px',
                 padding: '12px 14px',
                 fontSize: '0.82rem',
-                color: '#fca5a5',
+                color: '#8E1B14',
                 marginBottom: '24px',
                 lineHeight: 1.4
               }}>
@@ -2782,7 +2782,7 @@ export function App() {
                       textTransform: 'uppercase',
                       fontWeight: 800,
                       letterSpacing: '0.05em',
-                      background: 'rgba(185,134,0, 0.2)',
+                      background: 'rgba(217,119,6, 0.2)',
                       color: '#058560',
                       padding: '2px 6px',
                       borderRadius: '4px',
@@ -3124,7 +3124,7 @@ export function App() {
             </button>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-              <div style={{ background: 'rgba(62,142,90, 0.2)', padding: '8px', borderRadius: '4px', color: '#058560' }}>
+              <div style={{ background: 'rgba(6,162,115, 0.2)', padding: '8px', borderRadius: '4px', color: '#058560' }}>
                 <Database size={20} />
               </div>
               <h3 style={{ fontSize: '1.2rem', fontWeight: 700 }}>Conectar banco de dados</h3>
@@ -3277,9 +3277,9 @@ export function App() {
                     gap: '6px',
                     padding: '6px 12px',
                     borderRadius: '6px',
-                    background: 'rgba(34,80,107, 0.25)',
+                    background: 'rgba(30,58,95, 0.25)',
                     border: '1.5px solid #1E3A5F',
-                    color: '#C3D0E3',
+                    color: '#1E3A5F',
                     fontWeight: 800,
                     fontSize: '0.85rem'
                   }}>
@@ -3330,7 +3330,7 @@ export function App() {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '10px',
-                color: '#fef08a',
+                color: '#8E1B14',
                 fontSize: '0.84rem',
                 fontWeight: 800,
                 boxShadow: '0 0 15px rgba(185,134,0, 0.3)'
@@ -3377,18 +3377,18 @@ export function App() {
                 <div style={{
                   padding: '8px 12px',
                   borderRadius: '4px',
-                  background: 'rgba(34,80,107, 0.12)',
+                  background: 'rgba(30,58,95, 0.12)',
                   border: '1px solid rgba(34,80,107, 0.3)',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
                   fontSize: '0.75rem',
-                  color: '#C3D0E3'
+                  color: '#1E3A5F'
                 }}>
                   <span><IcSparkles size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> <strong>Comodidades Requeridas:</strong></span>
                   <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                     {safeAmenitiesArray(incomingRide.requiredAmenities).map(am => (
-                      <span key={am} style={{ background: 'rgba(34,80,107, 0.25)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
+                      <span key={am} style={{ background: 'rgba(30,58,95, 0.25)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
                         {am === 'acessibilidade_pcd' ? 'Adaptado PCD' : am === 'ar_condicionado' ? 'Ar-Condicionado' : am === 'pet_friendly' ? 'Pet Friendly' : am}
                       </span>
                     ))}
@@ -3426,7 +3426,7 @@ export function App() {
 
             {/* Demonstrativo Financeiro Completo com Taxa Abatida */}
             <div style={{
-              background: 'rgba(62,142,90, 0.15)',
+              background: 'rgba(6,162,115, 0.15)',
               border: '1px solid rgba(62,142,90, 0.4)',
               borderRadius: '6px',
               padding: '16px',
@@ -3707,7 +3707,7 @@ export function App() {
                           width: '36px',
                           height: '36px',
                           borderRadius: '4px',
-                          background: 'rgba(185,134,0, 0.18)',
+                          background: 'rgba(217,119,6, 0.18)',
                           color: '#058560',
                           display: 'flex',
                           alignItems: 'center',
@@ -3768,7 +3768,7 @@ export function App() {
                           width: '68px',
                           height: '68px',
                           borderRadius: '50%',
-                          background: 'rgba(185,134,0, 0.12)',
+                          background: 'rgba(217,119,6, 0.12)',
                           color: '#058560',
                           display: 'flex',
                           alignItems: 'center',
@@ -3923,7 +3923,7 @@ export function App() {
                                   {/* Seção do Motorista Parceiro */}
                                   {isAssigned ? (
                                     <div style={{
-                                      background: 'rgba(62,142,90, 0.12)',
+                                      background: 'rgba(6,162,115, 0.12)',
                                       border: '1px solid rgba(62,142,90, 0.3)',
                                       borderRadius: '6px',
                                       padding: '14px 16px',
@@ -3938,7 +3938,7 @@ export function App() {
                                           width: '44px',
                                           height: '44px',
                                           borderRadius: '50%',
-                                          background: 'rgba(62,142,90, 0.25)',
+                                          background: 'rgba(6,162,115, 0.25)',
                                           color: '#058560',
                                           display: 'flex',
                                           alignItems: 'center',
@@ -3959,19 +3959,19 @@ export function App() {
                                       </div>
 
                                       {assignedDriver?.phone && (
-                                        <div style={{ fontSize: '0.8rem', color: '#E3F5EE', background: 'rgba(62,142,90, 0.15)', padding: '6px 12px', borderRadius: '4px' }}>
+                                        <div style={{ fontSize: '0.8rem', color: '#046C4E', background: 'rgba(6,162,115, 0.15)', padding: '6px 12px', borderRadius: '4px' }}>
                                           Contato: {assignedDriver.phone}
                                         </div>
                                       )}
                                     </div>
                                   ) : (
                                     <div style={{
-                                      background: 'rgba(185,134,0, 0.08)',
+                                      background: 'rgba(217,119,6, 0.08)',
                                       border: '1px solid rgba(185,134,0, 0.25)',
                                       borderRadius: '6px',
                                       padding: '12px 16px',
                                       fontSize: '0.83rem',
-                                      color: '#E3F5EE',
+                                      color: '#7A4A00',
                                       display: 'flex',
                                       alignItems: 'center',
                                       gap: '10px'
@@ -4061,7 +4061,7 @@ export function App() {
                       <div className="glass-panel" style={{
                         padding: '14px 20px',
                         border: '1px solid rgba(185,134,0, 0.4)',
-                        background: 'rgba(185,134,0, 0.12)',
+                        background: 'rgba(217,119,6, 0.12)',
                         borderRadius: '6px',
                         display: 'flex',
                         alignItems: 'center',
@@ -4074,7 +4074,7 @@ export function App() {
                             width: '40px',
                             height: '40px',
                             borderRadius: '4px',
-                            background: 'rgba(185,134,0, 0.2)',
+                            background: 'rgba(217,119,6, 0.2)',
                             color: '#058560',
                             display: 'flex',
                             alignItems: 'center',
@@ -4394,7 +4394,7 @@ export function App() {
                             onClick={handleGetGpsLocation}
                             disabled={isLocatingGPS}
                             style={{
-                              background: 'rgba(62,142,90, 0.15)',
+                              background: 'rgba(6,162,115, 0.15)',
                               border: '1px solid rgba(62,142,90, 0.35)',
                               borderRadius: '4px',
                               padding: '4px 8px',
@@ -4465,7 +4465,7 @@ export function App() {
 
                     {/* Paradas Intermediárias Adicionadas */}
                     {stops.map((stopVal, sIdx) => (
-                      <div key={sIdx} className="input-group" style={{ position: 'relative', background: 'rgba(185,134,0, 0.05)', padding: '10px 12px', borderRadius: '6px', border: '1px dashed rgba(185,134,0, 0.35)' }}>
+                      <div key={sIdx} className="input-group" style={{ position: 'relative', background: 'rgba(217,119,6, 0.05)', padding: '10px 12px', borderRadius: '6px', border: '1px dashed rgba(185,134,0, 0.35)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                           <label style={{ margin: 0, fontSize: '0.82rem', fontWeight: 700, color: '#058560', display: 'flex', alignItems: 'center', gap: '6px' }}>
                             <span>Parada {sIdx + 1}</span>
@@ -4481,7 +4481,7 @@ export function App() {
                             style={{
                               background: 'rgba(179,38,30, 0.12)',
                               border: '1px solid rgba(179,38,30, 0.3)',
-                              color: '#f87171',
+                              color: '#8E1B14',
                               borderRadius: '4px',
                               padding: '2px 8px',
                               fontSize: '0.7rem',
@@ -4839,7 +4839,7 @@ export function App() {
                       <div style={{
                         padding: '10px 14px',
                         borderRadius: '6px',
-                        background: 'rgba(62,142,90, 0.08)',
+                        background: 'rgba(6,162,115, 0.08)',
                         border: '1px solid rgba(62,142,90, 0.25)',
                         display: 'flex',
                         alignItems: 'center',
@@ -4987,7 +4987,7 @@ export function App() {
                             display: 'flex',
                             alignItems: 'center',
                             gap: '16px',
-                            background: 'rgba(34,80,107, 0.18)',
+                            background: 'rgba(30,58,95, 0.18)',
                             border: '1px solid rgba(34,80,107, 0.4)',
                             borderRadius: '6px',
                             padding: '16px 20px',
@@ -5016,8 +5016,8 @@ export function App() {
                                 {activeClientRide.scheduledFor && (
                                   <span style={{
                                     fontSize: '0.78rem',
-                                    color: '#8FA3C0',
-                                    background: 'rgba(34,80,107, 0.2)',
+                                    color: '#1E3A5F',
+                                    background: 'rgba(30,58,95, 0.2)',
                                     padding: '3px 10px',
                                     borderRadius: '6px',
                                     fontWeight: 700
@@ -5036,8 +5036,8 @@ export function App() {
                                       fontSize: '0.72rem',
                                       padding: '2px 8px',
                                       borderRadius: '4px',
-                                      background: 'rgba(255, 255, 255, 0.1)',
-                                      color: '#E2E8F0'
+                                      background: 'var(--verde-cl)',
+                                      color: '#046C4E'
                                     }}>
                                       {amenityId === 'acessibilidade_pcd' ? 'Adaptado PCD' :
                                        amenityId === 'ar_condicionado' ? 'Ar-Condicionado' :
@@ -5123,7 +5123,7 @@ export function App() {
 
                                 <span style={{
                                   fontSize: '0.75rem',
-                                  color: '#8A94A8',
+                                  color: '#33415C',
                                   background: 'rgba(11, 22, 40, 0.25)',
                                   padding: '2px 8px',
                                   borderRadius: '4px',
@@ -5142,10 +5142,10 @@ export function App() {
                                   marginTop: '8px',
                                   padding: '6px 10px',
                                   borderRadius: '4px',
-                                  background: 'rgba(185,134,0, 0.15)',
+                                  background: 'rgba(217,119,6, 0.15)',
                                   border: '1px solid rgba(185,134,0, 0.35)',
                                   fontSize: '0.78rem',
-                                  color: '#fef08a',
+                                  color: '#7A4A00',
                                   display: 'flex',
                                   alignItems: 'center',
                                   gap: '6px'
@@ -5328,7 +5328,7 @@ export function App() {
                         width: '56px',
                         height: '56px',
                         borderRadius: '50%',
-                        background: 'rgba(185,134,0, 0.2)',
+                        background: 'rgba(217,119,6, 0.2)',
                         color: '#058560',
                         display: 'flex',
                         alignItems: 'center',
@@ -6041,7 +6041,7 @@ export function App() {
                                           fontWeight: 800,
                                           padding: '2px 8px',
                                           borderRadius: '4px',
-                                          background: 'rgba(185,134,0, 0.2)',
+                                          background: 'rgba(217,119,6, 0.2)',
                                           color: '#058560',
                                           border: '1px solid rgba(185,134,0, 0.35)',
                                           letterSpacing: '0.04em'
@@ -6379,11 +6379,11 @@ export function App() {
                   alignItems: 'center',
                   gap: '8px',
                   padding: '8px 16px',
-                  background: 'rgba(62,142,90, 0.08)',
+                  background: 'rgba(6,162,115, 0.08)',
                   borderRadius: '6px',
                   border: '1px solid rgba(62,142,90, 0.2)',
                   fontSize: '0.8rem',
-                  color: '#4CC9A0',
+                  color: '#046C4E',
                   fontWeight: 600
                 }}>
                   <RefreshCw size={14} style={{ animation: 'spin 1.5s linear infinite' }} />
@@ -6496,11 +6496,11 @@ export function App() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                         <h2 style={{ fontSize: '1.3rem', fontWeight: 700 }}>Painel do Motorista</h2>
                         {driverProfile?.verificationStatus === 'approved' ? (
-                          <span style={{ fontSize: '0.7rem', color: '#058560', background: 'rgba(62,142,90, 0.15)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
+                          <span style={{ fontSize: '0.7rem', color: '#058560', background: 'rgba(6,162,115, 0.15)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
                             Verificado <IcCircleCheck size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} />
                           </span>
                         ) : (
-                          <span style={{ fontSize: '0.7rem', color: '#058560', background: 'rgba(185,134,0, 0.15)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
+                          <span style={{ fontSize: '0.7rem', color: '#058560', background: 'rgba(217,119,6, 0.15)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
                             Admin (Cadastro Pendente)
                           </span>
                         )}
@@ -6581,7 +6581,7 @@ export function App() {
                             padding: '6px 12px',
                             borderRadius: '4px',
                             border: '1px solid rgba(185,134,0, 0.5)',
-                            background: 'rgba(185,134,0, 0.15)',
+                            background: 'rgba(217,119,6, 0.15)',
                             color: '#058560',
                             fontWeight: 700,
                             fontSize: '0.75rem',
@@ -6669,7 +6669,7 @@ export function App() {
                   {/* Alerta de Validação de Documentos para Admin */}
                   {driverProfile?.verificationStatus !== 'approved' && (
                     <div style={{
-                      background: 'rgba(185,134,0, 0.1)',
+                      background: 'rgba(217,119,6, 0.1)',
                       border: '1px solid rgba(185,134,0, 0.3)',
                       padding: '14px',
                       borderRadius: '6px',
@@ -6826,7 +6826,7 @@ export function App() {
                                     </span>
                                     <span style={{
                                       fontSize: '0.75rem',
-                                      background: 'rgba(62,142,90, 0.15)',
+                                      background: 'rgba(6,162,115, 0.15)',
                                       color: '#058560',
                                       padding: '3px 8px',
                                       borderRadius: '4px',
@@ -6844,9 +6844,9 @@ export function App() {
                                 {r.isScheduled && r.scheduledFor && (
                                   <div style={{
                                     fontSize: '0.82rem',
-                                    color: '#8FA3C0',
+                                    color: '#1E3A5F',
                                     marginBottom: '8px',
-                                    background: 'rgba(34,80,107, 0.15)',
+                                    background: 'rgba(30,58,95, 0.15)',
                                     padding: '6px 10px',
                                     borderRadius: '4px',
                                     fontWeight: 700,
@@ -6986,8 +6986,8 @@ export function App() {
                                     {r.isScheduled && r.scheduledFor && (
                                       <div style={{
                                         fontSize: '0.78rem',
-                                        color: '#8FA3C0',
-                                        background: 'rgba(34,80,107, 0.15)',
+                                        color: '#1E3A5F',
+                                        background: 'rgba(30,58,95, 0.15)',
                                         border: '1px solid rgba(34,80,107, 0.35)',
                                         padding: '4px 10px',
                                         borderRadius: '4px',
@@ -7035,9 +7035,9 @@ export function App() {
                                       <div style={{
                                         padding: '10px 12px',
                                         borderRadius: '4px',
-                                        background: 'rgba(185,134,0, 0.12)',
+                                        background: 'rgba(217,119,6, 0.12)',
                                         border: '1px solid rgba(185,134,0, 0.3)',
-                                        color: '#fcd34d',
+                                        color: '#7A4A00',
                                         fontSize: '0.75rem',
                                         marginBottom: '10px',
                                         lineHeight: 1.4
@@ -7091,8 +7091,8 @@ export function App() {
                                             justifyContent: 'center',
                                             gap: '8px',
                                             borderColor: '#8FA3C0',
-                                            color: '#8FA3C0',
-                                            background: 'rgba(34,80,107, 0.08)'
+                                            color: '#1E3A5F',
+                                            background: 'rgba(30,58,95, 0.08)'
                                           }}
                                         >
                                           <Navigation size={16} />
@@ -7231,7 +7231,7 @@ export function App() {
                                           padding: '8px',
                                           fontSize: '0.78rem',
                                           borderColor: 'rgba(179,38,30, 0.4)',
-                                          color: '#fca5a5',
+                                          color: '#8E1B14',
                                           background: 'rgba(179,38,30, 0.05)',
                                           display: 'flex',
                                           alignItems: 'center',
@@ -7712,7 +7712,7 @@ export function App() {
           <div style={{ maxWidth: '640px', margin: '0 auto' }}>
             <div className="glass-panel" style={{ padding: '24px 20px', textAlign: 'center' }}>
               <div style={{
-                background: 'rgba(185,134,0, 0.15)',
+                background: 'rgba(217,119,6, 0.15)',
                 width: '50px',
                 height: '50px',
                 borderRadius: '50%',
@@ -7837,7 +7837,7 @@ export function App() {
                       borderRadius: '4px',
                       borderColor: 'rgba(62,142,90, 0.4)',
                       color: '#058560',
-                      background: 'rgba(62,142,90, 0.1)',
+                      background: 'rgba(6,162,115, 0.1)',
                       textDecoration: 'none',
                       whiteSpace: 'nowrap'
                     }}

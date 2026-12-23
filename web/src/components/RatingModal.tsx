@@ -147,7 +147,7 @@ export function RatingModal({
               width: '60px',
               height: '60px',
               borderRadius: '6px',
-              background: 'rgba(185,134,0, 0.25)',
+              background: 'rgba(217,119,6, 0.25)',
               border: '1px solid rgba(185,134,0, 0.4)',
               display: 'flex',
               alignItems: 'center',
@@ -398,7 +398,7 @@ export function RatingModal({
                 borderRadius: '4px',
                 background: 'rgba(179,38,30, 0.15)',
                 border: '1px solid rgba(179,38,30, 0.35)',
-                color: '#fca5a5',
+                color: '#8E1B14',
                 fontSize: '0.78rem'
               }}
             >

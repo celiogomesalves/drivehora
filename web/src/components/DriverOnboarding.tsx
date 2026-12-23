@@ -642,7 +642,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
       {/* BANNER: MOTORISTA APROVADO — EDIÇÃO BLOQUEADA */}
       {isApproved && (
         <div style={{
-          background: 'rgba(62,142,90, 0.12)',
+          background: 'rgba(6,162,115, 0.12)',
           border: '1px solid rgba(62,142,90, 0.35)',
           borderRadius: '6px',
           padding: '16px 20px',
@@ -655,7 +655,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div style={{
               width: '42px', height: '42px', borderRadius: '50%',
-              background: 'rgba(62,142,90, 0.2)',
+              background: 'rgba(6,162,115, 0.2)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
             }}>
               <Lock size={20} color="#058560" />
@@ -675,7 +675,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
             style={{
               display: 'flex', alignItems: 'center', gap: '8px',
               padding: '10px 18px', borderRadius: '6px',
-              background: 'rgba(62,142,90, 0.2)',
+              background: 'rgba(6,162,115, 0.2)',
               border: '1px solid rgba(62,142,90, 0.4)',
               color: '#058560', fontWeight: 700, fontSize: '0.85rem',
               cursor: 'pointer', flexShrink: 0
@@ -757,7 +757,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
           display: 'flex',
           alignItems: 'flex-start',
           gap: '12px',
-          color: '#f87171',
+          color: '#8E1B14',
           fontSize: '0.85rem'
         }}>
           <AlertCircle size={20} style={{ flexShrink: 0, marginTop: '2px' }} />
@@ -1004,8 +1004,8 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
             <div style={{
               display: 'flex', alignItems: 'center', gap: '10px',
               padding: '12px 16px', borderRadius: '4px',
-              background: 'rgba(255,199,0, 0.1)', border: '1px solid rgba(255,199,0, 0.3)',
-              color: '#06A273', fontSize: '0.85rem', marginBottom: '16px'
+              background: 'rgba(217,119,6, 0.1)', border: '1px solid rgba(255,199,0, 0.3)',
+              color: '#7A4A00', fontSize: '0.85rem', marginBottom: '16px'
             }}>
               <Lock size={18} style={{ flexShrink: 0 }} />
               <span>
@@ -1250,7 +1250,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
 
             {amenitiesSavedNotice && (
               <div style={{
-                background: 'rgba(62,142,90, 0.2)',
+                background: 'rgba(6,162,115, 0.2)',
                 border: '1px solid #058560',
                 borderRadius: '4px',
                 padding: '10px 14px',
@@ -1415,7 +1415,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
 
             {payPrefsSavedNotice && (
               <div style={{
-                background: 'rgba(62,142,90, 0.2)',
+                background: 'rgba(6,162,115, 0.2)',
                 border: '1px solid #058560',
                 borderRadius: '4px',
                 padding: '10px 14px',
@@ -1481,8 +1481,8 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
             <div style={{
               display: 'flex', alignItems: 'center', gap: '10px',
               padding: '12px 16px', borderRadius: '4px',
-              background: 'rgba(255,199,0, 0.1)', border: '1px solid rgba(255,199,0, 0.3)',
-              color: '#06A273', fontSize: '0.85rem'
+              background: 'rgba(217,119,6, 0.1)', border: '1px solid rgba(255,199,0, 0.3)',
+              color: '#7A4A00', fontSize: '0.85rem'
             }}>
               <Lock size={18} style={{ flexShrink: 0 }} />
               <span>
@@ -2000,7 +2000,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
 
             {changeRequestSent ? (
               <div style={{
-                background: 'rgba(62,142,90, 0.12)',
+                background: 'rgba(6,162,115, 0.12)',
                 border: '1px solid rgba(62,142,90, 0.3)',
                 borderRadius: '6px',
                 padding: '20px',

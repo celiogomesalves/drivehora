@@ -410,7 +410,7 @@ export function NearbyDriversMap({
             disabled={isSyncing}
             title={`Sincronizar e enquadrar motoristas (última atualização: ${lastSyncTime.toLocaleTimeString()})`}
             className="btn-outline radar-action-btn"
-            style={{ background: 'rgba(11, 22, 40, 0.12)', borderColor: 'rgba(11, 22, 40, 0.4)', color: '#8A94A8' }}
+            style={{ background: 'rgba(11, 22, 40, 0.12)', borderColor: 'rgba(11, 22, 40, 0.4)', color: '#33415C' }}
           >
             {isSyncing ? (
               <RefreshCw size={13} className="animate-spin" />
