@@ -377,6 +377,11 @@ export function NearbyDriversMap({
     });
   }, [onlineDrivers, userLocation]);
 
+  const driversListRef = useRef<HTMLDivElement | null>(null);
+  const scrollToDriversList = () => {
+    driversListRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <div className="radar-container-spacing">
       {/* Cabeçalho do Radar em Tempo Real */}
@@ -399,38 +404,6 @@ export function NearbyDriversMap({
             </p>
           </div>
         </div>
-
-        <div className="radar-actions-row">
-          {/* Botão de Enquadrar com Sincronização Integrada */}
-          <button
-            onClick={() => {
-              loadDrivers(true);
-              fitMapToAllDrivers(true);
-            }}
-            disabled={isSyncing}
-            title={`Sincronizar e enquadrar motoristas (última atualização: ${lastSyncTime.toLocaleTimeString()})`}
-            className="btn-outline radar-action-btn"
-            style={{ background: 'rgba(11, 22, 40, 0.12)', borderColor: 'rgba(11, 22, 40, 0.4)', color: '#33415C' }}
-          >
-            {isSyncing ? (
-              <RefreshCw size={13} className="animate-spin" />
-            ) : (
-              <Maximize2 size={13} />
-            )}
-            <span>Enquadrar</span>
-          </button>
-
-          {onSelectDriverToRequest && (
-            <button
-              onClick={onSelectDriverToRequest}
-              className="btn-primary radar-action-btn"
-              title="Solicitar nova corrida"
-            >
-              <Car size={14} />
-              <span>Solicitar Corrida</span>
-            </button>
-          )}
-        </div>
       </div>
 
       {/* Mapa Interativo Estável com Controles de Auto-Zoom */}
@@ -451,7 +424,15 @@ export function NearbyDriversMap({
           gap: '6px',
           zIndex: 500
         }}>
-          <div className="radar-floating-badge">
+          <div
+            className="radar-floating-badge"
+            role={onlineDrivers.length > 0 ? 'button' : undefined}
+            tabIndex={onlineDrivers.length > 0 ? 0 : undefined}
+            title={onlineDrivers.length > 0 ? 'Ver a lista de motoristas' : undefined}
+            onClick={onlineDrivers.length > 0 ? scrollToDriversList : undefined}
+            onKeyDown={onlineDrivers.length > 0 ? (e) => { if (e.key === 'Enter' || e.key === ' ') scrollToDriversList(); } : undefined}
+            style={onlineDrivers.length > 0 ? { cursor: 'pointer' } : undefined}
+          >
             <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#058560', display: 'inline-block' }}></span>
             <span className="radar-floating-badge-text">
               <strong style={{ fontWeight: 800 }}>{onlineDrivers.length}</strong> motorista(s) visíveis
@@ -472,7 +453,7 @@ export function NearbyDriversMap({
       </div>
 
       {/* Lista de Motoristas Disponíveis */}
-      <div>
+      <div ref={driversListRef} style={{ scrollMarginTop: '80px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ShieldCheck size={20} color="#058560" />

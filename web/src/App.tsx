@@ -588,6 +588,8 @@ export function App() {
 
   // Cliente: Sub-aba (Solicitar Corrida, Agendadas, Radar, Favoritos VIP, Histórico ou Meus Dados/CPF)
   const [clientSubTab, setClientSubTab] = useState<'request' | 'scheduled' | 'nearby_radar' | 'favorites' | 'history' | 'profile'>(() => {
+    // No celular, a visão do passageiro sempre abre no Radar
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches) return 'nearby_radar';
     try {
       const saved = localStorage.getItem('drivehora_client_subtab');
       if (saved && ['request', 'scheduled', 'nearby_radar', 'favorites', 'history', 'profile'].includes(saved)) {
@@ -604,13 +606,84 @@ export function App() {
   }, [clientSubTab]);
   // Menu lateral (sidebar) do passageiro no celular
   const [clientMenuOpen, setClientMenuOpen] = useState(false);
+  const clientMenuOpenRef = useRef(false);
+  clientMenuOpenRef.current = clientMenuOpen;
+  const clientFromPopRef = useRef(false);
+  const isMobileViewport = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches;
 
   // No celular, ao entrar na visão do passageiro, abre direto no radar
   useEffect(() => {
-    if (activeTab === 'client' && typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches) {
+    if (activeTab === 'client' && isMobileViewport()) {
       setClientSubTab('nearby_radar');
     }
   }, [activeTab]);
+
+  // Botão voltar do aparelho: volta para a tela/aba anterior; no Radar (tela principal) não faz nada e não fecha o app
+  useEffect(() => {
+    if (activeTab !== 'client' || !isMobileViewport()) return;
+    const garantirBase = () => {
+      const st = window.history.state;
+      if (!st || !st.dh) {
+        window.history.replaceState({ dh: 'root' }, '');
+        window.history.pushState({ dh: 'tab', tab: 'nearby_radar' }, '');
+      }
+    };
+    garantirBase();
+    // Alguns navegadores ignoram entradas de histórico criadas sem toque do usuário: reforça no primeiro toque
+    const reforco = () => {
+      const st = window.history.state;
+      if (st?.dh === 'tab' && st.tab === 'nearby_radar') window.history.pushState({ dh: 'tab', tab: 'nearby_radar' }, '');
+    };
+    window.addEventListener('pointerdown', reforco, { once: true });
+
+    const onPop = (e: PopStateEvent) => {
+      const s = e.state;
+      if (clientMenuOpenRef.current) { setClientMenuOpen(false); return; }
+      if (s?.dh === 'menu') { window.history.back(); return; }
+      if (!s || s.dh === 'root') {
+        window.history.pushState({ dh: 'tab', tab: 'nearby_radar' }, '');
+        if (clientSubTabRef.current !== 'nearby_radar') { clientFromPopRef.current = true; setClientSubTab('nearby_radar'); }
+        return;
+      }
+      if (s.dh === 'tab' && s.tab && s.tab !== clientSubTabRef.current) {
+        clientFromPopRef.current = true;
+        setClientSubTab(s.tab);
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => {
+      window.removeEventListener('popstate', onPop);
+      window.removeEventListener('pointerdown', reforco);
+    };
+  }, [activeTab]);
+
+  // Cada troca de aba do passageiro vira uma entrada no histórico do navegador
+  const clientSubTabRef = useRef(clientSubTab);
+  clientSubTabRef.current = clientSubTab;
+  useEffect(() => {
+    if (activeTab !== 'client' || !isMobileViewport()) return;
+    if (clientFromPopRef.current) { clientFromPopRef.current = false; return; }
+    const cur = window.history.state;
+    if (cur?.dh === 'tab' && cur.tab === clientSubTab) return;
+    if (cur?.dh === 'menu') return;
+    window.history.pushState({ dh: 'tab', tab: clientSubTab }, '');
+  }, [clientSubTab, activeTab]);
+
+  const openClientMenu = () => {
+    window.history.pushState({ dh: 'menu' }, '');
+    setClientMenuOpen(true);
+  };
+  const closeClientMenu = () => {
+    if (window.history.state?.dh === 'menu') window.history.back();
+    else setClientMenuOpen(false);
+  };
+  const goClientTabFromMenu = (key: typeof clientSubTab) => {
+    if (key === clientSubTab) { closeClientMenu(); return; }
+    // troca a entrada "menu" pela da aba escolhida, sem empilhar entrada extra
+    if (window.history.state?.dh === 'menu') window.history.replaceState({ dh: 'tab', tab: key }, '');
+    setClientMenuOpen(false);
+    setClientSubTab(key);
+  };
 
   const [expandedScheduledRideIds, setExpandedScheduledRideIds] = useState<Record<string, boolean>>({});
 
@@ -2783,7 +2856,7 @@ export function App() {
                   type="button"
                   className="client-menu-btn"
                   aria-label="Abrir menu"
-                  onClick={(e) => { e.stopPropagation(); setClientMenuOpen(true); }}
+                  onClick={(e) => { e.stopPropagation(); openClientMenu(); }}
                 >
                   <Menu size={22} />
                 </button>
@@ -8094,7 +8167,7 @@ export function App() {
 
           {/* Menu lateral (sidebar) do passageiro no celular */}
           {clientMenuOpen && (
-            <div className="client-sidebar-overlay" onClick={() => setClientMenuOpen(false)}>
+            <div className="client-sidebar-overlay" onClick={closeClientMenu}>
               <aside
                 className="client-sidebar modal-themed-surface"
                 role="dialog"
@@ -8108,7 +8181,7 @@ export function App() {
                       {currentUser?.fullName || currentUser?.email || 'Passageiro'}
                     </p>
                   </div>
-                  <button type="button" className="client-sidebar-close" aria-label="Fechar menu" onClick={() => setClientMenuOpen(false)}>
+                  <button type="button" className="client-sidebar-close" aria-label="Fechar menu" onClick={closeClientMenu}>
                     <X size={18} />
                   </button>
                 </div>
@@ -8125,8 +8198,7 @@ export function App() {
                       type="button"
                       className={`client-sidebar-item ${clientSubTab === item.key ? 'active' : ''}`}
                       onClick={() => {
-                        setClientSubTab(item.key);
-                        setClientMenuOpen(false);
+                        goClientTabFromMenu(item.key);
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
                     >
