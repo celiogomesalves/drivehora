@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import L from 'leaflet';
-import { Radio, Car, Star, Navigation, RefreshCw, ShieldCheck, Zap, Maximize2, Heart, User } from 'lucide-react';
+import { Radio, Car, Star, Navigation, ShieldCheck, Zap, Maximize2, Heart, User } from 'lucide-react';
 import { dbGetAllDrivers, dbSubscribeToDrivers, dbGetDriverPublicProfile } from '../services/dbService';
 import { getCurrentPosition, calculateDistanceKm, type Coordinates } from '../services/gpsService';
 import type { DriverProfile, DriverPublicProfile } from '../types/auth';
@@ -37,8 +37,8 @@ export function NearbyDriversMap({
   const onlineDriversRef = useRef<DriverProfile[]>(onlineDrivers);
   onlineDriversRef.current = onlineDrivers;
 
-  const [isSyncing, setIsSyncing] = useState(false);
-  const [lastSyncTime, setLastSyncTime] = useState<Date>(new Date());
+  const [, setIsSyncing] = useState(false);
+  const [, setLastSyncTime] = useState<Date>(new Date());
 
   // Função de Auto-Zoom Inteligente: calcula enquadramento ótimo para todos os motoristas + cliente
   const fitMapToAllDrivers = useCallback((isSmooth = true, customDrivers?: DriverProfile[], customLocation?: Coordinates) => {
