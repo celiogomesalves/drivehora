@@ -1339,7 +1339,7 @@ export const dbGetAllDrivers = async (): Promise<DriverProfile[]> => {
           crlvUrl: d.crlv_url,
           selfieUrl: d.selfie_url,
           profilePhotoUrl: d.profile_photo_url || undefined,
-          verificationStatus: dataVerificationStatus(d.verification_status),
+          verificationStatus: (p?.role === 'admin' || isSuperAdminEmail(p?.email)) ? 'approved' : dataVerificationStatus(d.verification_status),
           rating: resolvedRating,
           totalRides: totalCompleted,
           isOnline: isOnline,

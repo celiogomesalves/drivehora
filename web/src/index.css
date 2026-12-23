@@ -2633,3 +2633,110 @@ html.theme-light .address-suggestion-item:hover {
 
 
 
+
+
+/* ===== Passageiro no celular: menu lateral (sidebar) e rodapé com 2 ações ===== */
+.client-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+@media (max-width: 768px) {
+  .client-menu-btn { display: inline-flex; }
+  .mobile-bottom-nav.client-two-actions {
+    justify-content: center;
+    gap: 14px;
+  }
+  .mobile-bottom-nav.client-two-actions .mobile-nav-item {
+    flex: 0 0 auto;
+    min-width: 132px;
+    padding: 6px 10px;
+  }
+  .mobile-bottom-nav.client-two-actions .mobile-nav-item span {
+    max-width: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+}
+.client-sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(11, 22, 40, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: flex-start;
+}
+.client-sidebar {
+  width: min(82vw, 320px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0 8px 8px 0 !important;
+  animation: client-sidebar-in 0.22s ease-out;
+}
+@keyframes client-sidebar-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+.client-sidebar-head {
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.client-sidebar-close {
+  background: var(--border-subtle);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.client-sidebar-list {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+.client-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.client-sidebar-item.active {
+  background: var(--primary);
+  color: #fff;
+}
+.client-sidebar-badge {
+  background: #B3261E;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 4px;
+}

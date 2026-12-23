@@ -3,7 +3,7 @@ import { AppIcon } from './components/AppIcon';
 import { 
   Car, Clock, DollarSign, Navigation, ShieldCheck, 
   Smartphone, Users, RefreshCw, CheckCircle2, 
-  Radio, Award, PlayCircle, Compass, Database, 
+  Radio, Menu, Award, PlayCircle, Compass, Database, 
   X, Check, LogOut, MapPin, Crown, AlertTriangle, UserCheck,
   Bell, BellRing, Volume2, VolumeX, Ban, AlertOctagon, Heart, ShieldAlert, RotateCcw,
   Filter, Archive, ArchiveRestore, Trash2, CreditCard,
@@ -602,6 +602,16 @@ export function App() {
       localStorage.setItem('drivehora_client_subtab', clientSubTab);
     } catch {}
   }, [clientSubTab]);
+  // Menu lateral (sidebar) do passageiro no celular
+  const [clientMenuOpen, setClientMenuOpen] = useState(false);
+
+  // No celular, ao entrar na visão do passageiro, abre direto no radar
+  useEffect(() => {
+    if (activeTab === 'client' && typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches) {
+      setClientSubTab('nearby_radar');
+    }
+  }, [activeTab]);
+
   const [expandedScheduledRideIds, setExpandedScheduledRideIds] = useState<Record<string, boolean>>({});
 
   const toggleScheduledRideExpand = (rideId: string) => {
@@ -2768,6 +2778,16 @@ export function App() {
                 cursor: 'pointer' 
               }}
             >
+              {activeTab === 'client' && (
+                <button
+                  type="button"
+                  className="client-menu-btn"
+                  aria-label="Abrir menu"
+                  onClick={(e) => { e.stopPropagation(); setClientMenuOpen(true); }}
+                >
+                  <Menu size={22} />
+                </button>
+              )}
               <DriveHoraLogo 
                 key={`main-header-logo-${systemSettings.branding?.logoOption || 2}`} 
                 size={38} 
@@ -8042,109 +8062,83 @@ export function App() {
       {activeTab === 'client' && (
         <>
           <div className="mobile-nav-spacer" />
-          <nav className="mobile-bottom-nav" aria-label="Menu Inferior de Navegação">
+          <nav className="mobile-bottom-nav client-two-actions" aria-label="Menu Inferior de Navegação">
             <button
               onClick={() => {
+                setIsScheduledRide(false);
                 setClientSubTab('request');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`mobile-nav-item ${clientSubTab === 'request' ? 'active' : ''}`}
+              className={`mobile-nav-item ${clientSubTab === 'request' && !isScheduledRide ? 'active' : ''}`}
             >
               <div className="icon-wrapper">
-                <Car size={19} />
+                <Car size={21} />
               </div>
               <span>Solicitar</span>
             </button>
- 
-            <button
-              onClick={() => {
-                setClientSubTab('scheduled');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className={`mobile-nav-item ${clientSubTab === 'scheduled' ? 'active' : ''}`}
-            >
-              <div className="icon-wrapper" style={{ position: 'relative' }}>
-                <Calendar size={19} />
-                {clientScheduledRides.length > 0 && (
-                  <span style={{
-                    position: 'absolute',
-                    top: '-4px',
-                    right: '-6px',
-                    background: '#058560',
-                    color: '#000',
-                    fontSize: '0.62rem',
-                    fontWeight: 900,
-                    width: '16px',
-                    height: '16px',
-                    borderRadius: '50%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    boxShadow: '0 0 6px rgba(185,134,0, 0.8)'
-                  }}>
-                    {clientScheduledRides.length}
-                  </span>
-                )}
-              </div>
-              <span>Agendadas</span>
-            </button>
 
             <button
               onClick={() => {
-                setClientSubTab('nearby_radar');
+                setIsScheduledRide(true);
+                setClientSubTab('request');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`mobile-nav-item ${clientSubTab === 'nearby_radar' ? 'active' : ''}`}
+              className={`mobile-nav-item ${clientSubTab === 'request' && isScheduledRide ? 'active' : ''}`}
             >
               <div className="icon-wrapper">
-                <Radio size={19} className={clientSubTab === 'nearby_radar' ? 'animate-pulse' : ''} />
+                <Calendar size={21} />
               </div>
-              <span>Radar</span>
-            </button>
-
-            <button
-              onClick={() => {
-                setClientSubTab('favorites');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className={`mobile-nav-item ${clientSubTab === 'favorites' ? 'active' : ''}`}
-            >
-              <div className="icon-wrapper">
-                <Heart 
-                  size={19} 
-                  fill={clientSubTab === 'favorites' ? '#B3261E' : 'none'} 
-                  color={clientSubTab === 'favorites' ? '#B3261E' : 'currentColor'} 
-                />
-              </div>
-              <span>Favoritos</span>
-            </button>
-
-            <button
-              onClick={() => {
-                setClientSubTab('history');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className={`mobile-nav-item ${clientSubTab === 'history' ? 'active' : ''}`}
-            >
-              <div className="icon-wrapper">
-                <Clock size={19} />
-              </div>
-              <span>Histórico</span>
-            </button>
-
-            <button
-              onClick={() => {
-                setClientSubTab('profile');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className={`mobile-nav-item ${clientSubTab === 'profile' ? 'active' : ''}`}
-            >
-              <div className="icon-wrapper">
-                <UserCheck size={19} />
-              </div>
-              <span>Perfil</span>
+              <span>Agendar</span>
             </button>
           </nav>
+
+          {/* Menu lateral (sidebar) do passageiro no celular */}
+          {clientMenuOpen && (
+            <div className="client-sidebar-overlay" onClick={() => setClientMenuOpen(false)}>
+              <aside
+                className="client-sidebar modal-themed-surface"
+                role="dialog"
+                aria-label="Menu do passageiro"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="client-sidebar-head modal-themed-header">
+                  <div style={{ minWidth: 0 }}>
+                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>Menu</h3>
+                    <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '2px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {currentUser?.fullName || currentUser?.email || 'Passageiro'}
+                    </p>
+                  </div>
+                  <button type="button" className="client-sidebar-close" aria-label="Fechar menu" onClick={() => setClientMenuOpen(false)}>
+                    <X size={18} />
+                  </button>
+                </div>
+                <div className="client-sidebar-list">
+                  {([
+                    { key: 'nearby_radar', label: 'Radar de motoristas', icon: <Radio size={20} /> },
+                    { key: 'scheduled', label: 'Corridas agendadas', icon: <Calendar size={20} />, badge: clientScheduledRides.length > 0 ? String(clientScheduledRides.length) : '' },
+                    { key: 'favorites', label: 'Meus favoritos', icon: <Heart size={20} /> },
+                    { key: 'history', label: 'Histórico de corridas', icon: <Clock size={20} /> },
+                    { key: 'profile', label: 'Meus dados e CPF', icon: <UserCheck size={20} />, badge: (!clientProfile?.cpf || clientProfile.cpf.replace(/\D/g, '').length !== 11) ? 'Completar' : '' }
+                  ] as { key: typeof clientSubTab; label: string; icon: any; badge?: string }[]).map(item => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      className={`client-sidebar-item ${clientSubTab === item.key ? 'active' : ''}`}
+                      onClick={() => {
+                        setClientSubTab(item.key);
+                        setClientMenuOpen(false);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                    >
+                      {item.icon}
+                      <span style={{ flex: 1, textAlign: 'left' }}>{item.label}</span>
+                      {item.badge ? <span className="client-sidebar-badge">{item.badge}</span> : null}
+                    </button>
+                  ))}
+                </div>
+              </aside>
+            </div>
+          )}
         </>
       )}
 

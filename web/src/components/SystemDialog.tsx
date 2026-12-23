@@ -77,118 +77,121 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
     <SystemDialogContext.Provider value={{ showAlert, showConfirm, showToast }}>
       {children}
 
-      {/* MODAL DE DIÁLOGO / CONFIRMAÇÃO DO SISTEMA (Substituto nativo para window.alert e window.confirm) */}
-      {dialog && (
-        <div style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: 'rgba(0, 0, 0, 0.82)',
-          backdropFilter: 'blur(8px)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          zIndex: 9999,
-          padding: '16px'
-        }}>
-          <div style={{
-            maxWidth: '440px',
-            width: '100%',
-            background: '#0B1628',
-            border: `1.5px solid ${
-              dialog.type === 'error' || dialog.type === 'confirm' 
-                ? 'rgba(179,38,30, 0.6)' 
-                : dialog.type === 'success' 
-                ? 'rgba(62,142,90, 0.6)' 
-                : dialog.type === 'warning'
-                ? 'rgba(185,134,0, 0.6)'
-                : 'rgba(11, 22, 40, 0.6)'
-            }`,
-            borderRadius: '6px',
-            padding: '24px',
-            boxShadow: '0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(11, 22, 40, 0.3)',
-            position: 'relative',
-            animation: 'fadeInScale 0.2s ease-out'
-          }}>
-            {/* Ícone e Título */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '16px' }}>
-              <div style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '6px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-                background: dialog.type === 'error' || dialog.type === 'confirm'
-                  ? 'rgba(179,38,30, 0.15)'
-                  : dialog.type === 'success'
-                  ? 'rgba(62,142,90, 0.15)'
-                  : dialog.type === 'warning'
-                  ? 'rgba(185,134,0, 0.15)'
-                  : 'rgba(11, 22, 40, 0.15)',
-                color: dialog.type === 'error' || dialog.type === 'confirm'
-                  ? '#B3261E'
-                  : dialog.type === 'success'
-                  ? '#058560'
-                  : dialog.type === 'warning'
-                  ? '#058560'
-                  : '#55607A'
-              }}>
-                {dialog.type === 'error' ? (
-                  <AlertOctagon size={24} />
-                ) : dialog.type === 'confirm' ? (
-                  <AlertTriangle size={24} />
-                ) : dialog.type === 'success' ? (
-                  <CheckCircle2 size={24} />
-                ) : dialog.type === 'warning' ? (
-                  <AlertTriangle size={24} />
-                ) : (
-                  <Info size={24} />
-                )}
+      {/* MODAL DE DIÁLOGO / CONFIRMAÇÃO DO SISTEMA (mesmo padrão dos demais modais: segue tema claro e escuro) */}
+      {dialog && (() => {
+        const danger = dialog.type === 'error' || dialog.type === 'confirm';
+        const cor = danger ? '#B3261E' : dialog.type === 'warning' ? '#B98600' : dialog.type === 'success' ? '#058560' : '#55607A';
+        const fundoIcone = danger ? 'rgba(179,38,30,0.12)' : dialog.type === 'warning' ? 'rgba(185,134,0,0.14)' : dialog.type === 'success' ? 'rgba(5,133,96,0.12)' : 'rgba(85,96,122,0.14)';
+        const fechar = dialog.onCancel || closeDialog;
+        return (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(11, 22, 40, 0.75)',
+            backdropFilter: 'blur(8px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 9999,
+            padding: '12px'
+          }}
+        >
+          <div
+            className="modal-themed-surface"
+            role="alertdialog"
+            aria-modal="true"
+            style={{
+              maxWidth: '440px',
+              width: '100%',
+              borderRadius: '8px',
+              overflow: 'hidden',
+              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(11, 22, 40, 0.25)',
+              animation: 'fadeInScale 0.2s ease-out'
+            }}
+          >
+            {/* Cabeçalho */}
+            <div
+              className="modal-themed-header"
+              style={{ padding: '18px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                <div style={{
+                  width: '40px',
+                  height: '40px',
+                  borderRadius: '6px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                  background: fundoIcone,
+                  border: `1px solid ${cor}55`,
+                  color: cor
+                }}>
+                  {dialog.type === 'error' ? <AlertOctagon size={22} />
+                    : dialog.type === 'success' ? <CheckCircle2 size={22} />
+                    : dialog.type === 'info' ? <Info size={22} />
+                    : <AlertTriangle size={22} />}
+                </div>
+                <div style={{ minWidth: 0 }}>
+                  <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>
+                    {dialog.title}
+                  </h3>
+                  <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '2px 0 0' }}>
+                    DriveHora Sistema
+                  </p>
+                </div>
               </div>
-
-              <div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#fff', margin: 0 }}>
-                  {dialog.title}
-                </h3>
-                <span style={{ fontSize: '0.75rem', color: '#55607A', fontWeight: 600 }}>
-                  DriveHora Sistema
-                </span>
-              </div>
+              <button
+                type="button"
+                onClick={fechar}
+                aria-label="Fechar"
+                style={{
+                  background: 'var(--border-subtle)',
+                  border: 'none',
+                  borderRadius: '50%',
+                  width: '36px',
+                  height: '36px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'var(--text-secondary)',
+                  cursor: 'pointer',
+                  flexShrink: 0
+                }}
+              >
+                <X size={18} />
+              </button>
             </div>
 
             {/* Mensagem */}
-            <p style={{
-              fontSize: '0.92rem',
-              color: '#E2E8F0',
-              lineHeight: 1.5,
-              margin: '0 0 24px 0',
-              whiteSpace: 'pre-line'
-            }}>
-              {dialog.message}
-            </p>
+            <div style={{ padding: '20px' }}>
+              <p style={{
+                fontSize: '0.92rem',
+                color: 'var(--text-primary)',
+                lineHeight: 1.5,
+                margin: 0,
+                whiteSpace: 'pre-line'
+              }}>
+                {dialog.message}
+              </p>
+            </div>
 
             {/* Ações */}
-            <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
+            <div
+              className="modal-themed-footer"
+              style={{ padding: '14px 20px', display: 'flex', gap: '10px', justifyContent: 'flex-end' }}
+            >
               {dialog.onCancel && (
                 <button
                   type="button"
                   onClick={dialog.onCancel}
                   className="btn-outline"
-                  style={{
-                    padding: '10px 18px',
-                    fontSize: '0.88rem',
-                    fontWeight: 600,
-                    borderRadius: '4px'
-                  }}
+                  style={{ padding: '10px 18px', fontSize: '0.88rem', fontWeight: 600, borderRadius: '4px' }}
                 >
                   {dialog.cancelLabel || 'Cancelar'}
                 </button>
               )}
-
               <button
                 type="button"
                 onClick={() => {
@@ -198,15 +201,14 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
                     closeDialog();
                   }
                 }}
-                className={dialog.type === 'error' || dialog.type === 'confirm' ? 'btn-primary' : 'btn-success'}
+                className={danger ? 'btn-primary' : 'btn-success'}
                 style={{
                   padding: '10px 20px',
                   fontSize: '0.88rem',
                   fontWeight: 700,
                   borderRadius: '4px',
-                  background: dialog.type === 'error' || dialog.type === 'confirm'
-                    ? '#B3261E'
-                    : undefined
+                  background: danger ? '#B3261E' : undefined,
+                  color: danger ? '#fff' : undefined
                 }}
               >
                 {dialog.confirmLabel || 'OK'}
@@ -214,7 +216,8 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
             </div>
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* TOASTS FLUTUANTES NO CANTO INFERIOR DIREITO */}
       {toasts.length > 0 && (
@@ -233,14 +236,14 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
               key={t.id}
               className="app-toast-item"
               style={{
-                background: '#0B1628',
+                background: 'var(--bg-surface, #0B1628)',
                 border: `1px solid ${
                   t.type === 'success' ? '#058560' : t.type === 'error' ? '#B3261E' : t.type === 'warning' ? '#058560' : '#0B1628'
                 }`,
                 borderRadius: '6px',
                 padding: '12px 16px',
-                boxShadow: '0 10px 30px rgba(0,0,0,0.8)',
-                color: '#ffffff',
+                boxShadow: '0 10px 30px rgba(11,22,40,0.25)',
+                color: 'var(--text-primary)',
                 fontSize: '0.85rem',
                 display: 'flex',
                 alignItems: 'center',
@@ -252,7 +255,7 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
                t.type === 'error' ? <AlertOctagon size={18} color="#B3261E" /> :
                t.type === 'warning' ? <AlertTriangle size={18} color="#058560" /> :
                <Info size={18} color="#55607A" />}
-              <span style={{ flex: 1, color: '#ffffff' }}>{t.message}</span>
+              <span style={{ flex: 1, color: 'var(--text-primary)' }}>{t.message}</span>
               <button
                 onClick={() => setToasts(prev => prev.filter(item => item.id !== t.id))}
                 style={{ background: 'none', border: 'none', color: '#8A94A8', cursor: 'pointer', padding: 0 }}
