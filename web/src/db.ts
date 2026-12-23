@@ -25,32 +25,117 @@ export const initGlobalDbConfig = async (): Promise<boolean> => {
   return true;
 };
 
-// Builder que recebe chamadas no formato from/select/insert e as executa no Appwrite
+// Builder que recebe chamadas no formato from/select/insert/update/delete e as executa no Appwrite
+type Op = 'select' | 'insert' | 'upsert' | 'update' | 'delete';
+
+const COLLECTION_MAP: Record<string, string> = {
+  profiles: APPWRITE_COLLECTIONS.PROFILES,
+  clients: APPWRITE_COLLECTIONS.CLIENTS,
+  drivers: APPWRITE_COLLECTIONS.DRIVERS,
+  rides: APPWRITE_COLLECTIONS.RIDES,
+  system_settings: APPWRITE_COLLECTIONS.APP_SETTINGS,
+  wallets: APPWRITE_COLLECTIONS.WALLETS
+};
+
+const mapField = (field: string) => (field === 'id' ? '$id' : field);
+
+const parseValue = (raw: string): any => {
+  if (raw === 'true') return true;
+  if (raw === 'false') return false;
+  return raw;
+};
+
+// Converte o filtro em texto do tipo "user_id.eq.1,id.eq.1" em consultas do Appwrite
+const parseOrString = (str: string): string[] => {
+  const parts = str.split(/,(?![^()]*\))/).map(p => p.trim()).filter(Boolean);
+  const queries: string[] = [];
+  for (const part of parts) {
+    const m = part.match(/^([\w$]+)\.(eq|neq|gt|gte|lt|lte|is|ilike|like)\.(.*)$/);
+    if (!m) continue;
+    const field = mapField(m[1]);
+    const value = parseValue(m[3]);
+    switch (m[2]) {
+      case 'eq': queries.push(Query.equal(field, value)); break;
+      case 'neq': queries.push(Query.notEqual(field, value)); break;
+      case 'gt': queries.push(Query.greaterThan(field, value)); break;
+      case 'gte': queries.push(Query.greaterThanEqual(field, value)); break;
+      case 'lt': queries.push(Query.lessThan(field, value)); break;
+      case 'lte': queries.push(Query.lessThanEqual(field, value)); break;
+      case 'is': queries.push(value === 'null' ? Query.isNull(field) : Query.equal(field, value)); break;
+      default: queries.push(Query.equal(field, String(value).toLowerCase()));
+    }
+  }
+  return queries;
+};
+
 class AppwriteQueryBuilder {
   private col: string;
-  private filters: any[] = [];
-  private limitCount: number = 100;
+  private op: Op = 'select';
+  private filters: string[] = [];
+  private orders: string[] = [];
+  private limitCount: number | null = null;
+  private offsetCount = 0;
+  private payload: any = null;
+  private wantCount = false;
+  private headOnly = false;
+  private singleMode: 'none' | 'single' | 'maybe' = 'none';
 
   constructor(col: string) {
     this.col = col;
   }
 
-  select(_fields?: string, _opts?: any) {
+  select(_fields?: string, opts?: { count?: string; head?: boolean }) {
+    if (opts?.count) this.wantCount = true;
+    if (opts?.head) this.headOnly = true;
     return this;
   }
 
   eq(field: string, value: any) {
-    const mappedField = field === 'id' ? 'user_id' : field;
-    this.filters.push(Query.equal(mappedField, String(value)));
+    this.filters.push(Query.equal(mapField(field), typeof value === 'boolean' ? value : String(value)));
+    return this;
+  }
+
+  neq(field: string, value: any) {
+    this.filters.push(Query.notEqual(mapField(field), typeof value === 'boolean' ? value : String(value)));
+    return this;
+  }
+
+  gt(field: string, value: any) { this.filters.push(Query.greaterThan(mapField(field), value)); return this; }
+  gte(field: string, value: any) { this.filters.push(Query.greaterThanEqual(mapField(field), value)); return this; }
+  lt(field: string, value: any) { this.filters.push(Query.lessThan(mapField(field), value)); return this; }
+  lte(field: string, value: any) { this.filters.push(Query.lessThanEqual(mapField(field), value)); return this; }
+
+  in(field: string, values: any[]) {
+    this.filters.push(Query.equal(mapField(field), (values || []).map(v => (typeof v === 'boolean' ? v : String(v)))));
+    return this;
+  }
+
+  is(field: string, value: any) {
+    this.filters.push(value === null ? Query.isNull(mapField(field)) : Query.equal(mapField(field), value));
     return this;
   }
 
   ilike(field: string, value: any) {
-    this.filters.push(Query.equal(field, String(value).trim().toLowerCase()));
+    const v = String(value).trim();
+    const variants = Array.from(new Set([v, v.toLowerCase()]));
+    this.filters.push(Query.equal(mapField(field), variants));
     return this;
   }
 
-  order(_field: string, _opts?: { ascending?: boolean }) {
+  like(field: string, value: any) {
+    return this.ilike(field, String(value).replace(/%/g, ''));
+  }
+
+  or(queryStr: string) {
+    const parsed = parseOrString(queryStr);
+    if (parsed.length === 1) this.filters.push(parsed[0]);
+    else if (parsed.length > 1) this.filters.push(Query.or(parsed));
+    return this;
+  }
+
+  order(field: string, opts?: { ascending?: boolean }) {
+    const f = field === 'created_at' ? '$createdAt' : field === 'updated_at' ? '$updatedAt' : mapField(field);
+    this.orders.push(opts?.ascending === false ? Query.orderDesc(f) : Query.orderAsc(f));
     return this;
   }
 
@@ -59,113 +144,182 @@ class AppwriteQueryBuilder {
     return this;
   }
 
-  or(_queryStr: string) {
+  range(from: number, to: number) {
+    this.offsetCount = from;
+    this.limitCount = to - from + 1;
     return this;
   }
 
-  private resolveCollection(): string {
-    const map: Record<string, string> = {
-      profiles: APPWRITE_COLLECTIONS.PROFILES,
-      clients: APPWRITE_COLLECTIONS.CLIENTS,
-      drivers: APPWRITE_COLLECTIONS.DRIVERS,
-      rides: APPWRITE_COLLECTIONS.RIDES,
-      system_settings: APPWRITE_COLLECTIONS.APP_SETTINGS,
-      wallets: APPWRITE_COLLECTIONS.WALLETS
-    };
-    return map[this.col] || this.col;
+  insert(recordOrRecords: any) {
+    this.op = 'insert';
+    this.payload = recordOrRecords;
+    return this;
+  }
+
+  upsert(recordOrRecords: any, _opts?: any) {
+    this.op = 'upsert';
+    this.payload = recordOrRecords;
+    return this;
+  }
+
+  update(updates: any) {
+    this.op = 'update';
+    this.payload = updates;
+    return this;
+  }
+
+  delete() {
+    this.op = 'delete';
+    return this;
   }
 
   async maybeSingle() {
-    const res = await this.executeList();
-    if (res.data && res.data.length > 0) {
-      return { data: res.data[0], error: null };
-    }
-    return { data: null, error: null };
+    this.singleMode = 'maybe';
+    return this.execute();
   }
 
   async single() {
-    return this.maybeSingle();
+    this.singleMode = 'single';
+    return this.execute();
   }
 
-  async then(resolve: any, reject: any) {
-    try {
-      const res = await this.executeList();
-      resolve(res);
-    } catch (e) {
-      if (reject) reject(e);
-      else resolve({ data: [], error: e });
-    }
+  then(resolve: any, reject?: any) {
+    return this.execute().then(resolve, reject);
   }
 
-  private async executeList(): Promise<{ data: any[]; count: number; error: any }> {
-    try {
-      const colId = this.resolveCollection();
-      const queries = [...this.filters];
-      if (this.limitCount) queries.push(Query.limit(this.limitCount));
-
-      const res = await appwriteDatabases.listDocuments(
-        APPWRITE_DATABASE_ID,
-        colId,
-        queries
-      );
-
-      const items = res.documents.map((d: any) => ({
-        ...d,
-        id: d.$id || d.user_id,
-        created_at: d.$createdAt,
-        updated_at: d.$updatedAt
-      }));
-
-      return { data: items, count: res.total, error: null };
-    } catch (e: any) {
-      console.warn(`[AppwriteAdapter] Erro na query ${this.col}:`, e);
-      return { data: [], count: 0, error: e };
-    }
+  private resolveCollection(): string {
+    return COLLECTION_MAP[this.col] || this.col;
   }
 
-  async insert(recordOrRecords: any) {
-    return this.upsert(recordOrRecords);
+  private isSettings(): boolean {
+    return this.resolveCollection() === APPWRITE_COLLECTIONS.APP_SETTINGS;
   }
 
-  async upsert(recordOrRecords: any) {
-    const records = Array.isArray(recordOrRecords) ? recordOrRecords : [recordOrRecords];
-    const colId = this.resolveCollection();
-
-    try {
-      for (const rec of records) {
-        const id = rec.id || ID.unique();
-        const payload = { ...rec };
-        delete payload.id;
-        delete payload.created_at;
-        delete payload.updated_at;
-
-        // Se for settings
-        if (colId === APPWRITE_COLLECTIONS.APP_SETTINGS && rec.key && rec.value) {
-          payload.settings_key = rec.key;
-          payload.settings_json = typeof rec.value === 'string' ? rec.value : JSON.stringify(rec.value);
-          delete payload.key;
-          delete payload.value;
-        }
-
-        try {
-          await appwriteDatabases.updateDocument(APPWRITE_DATABASE_ID, colId, id, payload);
-        } catch {
-          await appwriteDatabases.createDocument(APPWRITE_DATABASE_ID, colId, id, payload);
-        }
+  private toRow(d: any) {
+    const row: any = {
+      ...d,
+      id: d.$id,
+      created_at: d.$createdAt,
+      updated_at: d.$updatedAt
+    };
+    if (this.isSettings()) {
+      if (d.settings_key !== undefined) row.key = d.settings_key;
+      if (d.settings_json !== undefined) {
+        try { row.value = JSON.parse(d.settings_json); } catch { row.value = d.settings_json; }
       }
-      return { data: records, error: null };
-    } catch (e: any) {
-      console.error(`[AppwriteAdapter] Erro ao gravar em ${this.col}:`, e);
-      return { data: null, error: e };
     }
+    return row;
   }
 
-  async update(updates: any) {
-    return this.upsert(updates);
+  // Converte o registro do app em atributos aceitos pelo Appwrite
+  private toPayload(rec: any) {
+    const payload: any = {};
+    for (const [k, v] of Object.entries(rec || {})) {
+      if (k === 'id' || k === 'created_at' || k === 'updated_at' || v === undefined) continue;
+      payload[k] = v !== null && typeof v === 'object' ? JSON.stringify(v) : v;
+    }
+    if (this.isSettings() && 'key' in payload) {
+      payload.settings_key = payload.key;
+      payload.settings_json = typeof rec.value === 'string' ? rec.value : JSON.stringify(rec.value ?? null);
+      delete payload.key;
+      delete payload.value;
+    }
+    return payload;
   }
 
-  async delete() {
-    return { data: null, error: null };
+  // Grava removendo atributos que a coleção não tem (o Appwrite recusa atributo desconhecido)
+  private async writeDoc(kind: 'create' | 'update', docId: string, data: any) {
+    const colId = this.resolveCollection();
+    let body = { ...data };
+    for (let i = 0; i < 40; i++) {
+      try {
+        if (kind === 'create') return await appwriteDatabases.createDocument(APPWRITE_DATABASE_ID, colId, docId, body);
+        return await appwriteDatabases.updateDocument(APPWRITE_DATABASE_ID, colId, docId, body);
+      } catch (e: any) {
+        const m = String(e?.message || '').match(/Unknown attribute:\s*"([^"]+)"/i);
+        if (m && m[1] in body) {
+          delete body[m[1]];
+          continue;
+        }
+        throw e;
+      }
+    }
+    throw new Error('Registro com atributos demais não aceitos pela coleção');
+  }
+
+  private async findDocs(extra: string[] = []) {
+    const colId = this.resolveCollection();
+    const queries = [...this.filters, ...this.orders, ...extra];
+    const limit = this.limitCount ?? 100;
+    queries.push(Query.limit(limit));
+    if (this.offsetCount) queries.push(Query.offset(this.offsetCount));
+    return appwriteDatabases.listDocuments(APPWRITE_DATABASE_ID, colId, queries);
+  }
+
+  private finish(rows: any[], count: number | null) {
+    if (this.singleMode !== 'none') {
+      if (rows.length > 0) return { data: rows[0], count, error: null };
+      if (this.singleMode === 'single') {
+        return { data: null, count, error: { message: 'Nenhum registro encontrado', code: 'PGRST116' } };
+      }
+      return { data: null, count, error: null };
+    }
+    return { data: rows, count, error: null };
+  }
+
+  private async execute(): Promise<any> {
+    const colId = this.resolveCollection();
+    try {
+      if (this.op === 'select') {
+        const res = await this.findDocs(this.headOnly ? [Query.limit(1)] : []);
+        const rows = this.headOnly ? [] : res.documents.map((d: any) => this.toRow(d));
+        return this.finish(rows, this.wantCount ? res.total : null);
+      }
+
+      if (this.op === 'insert' || this.op === 'upsert') {
+        const records = Array.isArray(this.payload) ? this.payload : [this.payload];
+        const saved: any[] = [];
+        for (const rec of records) {
+          const id = rec.id ? String(rec.id) : ID.unique();
+          const data = this.toPayload(rec);
+          let doc: any;
+          if (this.op === 'upsert') {
+            try {
+              doc = await this.writeDoc('update', id, data);
+            } catch (e: any) {
+              if (e?.code === 404 || /could not be found|not found/i.test(String(e?.message))) {
+                doc = await this.writeDoc('create', id, data);
+              } else throw e;
+            }
+          } else {
+            doc = await this.writeDoc('create', id, data);
+          }
+          saved.push(this.toRow(doc));
+        }
+        return this.finish(saved, null);
+      }
+
+      if (this.op === 'update') {
+        const found = await this.findDocs();
+        const data = this.toPayload(this.payload);
+        const saved: any[] = [];
+        for (const d of found.documents) {
+          const doc = await this.writeDoc('update', d.$id, data);
+          saved.push(this.toRow(doc));
+        }
+        return this.finish(saved, null);
+      }
+
+      // delete
+      const found = await this.findDocs();
+      for (const d of found.documents) {
+        await appwriteDatabases.deleteDocument(APPWRITE_DATABASE_ID, colId, d.$id);
+      }
+      return this.finish([], null);
+    } catch (e: any) {
+      console.warn(`[AppwriteAdapter] Erro (${this.op}) em ${this.col}:`, e);
+      return { data: this.singleMode === 'none' && this.op === 'select' ? [] : null, count: null, error: { message: e?.message || String(e), code: e?.code } };
+    }
   }
 }
 
