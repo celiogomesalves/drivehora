@@ -3160,7 +3160,10 @@ export function App() {
                 )}
               </span>
               <span className={`notif-circle ${unreadNotificationsCount > 0 ? 'has-unread' : ''}`} aria-label={`${unreadNotificationsCount} notificações`}>
-                {unreadNotificationsCount > 0 ? (unreadNotificationsCount > 99 ? '99+' : unreadNotificationsCount) : <Bell size={14} />}
+                <Bell size={16} />
+                {unreadNotificationsCount > 0 && (
+                  <span className="notif-count">{unreadNotificationsCount > 99 ? '99+' : unreadNotificationsCount}</span>
+                )}
               </span>
             </button>
 
@@ -3733,7 +3736,7 @@ export function App() {
                     style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 18px', fontSize: '0.9rem', borderRadius: '6px' }}
                   >
                     <UserCheck size={18} />
-                    <span>Meus Dados & CPF</span>
+                    <span>Meus dados</span>
                     {(!clientProfile?.cpf || clientProfile.cpf.replace(/\D/g, '').length !== 11) && (
                       <span style={{ background: '#B3261E', color: '#fff', fontSize: '0.68rem', padding: '2px 8px', borderRadius: '4px', fontWeight: 800 }}>
                         Completar
@@ -8171,7 +8174,7 @@ export function App() {
                     { key: 'scheduled', label: 'Corridas agendadas', icon: <Calendar size={20} />, badge: clientScheduledRides.length > 0 ? String(clientScheduledRides.length) : '' },
                     { key: 'favorites', label: 'Meus favoritos', icon: <Heart size={20} /> },
                     { key: 'history', label: 'Histórico de corridas', icon: <Clock size={20} /> },
-                    { key: 'profile', label: 'Meus dados e CPF', icon: <UserCheck size={20} />, badge: (!clientProfile?.cpf || clientProfile.cpf.replace(/\D/g, '').length !== 11) ? 'Completar' : '' }
+                    { key: 'profile', label: 'Meus dados', icon: <UserCheck size={20} />, badge: (!clientProfile?.cpf || clientProfile.cpf.replace(/\D/g, '').length !== 11) ? 'Completar' : '' }
                   ] as { key: typeof clientSubTab; label: string; icon: any; badge?: string }[]).map(item => (
                     <button
                       key={item.key}

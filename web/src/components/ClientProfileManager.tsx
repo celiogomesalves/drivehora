@@ -22,7 +22,8 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
   isUserAdmin,
   onSaveSuccess
 }) => {
-  const [fullName, setFullName] = useState(user.fullName || initialProfile?.fullName || '');
+  const isPlaceholderName = (n?: string) => !n || n.trim() === 'Passageiro DriveHora';
+  const [fullName, setFullName] = useState<string>((!isPlaceholderName(initialProfile?.fullName) ? initialProfile!.fullName : (!isPlaceholderName(user.fullName) ? user.fullName : '')) || '');
   const [email] = useState(user.email || '');
   const [phone, setPhone] = useState(formatPhone(user.phone || initialProfile?.phone || ''));
   const [cpf, setCpf] = useState(formatCpf(initialProfile?.cpf || ''));
@@ -53,11 +54,12 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
   const profilePhotoInputRef = useRef<HTMLInputElement>(null);
 
   // Apenas Nome e CPF são protegidos contra alteração direta após homologação; Endereço e Telefone são sempre editáveis
+  const isNameLocked = Boolean(((isApproved || hasCompletedRides || initialProfile?.isProfileComplete) && !isUserAdmin) && !(isPlaceholderName(initialProfile?.fullName) && isPlaceholderName(user.fullName)));
   const isIdentityLocked = Boolean((isApproved || hasCompletedRides || initialProfile?.isProfileComplete) && !isUserAdmin);
 
   useEffect(() => {
     if (initialProfile) {
-      if (initialProfile.fullName) setFullName(initialProfile.fullName);
+      if (initialProfile.fullName && initialProfile.fullName !== 'Passageiro DriveHora') setFullName(initialProfile.fullName);
       if (initialProfile.cpf) setCpf(formatCpf(initialProfile.cpf));
       if (initialProfile.phone) setPhone(formatPhone(initialProfile.phone));
       if (initialProfile.cep) setCep(formatCep(initialProfile.cep));
@@ -67,7 +69,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
       if (initialProfile.neighborhood) setNeighborhood(initialProfile.neighborhood);
       if (initialProfile.city) setCity(initialProfile.city);
       if (initialProfile.state) setState(initialProfile.state);
-    } else if (user.fullName) {
+    } else if (user.fullName && user.fullName !== 'Passageiro DriveHora') {
       setFullName(user.fullName);
     }
   }, [initialProfile, user.fullName]);
@@ -390,7 +392,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
               <input
                 type="text"
                 required
-                disabled={isIdentityLocked}
+                disabled={isNameLocked}
                 placeholder="Ex: Carlos Eduardo Silva"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
@@ -398,7 +400,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
                 style={{
                   width: '100%',
                   fontSize: '0.82rem',
-                  ...(isIdentityLocked ? { opacity: 0.75, cursor: 'not-allowed', background: 'rgba(255, 255, 255, 0.02)' } : {})
+                  ...(isNameLocked ? { opacity: 0.75, cursor: 'not-allowed', background: 'rgba(255, 255, 255, 0.02)' } : {})
                 }}
               />
             </div>
