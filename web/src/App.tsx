@@ -6602,31 +6602,6 @@ export function App() {
                             Admin (Cadastro Pendente)
                           </span>
                         )}
-                        {/* Indicador de Status Online/Offline visível no topo */}
-                        <span 
-                          className={isDriverOnline ? 'driver-online-pulsing-btn' : ''}
-                          style={{
-                            fontSize: '0.72rem',
-                            color: isDriverOnline ? '#058560' : '#B3261E',
-                            background: isDriverOnline ? undefined : 'rgba(179,38,30, 0.15)',
-                            border: isDriverOnline ? undefined : '1px solid rgba(179,38,30, 0.35)',
-                            padding: '3px 10px',
-                            borderRadius: '6px',
-                            fontWeight: 800,
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '6px'
-                          }}
-                        >
-                          <span style={{
-                            width: '7px',
-                            height: '7px',
-                            borderRadius: '50%',
-                            background: isDriverOnline ? '#058560' : '#B3261E',
-                            display: 'inline-block'
-                          }} className={isDriverOnline ? 'animate-ping' : ''} />
-                          {isDriverOnline ? 'ONLINE • AGUARDANDO' : 'OFFLINE'}
-                        </span>
                       </div>
                       <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
                         {driverProfile?.vehicleBrand ? `${driverProfile.vehicleBrand} ${driverProfile.vehicleModel} • ${driverProfile.vehiclePlate}` : 'Complete seu veículo para atender chamados'}
@@ -6733,7 +6708,7 @@ export function App() {
                         ) : (
                           <>
                             <Radio size={16} className={isDriverOnline ? 'animate-pulse' : ''} />
-                            <span>{isDriverOnline ? 'ONLINE • AGUARDANDO' : 'OFFLINE'}</span>
+                            <span>{isDriverOnline ? 'ONLINE' : 'OFFLINE'}</span>
                           </>
                         )}
                       </button>
