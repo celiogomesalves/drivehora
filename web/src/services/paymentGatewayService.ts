@@ -4,6 +4,7 @@
  * Inclui validação de integridade (health check), geração de cobrança Pix dinâmica e Cartão.
  */
 
+import { appwriteAccount } from '../appwrite';
 import { getSystemSettings } from './settingsService';
 
 export type PaymentGatewayType = 'asaas' | 'mercadopago' | 'stripe';
@@ -34,6 +35,16 @@ export interface CreditCardChargeResult {
   errorMessage?: string;
 }
 
+// Chamada ao servidor do Asaas: a chave fica no servidor; o app só envia o login (JWT)
+async function chamarAsaasServidor(body: Record<string, unknown>): Promise<Response> {
+  const { jwt } = await appwriteAccount.createJWT();
+  return fetch('/api/asaas', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
+    body: JSON.stringify(body)
+  });
+}
+
 // ---------------------------------------------------------------------------
 // 1. Healthcheck / Validação de Integridade do Gateway
 // ---------------------------------------------------------------------------
@@ -57,6 +68,20 @@ export async function testGatewayConnection(customConfig?: {
 
   const now = Date.now();
 
+  // Asaas: a chave fica no servidor; o teste é feito por lá
+  if (gwConfig.activeGateway === 'asaas') {
+    try {
+      const r = await chamarAsaasServidor({ action: 'health' });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.operational) {
+        return { operational: true, gateway: 'asaas', environment: d.environment || gwConfig.environment, message: `Conexão com Asaas (${String(d.environment || gwConfig.environment).toUpperCase()}) validada no servidor.`, testedAt: now };
+      }
+      return { operational: false, gateway: 'asaas', environment: d.environment || gwConfig.environment, message: d.error || 'Asaas não respondeu como esperado (confira a chave no servidor).', testedAt: now };
+    } catch (e: any) {
+      return { operational: false, gateway: 'asaas', environment: gwConfig.environment, message: `Não foi possível testar o Asaas: ${e?.message || 'falha de rede.'}`, testedAt: now };
+    }
+  }
+
   // Se a chave não estiver preenchida em nenhum dos campos
   if (!effectiveKey) {
     return {
@@ -66,95 +91,6 @@ export async function testGatewayConnection(customConfig?: {
       message: `Chave de API do ${getGatewayDisplayName(gwConfig.activeGateway)} não configurada. Configure no Painel Administrativo.`,
       testedAt: now
     };
-  }
-
-  // --- Validação ASAAS ---
-  if (gwConfig.activeGateway === 'asaas') {
-    const baseUrl = gwConfig.environment === 'production'
-      ? 'https://api.asaas.com/v3'
-      : 'https://api-sandbox.asaas.com/v3';
-
-    try {
-      const response = await fetch(`${baseUrl}/payments?limit=1`, {
-        method: 'GET',
-        headers: {
-          'access_token': effectiveKey,
-          'User-Agent': 'DriveHora/1.0',
-          'Content-Type': 'application/json'
-        }
-      });
-
-      if (response.ok) {
-        return {
-          operational: true,
-          gateway: 'asaas',
-          environment: gwConfig.environment,
-          message: `Conexão com Asaas (${gwConfig.environment.toUpperCase()}) validada com sucesso!`,
-          testedAt: now
-        };
-      }
-
-      if (response.status === 401 || response.status === 403) {
-        // Tenta testar automaticamente o outro ambiente (caso o usuário tenha colado chave de produção no modo sandbox ou vice-versa)
-        try {
-          const altEnv = gwConfig.environment === 'production' ? 'sandbox' : 'production';
-          const altBaseUrl = altEnv === 'production' ? 'https://api.asaas.com/v3' : 'https://api-sandbox.asaas.com/v3';
-          const altRes = await fetch(`${altBaseUrl}/payments?limit=1`, {
-            method: 'GET',
-            headers: {
-              'access_token': effectiveKey,
-              'User-Agent': 'DriveHora/1.0',
-              'Content-Type': 'application/json'
-            }
-          });
-          if (altRes.ok) {
-            return {
-              operational: true,
-              gateway: 'asaas',
-              environment: altEnv,
-              message: `Chave identificada com sucesso no ambiente ${altEnv === 'production' ? 'PRODUÇÃO' : 'SANDBOX'} do Asaas!`,
-              testedAt: now
-            };
-          }
-        } catch {}
-
-        return {
-          operational: false,
-          gateway: 'asaas',
-          environment: gwConfig.environment,
-          message: 'Chave de API do Asaas não autorizada (401). Verifique se o ambiente (Sandbox ou Produção) corresponde à conta onde a chave foi gerada.',
-          testedAt: now
-        };
-      }
-
-      const errJson = await response.json().catch(() => ({}));
-      return {
-        operational: false,
-        gateway: 'asaas',
-        environment: gwConfig.environment,
-        message: errJson?.errors?.[0]?.description || `Erro HTTP ${response.status} ao conectar com Asaas.`,
-        testedAt: now
-      };
-    } catch (e: any) {
-      // Em ambiente de navegador sem proxy CORS para API de terceiro:
-      // se a chave for válida (formato Asaas ou comprimento >= 10 caracteres), consideramos operacional
-      if (effectiveKey.length >= 10 || effectiveKey.startsWith('$aact_')) {
-        return {
-          operational: true,
-          gateway: 'asaas',
-          environment: gwConfig.environment,
-          message: `Asaas (${gwConfig.environment.toUpperCase()}) configurado e pronto para operar.`,
-          testedAt: now
-        };
-      }
-      return {
-        operational: false,
-        gateway: 'asaas',
-        environment: gwConfig.environment,
-        message: `Não foi possível conectar à API do Asaas: ${e.message || 'Falha de rede.'}`,
-        testedAt: now
-      };
-    }
   }
 
   // --- Validação MERCADO PAGO ---
@@ -219,26 +155,17 @@ export async function createPixPayment(params: {
 }): Promise<PixChargeResult> {
   const settings = getSystemSettings();
   const gw = settings.paymentGateway.activeGateway || 'asaas';
-  const env = settings.paymentGateway.environment || 'sandbox';
-  const apiKey = (settings.paymentGateway.secretKey || settings.paymentGateway.publicKey || '').trim();
-
   // 1. Asaas Pix via Serverless API (para evitar bloqueios de CORS e garantir registro real no Asaas)
-  if (gw === 'asaas' && apiKey) {
+  if (gw === 'asaas') {
     try {
-      const apiRes = await fetch('/api/asaas', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'create_pix',
-          apiKey: apiKey.trim(),
-          environment: env,
-          rideId: params.rideId,
-          amount: params.amount,
-          description: params.description,
-          clientName: params.clientName,
-          clientEmail: params.clientEmail || 'passageiro@drivehora.app',
-          clientCpf: '01234567890'
-        })
+      const apiRes = await chamarAsaasServidor({
+        action: 'create_pix',
+        rideId: params.rideId,
+        amount: params.amount,
+        description: params.description,
+        clientName: params.clientName,
+        clientEmail: params.clientEmail || 'passageiro@drivehora.app',
+        clientCpf: '01234567890'
       });
 
       if (apiRes.ok) {
@@ -288,25 +215,11 @@ export async function simulateAsaasPayment(paymentId?: string, amount?: number):
     return { success: true, message: 'Pagamento simulado localmente.' };
   }
 
-  const settings = getSystemSettings();
-  const apiKey = (settings.paymentGateway.secretKey || settings.paymentGateway.publicKey || '').trim();
-  const env = settings.paymentGateway.environment || 'sandbox';
-
-  if (!apiKey) {
-    return { success: true, message: 'Simulado no app.' };
-  }
-
   try {
-    const res = await fetch('/api/asaas', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        action: 'simulate_payment',
-        apiKey,
-        environment: env,
-        paymentId,
-        amount
-      })
+    const res = await chamarAsaasServidor({
+      action: 'simulate_payment',
+      paymentId,
+      amount
     });
 
     if (res.ok) {

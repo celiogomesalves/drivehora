@@ -3879,26 +3879,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <Key size={15} color="#8FA3C0" />
                       <span>Chave de API do Asaas (API Key / Access Token)</span>
                     </label>
-                    <input
-                      type="text"
-                      placeholder="Ex: $aact_YTU5YTE0M2M6N2Zm... (Cole sua chave de API aqui)"
-                      value={systemSettings.paymentGateway.secretKey || systemSettings.paymentGateway.publicKey || ''}
-                      onChange={(e) => {
-                        const val = e.target.value.trim();
-                        const updated = {
-                          ...systemSettings,
-                          paymentGateway: {
-                            ...systemSettings.paymentGateway,
-                            secretKey: val,
-                            publicKey: val // Sincroniza ambos para compatibilidade total
-                          }
-                        };
-                        setSystemSettings(updated);
-                        saveSystemSettings(updated);
-                      }}
-                      className="input-field"
-                      style={{ width: '100%', fontSize: '0.85rem' }}
-                    />
+                    <div style={{ padding: '10px 12px', borderRadius: '6px', border: '1px solid rgba(5,133,96,0.35)', background: 'rgba(5,133,96,0.08)', fontSize: '0.8rem', color: '#E2E8F0', lineHeight: 1.45 }}>
+                      A chave do Asaas fica guardada <strong>só no servidor</strong> (variável <code>ASAAS_API_KEY</code> na Vercel) e não aparece mais aqui nem no banco de dados. O ambiente (teste ou produção) também é definido no servidor (<code>ASAAS_ENV</code>). Para trocar a chave, peça à Tecnologia.
+                    </div>
                     <div style={{
                       marginTop: '6px',
                       padding: '8px 12px',
@@ -3909,7 +3892,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       color: '#1E3A5F',
                       lineHeight: 1.4
                     }}>
-                      <IcLightbulb size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> <strong>Como obter:</strong> No Asaas, existe <strong>apenas uma chave única</strong> (inicia com <code>$aact_</code>). Acesse sua conta Asaas (Sandbox ou Real), vá em <strong>Minha Conta &gt; Integração &gt; Gerar chave de API</strong> e cole-a acima. Não são necessárias duas chaves para o Asaas.
+                      <IcLightbulb size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> <strong>Como obter:</strong> No Asaas, existe <strong>apenas uma chave única</strong> (inicia com <code>$aact_</code>). Gere em <strong>Minha Conta &gt; Integração &gt; Gerar chave de API</strong> e entregue à Tecnologia para guardar no servidor.
                     </div>
                   </div>
                 ) : (

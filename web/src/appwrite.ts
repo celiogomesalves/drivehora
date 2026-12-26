@@ -6,7 +6,8 @@ export const APPWRITE_DATABASE_ID = import.meta.env.VITE_APPWRITE_DATABASE_ID ||
 
 export const appwriteClient = new Client()
   .setEndpoint(APPWRITE_ENDPOINT)
-  .setProject(APPWRITE_PROJECT_ID);
+  .setProject(APPWRITE_PROJECT_ID)
+  .setLocale('pt-br'); // e-mails do código de acesso em português
 
 export const appwriteDatabases = new Databases(appwriteClient);
 export const appwriteAccount = new Account(appwriteClient);

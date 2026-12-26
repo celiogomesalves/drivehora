@@ -302,9 +302,13 @@ export const saveSystemSettingsToDb = async (settings: SystemSettings): Promise<
       [Query.equal('settings_key', DB_SETTINGS_KEY)]
     );
 
+    // Segredo do Asaas nunca vai para o banco (fica só no servidor)
+    const toSave: SystemSettings = settings.paymentGateway?.activeGateway === 'asaas'
+      ? { ...settings, paymentGateway: { ...settings.paymentGateway, secretKey: '', publicKey: '' } }
+      : settings;
     const payload = {
       settings_key: DB_SETTINGS_KEY,
-      settings_json: JSON.stringify(settings)
+      settings_json: JSON.stringify(toSave)
     };
 
     if (res.documents.length > 0) {
