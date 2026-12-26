@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PasswordInput } from './PasswordInput';
 import type { UserRole, UserProfile } from '../types/auth';
 import { Users, Car, LogIn, Mail, Lock, User, Phone } from 'lucide-react';
 import { formatPhone } from '../utils/formatters';
@@ -190,8 +191,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onLoginSu
             <label>Senha</label>
             <div style={{ position: 'relative' }}>
               <Lock size={18} style={{ position: 'absolute', left: '12px', top: '13px', color: 'var(--text-muted)' }} />
-              <input
-                type="password"
+              <PasswordInput
+                
                 className="custom-input"
                 style={{ paddingLeft: '38px' }}
                 value={password}

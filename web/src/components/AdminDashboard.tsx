@@ -9,6 +9,7 @@ import {
   EyeOff, LayoutDashboard, Star, ChevronDown, ChevronUp,
   Smartphone, Copy, CheckCheck, SendHorizontal, Banknote as IcBanknote, Car as IcCar, Check as IcCheck, CircleCheck as IcCircleCheck, Download as IcDownload, FileText as IcFileText, Hand as IcHand, IdCard as IcIdCard, Key as IcKey, Lightbulb as IcLightbulb, Mail as IcMail, MapPin as IcMapPin, Phone as IcPhone, Siren as IcSiren, Star as IcStar, TriangleAlert as IcTriangleAlert, Users as IcUsers, X as IcX } from 'lucide-react';
 import { ShieldCheck as IcShieldCheck } from 'lucide-react';
+import { PasswordInput } from './PasswordInput';
 import { formatCurrency, formatCurrencyInput, parseCurrencyInput, formatPhone, formatCpf, formatPlate } from '../utils/formatters';
 import { formatCep, fetchAddressByCep } from '../services/cepService';
 import { 
@@ -3934,8 +3935,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       <label style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
                         {systemSettings.paymentGateway.activeGateway === 'stripe' ? 'Secret Key (sk_...)' : 'Access Token do Mercado Pago'}
                       </label>
-                      <input
-                        type="password"
+                      <PasswordInput
+                        
                         placeholder="Chave secreta ou access token"
                         value={systemSettings.paymentGateway.secretKey}
                         onChange={(e) => setSystemSettings(prev => ({

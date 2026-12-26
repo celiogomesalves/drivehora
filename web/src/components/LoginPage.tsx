@@ -16,6 +16,7 @@ import {
   isSameDevice, isSessionInactive 
 } from '../utils/sessionHelper';
 import { TermsAndPrivacyModal } from './TermsAndPrivacyModal';
+import { PasswordInput } from './PasswordInput';
 import { authLogin, authEnviarCodigo, authConfirmarCodigoDefinirSenha, authTraduzErro } from '../services/authService';
 
 interface LoginPageProps {
@@ -504,8 +505,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                   <label>Crie sua senha (mínimo 8 caracteres)</label>
                   <div style={{ position: 'relative' }}>
                     <Lock size={18} style={{ position: 'absolute', left: '12px', top: '13px', color: 'var(--text-muted)' }} />
-                    <input
-                      type="password"
+                    <PasswordInput
+                      
                       autoComplete="new-password"
                       className="custom-input"
                       style={{ paddingLeft: '38px' }}
@@ -527,8 +528,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                 <label>Senha</label>
                 <div style={{ position: 'relative' }}>
                   <Lock size={18} style={{ position: 'absolute', left: '12px', top: '13px', color: 'var(--text-muted)' }} />
-                  <input
-                    type="password"
+                  <PasswordInput
+                    
                     autoComplete={isSignUp ? 'new-password' : 'current-password'}
                     className="custom-input"
                     style={{ paddingLeft: '38px' }}
