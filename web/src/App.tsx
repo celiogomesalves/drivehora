@@ -1103,6 +1103,8 @@ export function App() {
   // Motorista & Alertas em Tempo Real
   const [isDriverOnline, setIsDriverOnline] = useState(false);
   const [isTogglingOnline, setIsTogglingOnline] = useState(false);
+  // Marca que o próprio motorista está mudando o status (evita o aviso falso de "desconectado pelo suporte")
+  const selfStatusChangeUntilRef = useRef(0);
   const [dismissedRideId, setDismissedRideId] = useState<string | null>(null);
   const [isMuted, setIsMuted] = useState(false);
   const [allDriversList, setAllDriversList] = useState<DriverProfile[]>([]);
@@ -1459,7 +1461,9 @@ export function App() {
               if (payload.new.is_online !== undefined) {
                 const remoteOnline = Boolean(payload.new.is_online);
                 setIsDriverOnline(prev => {
-                  if (prev && !remoteOnline) {
+                  if (prev && !remoteOnline && Date.now() < selfStatusChangeUntilRef.current) {
+                    // mudança feita pelo próprio motorista: sem aviso de suporte
+                  } else if (prev && !remoteOnline) {
                     showAlert(
                       'Seu aplicativo foi desconectado (modo OFFLINE) pela Central de Atendimento / Administração.\n\nCaso necessite de suporte ou queira reconectar, entre em contato com a administração.',
                       'warning',
@@ -1481,7 +1485,9 @@ export function App() {
       if (e.detail && e.detail.userId === currentUser.id) {
         const nextStatus = Boolean(e.detail.isOnline);
         setIsDriverOnline(prev => {
-          if (prev && !nextStatus) {
+          if (prev && !nextStatus && Date.now() < selfStatusChangeUntilRef.current) {
+            // mudança feita pelo próprio motorista: sem aviso de suporte
+          } else if (prev && !nextStatus) {
             showAlert(
               'Seu aplicativo foi desconectado (modo OFFLINE) pela Central de Atendimento / Administração.',
               'warning',
@@ -2385,6 +2391,22 @@ export function App() {
   const handleToggleDriverOnline = async () => {
     if (isTogglingOnline) return;
 
+    // Ficar OFFLINE pede confirmação antes de desconectar o motorista
+    if (isDriverOnline) {
+      showConfirm(
+        'Deseja realmente ficar OFFLINE? Você deixará de aparecer no radar e de receber novas solicitações de corrida.',
+        () => { void executeToggleDriverOnline(); },
+        undefined,
+        { title: 'Ficar OFFLINE?', confirmLabel: 'Sim, ficar offline', cancelLabel: 'Continuar online', type: 'warning' }
+      );
+      return;
+    }
+    await executeToggleDriverOnline();
+  };
+
+  const executeToggleDriverOnline = async () => {
+    if (isTogglingOnline) return;
+
     if (!isDriverOnline) {
       // 1. O Gateway precisa estar operacional para o motorista poder ficar online
       if (!gatewayOperational) {
@@ -2410,6 +2432,7 @@ export function App() {
     }
 
     const nextStatus = !isDriverOnline;
+    selfStatusChangeUntilRef.current = Date.now() + 8000;
     setIsTogglingOnline(true);
     try {
       if (currentUser) {
