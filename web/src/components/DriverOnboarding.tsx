@@ -689,13 +689,12 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
 
       {/* HEADER DE ETAPAS — BARRA HORIZONTAL RESPONSIVA SEM QUEBRA DE TEXTO */}
       <div className="glass-panel" style={{ padding: '10px 14px' }}>
-        <div style={{
+        <div className="driver-steps-scroll" style={{
           display: 'flex',
           gap: '8px',
           overflowX: 'auto',
-          scrollbarWidth: 'none',
           WebkitOverflowScrolling: 'touch',
-          padding: '2px 0',
+          padding: '2px 0 10px',
           alignItems: 'center'
         }}>
           {[

@@ -2770,3 +2770,20 @@ html.theme-light .address-suggestion-item:hover {
     padding: 0 !important;
   }
 }
+
+/* Barra de rolagem visível nas etapas do cadastro do motorista */
+.driver-steps-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #058560 rgba(100, 116, 139, 0.25);
+}
+.driver-steps-scroll::-webkit-scrollbar { height: 8px; }
+.driver-steps-scroll::-webkit-scrollbar-track { background: rgba(100, 116, 139, 0.25); border-radius: 4px; }
+.driver-steps-scroll::-webkit-scrollbar-thumb { background: #058560; border-radius: 4px; }
+
+/* Contador de notificações sempre com fonte branca */
+.header-tab-btn .notif-circle,
+.header-tab-btn .notif-circle svg {
+  color: #ffffff !important;
+}
+.header-tab-btn .notif-circle { background: #6B7690; border-color: #6B7690; }
+.header-tab-btn .notif-circle.has-unread { background: #B3261E; border-color: #B3261E; }
