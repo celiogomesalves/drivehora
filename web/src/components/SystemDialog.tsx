@@ -81,7 +81,7 @@ export function SystemDialogProvider({ children }: { children: ReactNode }) {
       {dialog && (() => {
         const danger = dialog.type === 'error' || dialog.type === 'confirm';
         const cor = danger ? '#B3261E' : dialog.type === 'warning' ? '#B98600' : dialog.type === 'success' ? '#058560' : '#55607A';
-        const fundoIcone = danger ? 'rgba(179,38,30,0.12)' : dialog.type === 'warning' ? 'rgba(185,134,0,0.14)' : dialog.type === 'success' ? 'rgba(5,133,96,0.12)' : 'rgba(85,96,122,0.14)';
+        const fundoIcone = danger ? 'rgba(179,38,30,0.12)' : dialog.type === 'warning' ? 'rgba(11, 22, 40, 0.18)' : dialog.type === 'success' ? 'rgba(5,133,96,0.12)' : 'rgba(85,96,122,0.14)';
         const fechar = dialog.onCancel || closeDialog;
         return (
         <div

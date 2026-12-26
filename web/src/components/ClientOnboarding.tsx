@@ -191,7 +191,7 @@ export const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
 
         {errorMessage && (
           <div style={{
-            background: 'rgba(179,38,30, 0.15)',
+            background: 'rgba(11, 22, 40, 0.06)',
             border: '1px solid rgba(179,38,30, 0.4)',
             color: '#8E1B14',
             padding: '14px 16px',

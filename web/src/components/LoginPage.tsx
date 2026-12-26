@@ -635,7 +635,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
             </div>
 
             {formError && (
-              <div role="alert" style={{ background: 'rgba(179,38,30,0.12)', border: '1px solid #B3261E', color: '#B3261E', borderRadius: '6px', padding: '10px 12px', fontSize: '0.82rem', fontWeight: 600 }}>
+              <div role="alert" style={{ background: 'rgba(11, 22, 40, 0.06)', border: '1px solid #B3261E', color: '#B3261E', borderRadius: '6px', padding: '10px 12px', fontSize: '0.82rem', fontWeight: 600 }}>
                 {formError}
               </div>
             )}
@@ -693,7 +693,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
             width: '100%',
             padding: '32px 24px',
             borderRadius: '8px',
-            border: '1px solid rgba(185,134,0, 0.4)',
+            border: '1px solid rgba(11, 22, 40, 0.18)',
             boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.8)',
             textAlign: 'center',
             display: 'flex',
@@ -704,8 +704,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               width: '64px',
               height: '64px',
               borderRadius: '6px',
-              background: 'rgba(217,119,6, 0.15)',
-              border: '1px solid rgba(185,134,0, 0.3)',
+              background: 'rgba(11, 22, 40, 0.06)',
+              border: '1px solid rgba(11, 22, 40, 0.18)',
               color: '#058560',
               display: 'flex',
               alignItems: 'center',

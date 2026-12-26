@@ -603,7 +603,7 @@ export const LogoProposalsModal: React.FC<LogoProposalsModalProps> = ({
                     padding: '7px 10px',
                     borderRadius: '4px',
                     border: '1px solid rgba(179,38,30, 0.3)',
-                    background: 'rgba(179,38,30, 0.1)',
+                    background: 'rgba(11, 22, 40, 0.06)',
                     color: '#B3261E',
                     cursor: 'pointer',
                     display: 'flex',

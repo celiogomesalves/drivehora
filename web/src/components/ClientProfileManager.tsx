@@ -193,8 +193,8 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
         {isUserAdmin && (
           <span style={{
             fontSize: '0.7rem',
-            background: 'rgba(217,119,6, 0.15)',
-            border: '1px solid rgba(185,134,0, 0.35)',
+            background: 'rgba(11, 22, 40, 0.06)',
+            border: '1px solid rgba(11, 22, 40, 0.18)',
             color: '#058560',
             padding: '2px 8px',
             borderRadius: '4px',
@@ -350,7 +350,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
         <div style={{
           padding: '10px 14px',
           borderRadius: '4px',
-          background: 'rgba(179,38,30, 0.12)',
+          background: 'rgba(11, 22, 40, 0.06)',
           border: '1px solid rgba(179,38,30, 0.35)',
           color: '#8E1B14',
           fontSize: '0.8rem',

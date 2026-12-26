@@ -262,7 +262,7 @@ export const ActiveRidePanel: React.FC<ActiveRidePanelProps> = ({
                 height: '38px',
                 borderRadius: '50%',
                 border: '1px solid rgba(179,38,30, 0.3)',
-                background: isLight ? '#fef2f2' : 'rgba(179,38,30, 0.15)',
+                background: isLight ? '#fef2f2' : 'rgba(11, 22, 40, 0.06)',
                 color: '#B3261E',
                 display: 'flex',
                 alignItems: 'center',
@@ -340,8 +340,8 @@ export const ActiveRidePanel: React.FC<ActiveRidePanelProps> = ({
             {/* Aviso de Término Próximo ou Excedido */}
             {isExpiringSoon && (
               <div style={{
-                background: 'rgba(217,119,6, 0.15)',
-                border: '1px solid rgba(185,134,0, 0.4)',
+                background: 'rgba(11, 22, 40, 0.06)',
+                border: '1px solid rgba(11, 22, 40, 0.18)',
                 borderRadius: '4px',
                 padding: '8px 12px',
                 fontSize: '0.78rem',
@@ -377,7 +377,7 @@ export const ActiveRidePanel: React.FC<ActiveRidePanelProps> = ({
 
             {isOvertime && (
               <div style={{
-                background: 'rgba(179,38,30, 0.15)',
+                background: 'rgba(11, 22, 40, 0.06)',
                 border: '1px solid rgba(179,38,30, 0.4)',
                 borderRadius: '4px',
                 padding: '8px 12px',
@@ -667,7 +667,7 @@ export const ActiveRidePanel: React.FC<ActiveRidePanelProps> = ({
           <div style={{
             fontSize: '0.76rem',
             color: '#B3261E',
-            background: 'rgba(179,38,30, 0.1)',
+            background: 'rgba(11, 22, 40, 0.06)',
             padding: '6px 12px',
             borderRadius: '4px',
             marginBottom: '12px'
@@ -701,7 +701,7 @@ export const ActiveRidePanel: React.FC<ActiveRidePanelProps> = ({
                   width: '16px',
                   height: '16px',
                   borderRadius: '50%',
-                  background: 'rgba(217,119,6, 0.2)',
+                  background: 'rgba(11, 22, 40, 0.06)',
                   border: '1.5px solid #058560',
                   color: '#058560',
                   fontSize: '0.62rem',
@@ -810,7 +810,7 @@ export const ActiveRidePanel: React.FC<ActiveRidePanelProps> = ({
                 padding: '14px',
                 borderRadius: '6px',
                 border: '1px solid rgba(179,38,30, 0.35)',
-                background: isLight ? '#fef2f2' : 'rgba(179,38,30, 0.1)',
+                background: isLight ? '#fef2f2' : 'rgba(11, 22, 40, 0.06)',
                 color: '#B3261E',
                 fontSize: '0.84rem',
                 fontWeight: 700,
@@ -1161,7 +1161,7 @@ export const ActiveRidePanel: React.FC<ActiveRidePanelProps> = ({
               width: '54px',
               height: '54px',
               borderRadius: '50%',
-              background: 'rgba(179,38,30, 0.15)',
+              background: 'rgba(11, 22, 40, 0.06)',
               color: '#B3261E',
               display: 'flex',
               alignItems: 'center',

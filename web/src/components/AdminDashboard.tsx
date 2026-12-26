@@ -896,7 +896,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="glass-panel" style={{ padding: '20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Motoristas Cadastrados</span>
-                <div style={{ background: 'rgba(217,119,6, 0.2)', padding: '6px', borderRadius: '4px', color: '#058560' }}>
+                <div style={{ background: 'rgba(11, 22, 40, 0.06)', padding: '6px', borderRadius: '4px', color: '#058560' }}>
                   <Car size={18} />
                 </div>
               </div>
@@ -1080,7 +1080,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             background: d.verificationStatus === 'approved' 
                               ? 'rgba(62,142,90, 0.15)' 
                               : d.verificationStatus === 'under_review' 
-                              ? 'rgba(185,134,0, 0.15)' 
+                              ? 'rgba(11, 22, 40, 0.18)' 
                               : d.verificationStatus === 'rejected'
                               ? 'rgba(179,38,30, 0.25)'
                               : 'rgba(179,38,30, 0.15)',
@@ -1172,7 +1172,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               fontSize: '0.78rem',
                               color: '#B3261E',
                               borderColor: 'rgba(179,38,30, 0.4)',
-                              background: 'rgba(179,38,30, 0.08)',
+                              background: 'rgba(11, 22, 40, 0.06)',
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '5px',
@@ -1387,7 +1387,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               marginTop: '4px',
                               padding: '8px 12px',
                               borderRadius: '4px',
-                              background: 'rgba(179,38,30, 0.12)',
+                              background: 'rgba(11, 22, 40, 0.06)',
                               border: '1px solid rgba(179,38,30, 0.3)',
                               display: 'flex',
                               alignItems: 'center',
@@ -1501,7 +1501,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               fontSize: '0.8rem',
                               color: '#B3261E',
                               borderColor: 'rgba(179,38,30, 0.3)',
-                              background: 'rgba(179,38,30, 0.08)'
+                              background: 'rgba(11, 22, 40, 0.06)'
                             }}
                             title="Excluir motorista permanentemente"
                           >
@@ -1587,7 +1587,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
             {clientTabFilter === 'hidden' && (
               <div style={{
-                background: 'rgba(217,119,6, 0.1)',
+                background: 'rgba(11, 22, 40, 0.06)',
                 border: '1px solid rgba(255,199,0, 0.3)',
                 borderRadius: '6px',
                 padding: '12px 16px',
@@ -1684,7 +1684,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 padding: '2px 8px',
                                 borderRadius: '4px',
                                 fontWeight: 700,
-                                background: 'rgba(217,119,6, 0.2)',
+                                background: 'rgba(11, 22, 40, 0.06)',
                                 color: '#7A4A00',
                                 border: '1px solid rgba(255,199,0, 0.4)'
                               }}>
@@ -2134,7 +2134,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             fontWeight: 700,
                             padding: '2px 8px',
                             borderRadius: '4px',
-                            background: r.status === 'finished' ? 'rgba(62,142,90, 0.15)' : r.status === 'in_progress' ? 'rgba(34,80,107, 0.15)' : r.status === 'accepted' ? 'rgba(185,134,0, 0.15)' : 'rgba(179,38,30, 0.15)',
+                            background: r.status === 'finished' ? 'rgba(62,142,90, 0.15)' : r.status === 'in_progress' ? 'rgba(34,80,107, 0.15)' : r.status === 'accepted' ? 'rgba(11, 22, 40, 0.18)' : 'rgba(11, 22, 40, 0.06)',
                             color: r.status === 'finished' ? '#058560' : r.status === 'in_progress' ? '#1E3A5F' : r.status === 'accepted' ? '#058560' : '#B3261E'
                           }}>
                             {r.status === 'finished' ? 'CONCLUÍDA' : r.status === 'in_progress' ? 'EM ANDAMENTO' : r.status === 'accepted' ? 'ACEITA' : r.status === 'searching' ? 'BUSCANDO' : 'CANCELADA'}
@@ -2304,7 +2304,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         padding: '18px',
                         borderRadius: '6px',
                         background: 'rgba(255, 255, 255, 0.03)',
-                        border: `1px solid ${isPending ? 'rgba(179,38,30, 0.4)' : isInReview ? 'rgba(185,134,0, 0.4)' : 'rgba(62,142,90, 0.3)'}`,
+                        border: `1px solid ${isPending ? 'rgba(179,38,30, 0.4)' : isInReview ? 'rgba(11, 22, 40, 0.18)' : 'rgba(62,142,90, 0.3)'}`,
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '12px'
@@ -2318,9 +2318,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             padding: '4px 10px',
                             borderRadius: '4px',
                             fontWeight: 800,
-                            background: isPending ? 'rgba(179,38,30, 0.18)' : isInReview ? 'rgba(185,134,0, 0.18)' : 'rgba(62,142,90, 0.18)',
+                            background: isPending ? 'rgba(11, 22, 40, 0.06)' : isInReview ? 'rgba(11, 22, 40, 0.18)' : 'rgba(62,142,90, 0.18)',
                             color: isPending ? '#B3261E' : isInReview ? '#058560' : '#058560',
-                            border: `1px solid ${isPending ? 'rgba(179,38,30, 0.4)' : isInReview ? 'rgba(185,134,0, 0.4)' : 'rgba(62,142,90, 0.4)'}`
+                            border: `1px solid ${isPending ? 'rgba(179,38,30, 0.4)' : isInReview ? 'rgba(11, 22, 40, 0.18)' : 'rgba(62,142,90, 0.4)'}`
                           }}>
                             {isPending ? 'PENDENTE' : isInReview ? '⏳ EM ANÁLISE' : 'RESOLVIDA'}
                           </span>
@@ -2411,7 +2411,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 alignItems: 'center',
                                 gap: '4px',
                                 fontSize: '0.74rem',
-                                color: '#8FA3C0',
+                                color: 'var(--text-secondary)',
                                 marginTop: '6px',
                                 textDecoration: 'none',
                                 fontWeight: 700
@@ -2427,7 +2427,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       {/* Anotações Internas do Administrador */}
                       <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '10px 12px', borderRadius: '4px' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                          <span style={{ fontSize: '0.72rem', color: '#CBD5E1', fontWeight: 700 }}>
+                          <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', fontWeight: 700 }}>
                             <IcFileText size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Parecer / Notas Internas da Moderação:
                           </span>
                           {editingReportNoteId !== rep.id && (
@@ -2503,7 +2503,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               type="button"
                               onClick={() => handleUpdateReport(rep.id, 'in_review')}
                               className="btn-outline"
-                              style={{ padding: '5px 10px', fontSize: '0.72rem', color: '#058560', borderColor: 'rgba(185,134,0, 0.3)' }}
+                              style={{ padding: '5px 10px', fontSize: '0.72rem', color: '#058560', borderColor: 'rgba(11, 22, 40, 0.18)' }}
                             >
                               Marcar Em Análise
                             </button>
@@ -2576,7 +2576,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                   fontSize: '0.72rem',
                                   color: '#B3261E',
                                   borderColor: 'rgba(179,38,30, 0.4)',
-                                  background: 'rgba(179,38,30, 0.08)',
+                                  background: 'rgba(11, 22, 40, 0.06)',
                                   display: 'flex',
                                   alignItems: 'center',
                                   gap: '4px'
@@ -2662,12 +2662,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <div style={{ fontSize: '0.74rem', color: '#8A94A8', marginTop: '2px' }}>Baseado em {totalRatings} avaliações</div>
               </div>
 
-              <div style={{ padding: '16px', borderRadius: '6px', background: 'rgba(179,38,30, 0.06)', border: '1px solid rgba(179,38,30, 0.25)' }}>
-                <div style={{ fontSize: '0.78rem', color: '#fca5a5', fontWeight: 700 }}>NOTAS BAIXAS (1 A 3 ESTRELAS)</div>
+              <div style={{ padding: '16px', borderRadius: '6px', background: 'rgba(11, 22, 40, 0.06)', border: '1px solid rgba(11, 22, 40, 0.06)' }}>
+                <div style={{ fontSize: '0.78rem', color: '#B3261E', fontWeight: 700 }}>NOTAS BAIXAS (1 A 3 ESTRELAS)</div>
                 <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#B3261E', marginTop: '4px' }}>
                   {lowRatings.length}
                 </div>
-                <div style={{ fontSize: '0.74rem', color: '#CBD5E1', marginTop: '2px' }}>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
                   {lowRatings.length > 0 ? 'Requerem intervenção preventiva' : 'Nenhuma avaliação negativa'}
                 </div>
               </div>
@@ -2677,7 +2677,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#058560', marginTop: '4px' }}>
                   {highRatings.length}
                 </div>
-                <div style={{ fontSize: '0.74rem', color: '#CBD5E1', marginTop: '2px' }}>
+                <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
                   {totalRatings > 0 ? `${((highRatings.length / totalRatings) * 100).toFixed(0)}% de aprovação` : '100%'}
                 </div>
               </div>
@@ -2750,7 +2750,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       style={{
                         padding: '18px',
                         borderRadius: '6px',
-                        background: isLow ? 'rgba(179,38,30, 0.04)' : 'rgba(255, 255, 255, 0.02)',
+                        background: isLow ? 'rgba(11, 22, 40, 0.06)' : 'rgba(255, 255, 255, 0.02)',
                         border: `1px solid ${isLow ? 'rgba(179,38,30, 0.35)' : 'rgba(255, 255, 255, 0.08)'}`,
                         display: 'flex',
                         flexDirection: 'column',
@@ -2775,7 +2775,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                             fontWeight: 800,
                             padding: '3px 8px',
                             borderRadius: '4px',
-                            background: isLow ? 'rgba(179,38,30, 0.2)' : 'rgba(62,142,90, 0.2)',
+                            background: isLow ? 'rgba(11, 22, 40, 0.06)' : 'rgba(62,142,90, 0.2)',
                             color: isLow ? '#f87171' : '#4CC9A0'
                           }}>
                             {item.score}.0 / 5.0
@@ -2800,7 +2800,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
                         <div style={{ padding: '8px 12px', borderRadius: '4px', background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.04)' }}>
                           <div style={{ fontSize: '0.68rem', color: '#8A94A8', fontWeight: 700, textTransform: 'uppercase' }}>Avaliado</div>
-                          <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#8FA3C0', marginTop: '2px' }}>{item.toUserName}</div>
+                          <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', marginTop: '2px' }}>{item.toUserName}</div>
                         </div>
                       </div>
 
@@ -2820,7 +2820,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       {/* Ações Moderativas em caso de Nota Baixa */}
                       {isLow && (
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', paddingTop: '8px', borderTop: '1px solid rgba(179,38,30, 0.2)' }}>
-                          <span style={{ fontSize: '0.74rem', color: '#fca5a5', fontWeight: 600 }}>
+                          <span style={{ fontSize: '0.74rem', color: '#B3261E', fontWeight: 600 }}>
                             <IcTriangleAlert size={14} style={{ verticalAlign: '-2px', flexShrink: 0 }} /> Nota insatisfatória. Ações disciplinares disponíveis:
                           </span>
 
@@ -2844,7 +2844,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 loadAdminData();
                               }}
                               className="btn-outline"
-                              style={{ padding: '4px 10px', fontSize: '0.74rem', color: '#058560', borderColor: 'rgba(185,134,0, 0.4)' }}
+                              style={{ padding: '4px 10px', fontSize: '0.74rem', color: '#058560', borderColor: 'rgba(11, 22, 40, 0.18)' }}
                             >
                               Registrar Advertência
                             </button>
@@ -2894,8 +2894,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             alignItems: 'center',
             flexWrap: 'wrap',
             gap: '14px',
-            background: 'rgba(217,119,6, 0.1)',
-            borderColor: 'rgba(185,134,0, 0.3)'
+            background: 'rgba(11, 22, 40, 0.06)',
+            borderColor: 'rgba(11, 22, 40, 0.18)'
           }}>
             <div>
               <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fff', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -2936,7 +2936,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   gap: '8px',
                   background: '#058560',
                   color: '#000',
-                  boxShadow: '0 4px 14px rgba(185,134,0, 0.4)'
+                  boxShadow: '0 4px 14px rgba(11, 22, 40, 0.18)'
                 }}
               >
                 <Save size={18} />
@@ -2953,7 +2953,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <div style={{
-                    background: 'rgba(217,119,6, 0.15)',
+                    background: 'rgba(11, 22, 40, 0.06)',
                     padding: '8px',
                     borderRadius: '4px',
                     color: '#058560'
@@ -3066,10 +3066,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 {/* 3. CAMPO PRINCIPAL: O QUE FALTA DEFINIR (VAPID KEY) */}
                 <div style={{
                   background: !systemSettings.firebase.vapidKey 
-                    ? (theme === 'light' ? '#fffbeb' : 'rgba(185,134,0, 0.08)') 
+                    ? (theme === 'light' ? '#fffbeb' : 'rgba(11, 22, 40, 0.18)') 
                     : (theme === 'light' ? '#F1FAF6' : 'rgba(62,142,90, 0.05)'),
                   border: !systemSettings.firebase.vapidKey 
-                    ? (theme === 'light' ? '1px solid #fcd34d' : '1px solid rgba(185,134,0, 0.4)') 
+                    ? (theme === 'light' ? '1px solid #fcd34d' : '1px solid rgba(11, 22, 40, 0.18)') 
                     : (theme === 'light' ? '1px solid #86efac' : '1px solid rgba(62,142,90, 0.3)'),
                   borderRadius: '6px',
                   padding: '14px 16px',
@@ -3086,7 +3086,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       fontSize: '0.68rem',
                       padding: '2px 8px',
                       borderRadius: '4px',
-                      background: !systemSettings.firebase.vapidKey ? 'rgba(185,134,0, 0.2)' : 'rgba(62,142,90, 0.2)',
+                      background: !systemSettings.firebase.vapidKey ? 'rgba(11, 22, 40, 0.18)' : 'rgba(62,142,90, 0.2)',
                       color: !systemSettings.firebase.vapidKey ? (theme === 'light' ? '#b45309' : '#058560') : '#058560',
                       fontWeight: 800
                     }}>
@@ -3110,7 +3110,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     style={{
                       width: '100%',
                       fontSize: '0.85rem',
-                      borderColor: !systemSettings.firebase.vapidKey ? 'rgba(185,134,0, 0.5)' : 'rgba(62,142,90, 0.4)',
+                      borderColor: !systemSettings.firebase.vapidKey ? 'rgba(11, 22, 40, 0.18)' : 'rgba(62,142,90, 0.4)',
                       background: theme === 'light' ? '#ffffff' : 'rgba(0, 0, 0, 0.3)',
                       color: 'var(--text-primary)'
                     }}
@@ -3188,7 +3188,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                         fontWeight: 700,
                         padding: '2px 8px',
                         borderRadius: '4px',
-                        background: pushDiagnostic.permission === 'granted' ? 'rgba(62,142,90, 0.2)' : 'rgba(179,38,30, 0.2)',
+                        background: pushDiagnostic.permission === 'granted' ? 'rgba(62,142,90, 0.2)' : 'rgba(11, 22, 40, 0.06)',
                         color: pushDiagnostic.permission === 'granted' ? '#058560' : '#B3261E'
                       }}>
                         Permissão no Navegador: {pushDiagnostic.permission === 'granted' ? 'Concedida' : pushDiagnostic.permission}
@@ -3522,7 +3522,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     borderRadius: '4px',
                     fontSize: '0.78rem',
                     fontWeight: 600,
-                    background: manualSendResult.success ? 'rgba(62,142,90, 0.15)' : 'rgba(179,38,30, 0.15)',
+                    background: manualSendResult.success ? 'rgba(62,142,90, 0.15)' : 'rgba(11, 22, 40, 0.06)',
                     color: manualSendResult.success ? '#058560' : '#B3261E',
                     border: manualSendResult.success ? '1px solid rgba(62,142,90, 0.3)' : '1px solid rgba(179,38,30, 0.3)'
                   }}>
@@ -3669,7 +3669,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           width: '32px',
                           height: '32px',
                           borderRadius: '4px',
-                          background: tok.role === 'driver' ? 'rgba(62,142,90, 0.15)' : tok.role === 'admin' ? 'rgba(139, 92, 246, 0.15)' : 'rgba(34,80,107, 0.15)',
+                          background: tok.role === 'driver' ? 'rgba(62,142,90, 0.15)' : tok.role === 'admin' ? 'rgba(11, 22, 40, 0.06)' : 'rgba(34,80,107, 0.15)',
                           color: tok.role === 'driver' ? '#058560' : tok.role === 'admin' ? '#8b5cf6' : '#1E3A5F',
                           display: 'flex',
                           alignItems: 'center',
@@ -3875,11 +3875,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 {systemSettings.paymentGateway.activeGateway === 'asaas' ? (
                   <div>
-                    <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#E2E8F0', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+                    <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
                       <Key size={15} color="#8FA3C0" />
                       <span>Chave de API do Asaas (API Key / Access Token)</span>
                     </label>
-                    <div style={{ padding: '10px 12px', borderRadius: '6px', border: '1px solid rgba(5,133,96,0.35)', background: 'rgba(5,133,96,0.08)', fontSize: '0.8rem', color: '#E2E8F0', lineHeight: 1.45 }}>
+                    <div style={{ padding: '10px 12px', borderRadius: '6px', border: '1px solid rgba(5,133,96,0.35)', background: 'rgba(5,133,96,0.08)', fontSize: '0.8rem', color: 'var(--text-primary)', lineHeight: 1.45 }}>
                       A chave do Asaas fica guardada <strong>só no servidor</strong> (variável <code>ASAAS_API_KEY</code> na Vercel) e não aparece mais aqui nem no banco de dados. O ambiente (teste ou produção) também é definido no servidor (<code>ASAAS_ENV</code>). Para trocar a chave, peça à Tecnologia.
                     </div>
                     <div style={{
@@ -3990,7 +3990,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   <div style={{
                     padding: '12px 14px',
                     borderRadius: '4px',
-                    background: gatewayHealthResult.operational ? 'rgba(62,142,90, 0.12)' : 'rgba(179,38,30, 0.12)',
+                    background: gatewayHealthResult.operational ? 'rgba(62,142,90, 0.12)' : 'rgba(11, 22, 40, 0.06)',
                     border: `1px solid ${gatewayHealthResult.operational ? 'rgba(62,142,90, 0.3)' : 'rgba(179,38,30, 0.3)'}`,
                     display: 'flex',
                     alignItems: 'flex-start',
@@ -4174,7 +4174,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="glass-panel" style={{ padding: '20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <div style={{
-                    background: dbConnected ? 'rgba(62,142,90, 0.15)' : 'rgba(179,38,30, 0.15)',
+                    background: dbConnected ? 'rgba(62,142,90, 0.15)' : 'rgba(11, 22, 40, 0.06)',
                     padding: '8px',
                     borderRadius: '4px',
                     color: dbConnected ? '#058560' : '#B3261E'
@@ -4308,7 +4308,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <div style={{
-                  background: systemSettings.insurance?.requireInsuranceToRequestRide ? 'rgba(62,142,90, 0.18)' : 'rgba(185,134,0, 0.18)',
+                  background: systemSettings.insurance?.requireInsuranceToRequestRide ? 'rgba(62,142,90, 0.18)' : 'rgba(11, 22, 40, 0.18)',
                   padding: '10px',
                   borderRadius: '6px',
                   color: systemSettings.insurance?.requireInsuranceToRequestRide ? '#058560' : '#058560'
@@ -4362,8 +4362,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               borderRadius: '6px',
               background: systemSettings.insurance?.requireInsuranceToRequestRide
                 ? 'rgba(62,142,90, 0.08)'
-                : 'rgba(185,134,0, 0.08)',
-              border: `1.5px solid ${systemSettings.insurance?.requireInsuranceToRequestRide ? 'rgba(62,142,90, 0.35)' : 'rgba(185,134,0, 0.35)'}`,
+                : 'rgba(11, 22, 40, 0.18)',
+              border: `1.5px solid ${systemSettings.insurance?.requireInsuranceToRequestRide ? 'rgba(62,142,90, 0.35)' : 'rgba(11, 22, 40, 0.18)'}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -4576,7 +4576,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     className="input-field"
                     style={{ width: '100%', fontSize: '0.85rem' }}
                   />
-                  <span style={{ fontSize: '0.7rem', color: '#8FA3C0', marginTop: '2px', display: 'block' }}>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--text-secondary)', marginTop: '2px', display: 'block' }}>
                     {formatCurrency(systemSettings.insurance?.costPerHour || 0.40)} / hora
                   </span>
                 </div>
@@ -4784,7 +4784,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 width: '46px',
                 height: '46px',
                 borderRadius: '50%',
-                background: 'rgba(179,38,30, 0.15)',
+                background: 'rgba(11, 22, 40, 0.06)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -5206,7 +5206,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       CEP
                     </label>
                     {isLoadingClientCep && (
-                      <span style={{ fontSize: '0.68rem', color: '#8FA3C0', fontWeight: 600 }}>
+                      <span style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
                         Buscando...
                       </span>
                     )}
@@ -5390,7 +5390,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div style={{
               padding: '18px 20px',
               borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
-              background: clientDeleteMode === 'definitive' ? 'rgba(179,38,30, 0.1)' : 'rgba(255,199,0, 0.1)',
+              background: clientDeleteMode === 'definitive' ? 'rgba(11, 22, 40, 0.06)' : 'rgba(255,199,0, 0.1)',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center'
@@ -5400,7 +5400,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   width: '38px',
                   height: '38px',
                   borderRadius: '50%',
-                  background: clientDeleteMode === 'definitive' ? 'rgba(179,38,30, 0.2)' : 'rgba(255,199,0, 0.2)',
+                  background: clientDeleteMode === 'definitive' ? 'rgba(11, 22, 40, 0.06)' : 'rgba(255,199,0, 0.2)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -5473,7 +5473,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 onClick={() => setClientDeleteMode('definitive')}
                 style={{
                   border: clientDeleteMode === 'definitive' ? '2px solid #B3261E' : '1px solid var(--border-subtle)',
-                  background: clientDeleteMode === 'definitive' ? 'rgba(179,38,30, 0.12)' : 'rgba(255, 255, 255, 0.02)',
+                  background: clientDeleteMode === 'definitive' ? 'rgba(11, 22, 40, 0.06)' : 'rgba(255, 255, 255, 0.02)',
                   borderRadius: '6px',
                   padding: '14px 16px',
                   cursor: 'pointer',
@@ -5495,7 +5495,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     <strong style={{ fontSize: '0.95rem', color: clientDeleteMode === 'definitive' ? '#f87171' : '#fff' }}>
                       <span aria-hidden="true" style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: '#B3261E', marginRight: 6 }} /> Exclusão Definitiva (Purga Total)
                     </strong>
-                    <span style={{ fontSize: '0.65rem', padding: '2px 8px', borderRadius: '4px', background: 'rgba(179,38,30, 0.2)', color: '#B3261E', fontWeight: 700 }}>
+                    <span style={{ fontSize: '0.65rem', padding: '2px 8px', borderRadius: '4px', background: 'rgba(11, 22, 40, 0.06)', color: '#B3261E', fontWeight: 700 }}>
                       Ação Irreversível
                     </span>
                   </div>
@@ -5507,7 +5507,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
               {clientDeleteMode === 'definitive' && (
                 <div style={{
-                  background: 'rgba(179,38,30, 0.15)',
+                  background: 'rgba(11, 22, 40, 0.06)',
                   border: '1px solid rgba(179,38,30, 0.4)',
                   borderRadius: '4px',
                   padding: '10px 14px',

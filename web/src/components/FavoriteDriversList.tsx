@@ -60,7 +60,7 @@ export function FavoriteDriversList({
             width: '36px',
             height: '36px',
             borderRadius: '4px',
-            background: 'rgba(179,38,30, 0.15)',
+            background: 'rgba(11, 22, 40, 0.06)',
             color: '#B3261E',
             display: 'flex',
             alignItems: 'center',
@@ -75,7 +75,7 @@ export function FavoriteDriversList({
                 Motoristas Favoritos
               </h2>
               {favorites.length > 0 && (
-                <span style={{ fontSize: '0.7rem', background: 'rgba(179,38,30, 0.2)', color: '#8E1B14', padding: '1px 6px', borderRadius: '4px', fontWeight: 800 }}>
+                <span style={{ fontSize: '0.7rem', background: 'rgba(11, 22, 40, 0.06)', color: '#8E1B14', padding: '1px 6px', borderRadius: '4px', fontWeight: 800 }}>
                   {favorites.length}
                 </span>
               )}
@@ -112,7 +112,7 @@ export function FavoriteDriversList({
             width: '64px',
             height: '64px',
             borderRadius: '50%',
-            background: 'rgba(179,38,30, 0.1)',
+            background: 'rgba(11, 22, 40, 0.06)',
             color: '#B3261E',
             display: 'flex',
             alignItems: 'center',
@@ -227,7 +227,7 @@ export function FavoriteDriversList({
                   onClick={(e) => handleToggleFavorite(driver.userId || driver.id, e)}
                   title="Remover dos favoritos"
                   style={{
-                    background: 'rgba(179,38,30, 0.15)',
+                    background: 'rgba(11, 22, 40, 0.06)',
                     border: '1px solid rgba(179,38,30, 0.3)',
                     color: '#B3261E',
                     width: '32px',

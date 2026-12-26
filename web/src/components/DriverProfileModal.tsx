@@ -106,7 +106,7 @@ export function DriverProfileModal({
               disabled={isFavoriting}
               title={isFav ? 'Remover dos favoritos' : 'Favoritar este motorista'}
               style={{
-                background: isFav ? 'rgba(179,38,30, 0.85)' : 'rgba(0, 0, 0, 0.3)',
+                background: isFav ? 'rgba(11, 22, 40, 0.06)' : 'rgba(0, 0, 0, 0.3)',
                 border: '1px solid rgba(255, 255, 255, 0.25)',
                 color: '#fff',
                 width: '36px',

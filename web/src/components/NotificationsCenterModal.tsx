@@ -193,10 +193,10 @@ export function NotificationsCenterModal({
           <div style={{
             padding: '10px 16px',
             background: effectivePermission === 'denied'
-              ? (isLight ? '#fffbeb' : 'rgba(185,134,0, 0.12)')
+              ? (isLight ? '#fffbeb' : 'rgba(11, 22, 40, 0.18)')
               : (isLight ? '#EAF0F8' : 'rgba(34,80,107, 0.12)'),
             borderBottom: effectivePermission === 'denied'
-              ? (isLight ? '1px solid #fef3c7' : '1px solid rgba(185,134,0, 0.25)')
+              ? (isLight ? '1px solid #fef3c7' : '1px solid rgba(11, 22, 40, 0.18)')
               : (isLight ? '1px solid #dbeafe' : '1px solid rgba(34,80,107, 0.25)'),
             display: 'flex',
             alignItems: 'center',
@@ -280,7 +280,7 @@ export function NotificationsCenterModal({
                 type="button"
                 onClick={onClearAll}
                 style={{
-                  background: isLight ? '#fef2f2' : 'rgba(179,38,30, 0.1)',
+                  background: isLight ? '#fef2f2' : 'rgba(11, 22, 40, 0.06)',
                   border: isLight ? '1px solid #fee2e2' : '1px solid rgba(179,38,30, 0.25)',
                   padding: '4px 10px',
                   borderRadius: '4px',

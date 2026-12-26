@@ -749,7 +749,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
       {/* MENSAGEM DE ERRO GERAL */}
       {errorMessage && (
         <div style={{
-          background: 'rgba(179,38,30, 0.15)',
+          background: 'rgba(11, 22, 40, 0.06)',
           border: '1px solid rgba(179,38,30, 0.4)',
           borderRadius: '6px',
           padding: '14px 16px',
@@ -1003,7 +1003,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
             <div style={{
               display: 'flex', alignItems: 'center', gap: '10px',
               padding: '12px 16px', borderRadius: '4px',
-              background: 'rgba(217,119,6, 0.1)', border: '1px solid rgba(255,199,0, 0.3)',
+              background: 'rgba(11, 22, 40, 0.06)', border: '1px solid rgba(255,199,0, 0.3)',
               color: '#7A4A00', fontSize: '0.85rem', marginBottom: '16px'
             }}>
               <Lock size={18} style={{ flexShrink: 0 }} />
@@ -1480,7 +1480,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
             <div style={{
               display: 'flex', alignItems: 'center', gap: '10px',
               padding: '12px 16px', borderRadius: '4px',
-              background: 'rgba(217,119,6, 0.1)', border: '1px solid rgba(255,199,0, 0.3)',
+              background: 'rgba(11, 22, 40, 0.06)', border: '1px solid rgba(255,199,0, 0.3)',
               color: '#7A4A00', fontSize: '0.85rem'
             }}>
               <Lock size={18} style={{ flexShrink: 0 }} />
@@ -1722,7 +1722,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
             borderRadius: '50%',
             background: verificationStatus === 'approved' 
               ? 'rgba(62,142,90, 0.2)' 
-              : 'rgba(185,134,0, 0.2)',
+              : 'rgba(11, 22, 40, 0.18)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
