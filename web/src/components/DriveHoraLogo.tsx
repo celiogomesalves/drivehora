@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import logoOption1 from '../assets/branding/logo_option_1.jpg';
 import logoOption2 from '../assets/branding/logo_option_2.jpg';
 import logoOption3 from '../assets/branding/logo_option_3.jpg';
@@ -42,153 +42,71 @@ export interface DriveHoraLogoProps {
 }
 
 /**
- * DriveHoraLogo - Identidade Visual Oficial DriveHora
- * Renderiza o conceito aprovado (Opções 1, 2, 3 ou Personalizada) com sincronização
- * em tempo real imediata para todos os usuários e atualização do favicon/ícones.
+ * DriveHoraLogo: ícone oficial do DriveHora (rotatória com faixas, carros nos dois sentidos e relógio ao centro, minimalista).
+ * Vetor simples, igual ao favicon e ao ícone de instalação. As props de opção
+ * e logo personalizada ficam só por compatibilidade e não mudam o desenho.
  */
-export const DriveHoraLogo: React.FC<DriveHoraLogoProps> = ({
-  size = 38,
-  option,
-  customUrl,
-  style,
-  className
-}) => {
-  const [activeOption, setActiveOption] = useState<1 | 2 | 3 | 'custom'>(() => {
-    if (option && (option === 1 || option === 2 || option === 3 || option === 'custom')) return option;
-    try {
-      const dedicated = typeof window !== 'undefined' ? localStorage.getItem('drivehora_selected_logo_option') : null;
-      if (dedicated === '1' || dedicated === '2' || dedicated === '3') {
-        return Number(dedicated) as 1 | 2 | 3;
-      }
-      if (dedicated === 'custom') {
-        return 'custom';
-      }
-      const raw = typeof window !== 'undefined' ? localStorage.getItem('drivehora_system_settings_v1') : null;
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed.branding?.logoOption) return parsed.branding.logoOption;
-      }
-    } catch {}
-    return 2;
-  });
-
-  const [activeCustomUrl, setActiveCustomUrl] = useState<string | undefined>(() => {
-    if (customUrl) return customUrl;
-    try {
-      const dedicated = typeof window !== 'undefined' ? localStorage.getItem('drivehora_custom_logo_url') : null;
-      if (dedicated) return dedicated;
-      const raw = typeof window !== 'undefined' ? localStorage.getItem('drivehora_system_settings_v1') : null;
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed.branding?.customLogoUrl) return parsed.branding.customLogoUrl;
-      }
-    } catch {}
-    return undefined;
-  });
-
-  // Reatividade imediata para alterações de props
-  useEffect(() => {
-    if (option && (option === 1 || option === 2 || option === 3 || option === 'custom')) {
-      setActiveOption(option);
-    }
-  }, [option]);
-
-  useEffect(() => {
-    if (customUrl) {
-      setActiveCustomUrl(customUrl);
-    }
-  }, [customUrl]);
-
-  // Escuta atualizações locais, de outras abas e canais em tempo real
-  useEffect(() => {
-    const handleSettingsUpdated = (e: any) => {
-      try {
-        const dedicated = localStorage.getItem('drivehora_selected_logo_option');
-        if (dedicated === '1' || dedicated === '2' || dedicated === '3') {
-          setActiveOption(Number(dedicated) as 1 | 2 | 3);
-        } else if (dedicated === 'custom') {
-          setActiveOption('custom');
-        }
-
-        const dedicatedUrl = localStorage.getItem('drivehora_custom_logo_url');
-        if (dedicatedUrl) {
-          setActiveCustomUrl(dedicatedUrl);
-        }
-      } catch {}
-
-      const opt = e.detail?.branding?.logoOption;
-      if (opt && (opt === 1 || opt === 2 || opt === 3 || opt === 'custom')) {
-        setActiveOption(opt);
-      }
-      const cUrl = e.detail?.branding?.customLogoUrl;
-      if (cUrl) {
-        setActiveCustomUrl(cUrl);
-      }
-    };
-
-    window.addEventListener('drivehora_settings_updated', handleSettingsUpdated);
-    window.addEventListener('storage', handleSettingsUpdated);
-    return () => {
-      window.removeEventListener('drivehora_settings_updated', handleSettingsUpdated);
-      window.removeEventListener('storage', handleSettingsUpdated);
-    };
-  }, []);
-
-  // Determinar a opção corrente (prop tem prioridade direta)
-  const currentOption: 1 | 2 | 3 | 'custom' = (option === 1 || option === 2 || option === 3 || option === 'custom')
-    ? option
-    : activeOption;
-
-  const currentCustomUrl = customUrl || activeCustomUrl;
-
-  // Imagem resolvida: se custom e tem URL, usa a URL; se custom sem URL, faz fallback para Opção 2
-  let currentImageSrc = LOGO_PRESET_IMAGES[2];
-  if (currentOption === 'custom' && currentCustomUrl) {
-    currentImageSrc = currentCustomUrl;
-  } else if (currentOption === 1 || currentOption === 2 || currentOption === 3) {
-    currentImageSrc = LOGO_PRESET_IMAGES[currentOption];
-  }
-
-  // Atualiza o favicon dinâmico do documento com a logo ativa
-  useEffect(() => {
-    if (currentImageSrc) {
-      updateDocumentFaviconAndIcons(currentImageSrc);
-    }
-  }, [currentImageSrc]);
-
-  return (
-    <div
-      className={className}
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        position: 'relative',
-        width: size,
-        height: size,
-        borderRadius: Math.round(size * 0.22),
-        background: '#090d16',
-        boxShadow: '0 3px 12px rgba(0, 0, 0, 0.35)',
-        border: '1px solid rgba(255, 255, 255, 0.12)',
-        flexShrink: 0,
-        overflow: 'hidden',
-        padding: '2px',
-        boxSizing: 'border-box',
-        ...style
-      }}
-    >
-      <img
-        key={`drivehora-logo-img-${currentOption}-${currentImageSrc.substring(0, 32)}`}
-        src={currentImageSrc}
-        alt={`DriveHora Logo Oficial (${currentOption === 'custom' ? 'Personalizada' : `Opção ${currentOption}`})`}
-        style={{
-          width: '100%',
-          height: '100%',
-          objectFit: 'contain',
-          borderRadius: Math.max(2, Math.round(size * 0.16)),
-          display: 'block'
-        }}
-      />
-    </div>
-  );
-};
+export const DriveHoraLogo: React.FC<DriveHoraLogoProps> = ({ size = 38, style, className }) => (
+  <svg
+    className={className}
+    width={size}
+    height={size}
+    viewBox="0 0 512 512"
+    role="img"
+    aria-label="DriveHora"
+    style={{ display: 'block', flexShrink: 0, ...style }}
+  >
+    <rect width="512" height="512" rx="112" fill="#0B1628" />
+    <circle cx="256" cy="256" r="142" fill="none" stroke="#F2F5FA" strokeWidth="96" />
+    <circle cx="256" cy="256" r="142" fill="none" stroke="#9AA6BD" strokeWidth="6" strokeDasharray="24 18" />
+    <g transform="translate(339.0 112.2) rotate(30) scale(.8)">
+    <rect x="-27" y="-23" width="17" height="9" rx="3" fill="#0B1628" />
+    <rect x="-27" y="14" width="17" height="9" rx="3" fill="#0B1628" />
+    <rect x="12" y="-23" width="17" height="9" rx="3" fill="#0B1628" />
+    <rect x="12" y="14" width="17" height="9" rx="3" fill="#0B1628" />
+    <path d="M-40 -11Q-40 -18 -31 -18L20 -18Q36 -16 41 -8L41 8Q36 16 20 18L-31 18Q-40 18 -40 11Z" fill="#06A273" />
+    <path d="M6 -13L21 -10L21 10L6 13Z" fill="#0B1628" />
+    <path d="M-27 -11L-17 -12L-17 12L-27 11Z" fill="#0B1628" />
+    <rect x="-6" y="-9" width="9" height="18" rx="3" fill="#06A273" opacity="0" />
+    <rect x="36" y="-14" width="5" height="7" rx="2" fill="#FFE08A" />
+    <rect x="36" y="7" width="5" height="7" rx="2" fill="#FFE08A" />
+    </g>
+    <g transform="translate(173.0 399.8) rotate(210) scale(.8)">
+    <rect x="-27" y="-23" width="17" height="9" rx="3" fill="#0B1628" />
+    <rect x="-27" y="14" width="17" height="9" rx="3" fill="#0B1628" />
+    <rect x="12" y="-23" width="17" height="9" rx="3" fill="#0B1628" />
+    <rect x="12" y="14" width="17" height="9" rx="3" fill="#0B1628" />
+    <path d="M-40 -11Q-40 -18 -31 -18L20 -18Q36 -16 41 -8L41 8Q36 16 20 18L-31 18Q-40 18 -40 11Z" fill="#06A273" />
+    <path d="M6 -13L21 -10L21 10L6 13Z" fill="#0B1628" />
+    <path d="M-27 -11L-17 -12L-17 12L-27 11Z" fill="#0B1628" />
+    <rect x="-6" y="-9" width="9" height="18" rx="3" fill="#06A273" opacity="0" />
+    <rect x="36" y="-14" width="5" height="7" rx="2" fill="#FFE08A" />
+    <rect x="36" y="7" width="5" height="7" rx="2" fill="#FFE08A" />
+    </g>
+    <g transform="translate(358.2 315.0) rotate(120) scale(-.8 .8)">
+    <rect x="-27" y="-23" width="17" height="9" rx="3" fill="#3A465F" />
+    <rect x="-27" y="14" width="17" height="9" rx="3" fill="#3A465F" />
+    <rect x="12" y="-23" width="17" height="9" rx="3" fill="#3A465F" />
+    <rect x="12" y="14" width="17" height="9" rx="3" fill="#3A465F" />
+    <path d="M-40 -11Q-40 -18 -31 -18L20 -18Q36 -16 41 -8L41 8Q36 16 20 18L-31 18Q-40 18 -40 11Z" fill="#0B1628" />
+    <path d="M6 -13L21 -10L21 10L6 13Z" fill="#CFD8E8" />
+    <path d="M-27 -11L-17 -12L-17 12L-27 11Z" fill="#CFD8E8" />
+    <rect x="-6" y="-9" width="9" height="18" rx="3" fill="#0B1628" opacity="0" />
+    <rect x="36" y="-14" width="5" height="7" rx="2" fill="#FFE08A" />
+    <rect x="36" y="7" width="5" height="7" rx="2" fill="#FFE08A" />
+    </g>
+    <g transform="translate(153.8 197.0) rotate(300) scale(-.8 .8)">
+    <rect x="-27" y="-23" width="17" height="9" rx="3" fill="#3A465F" />
+    <rect x="-27" y="14" width="17" height="9" rx="3" fill="#3A465F" />
+    <rect x="12" y="-23" width="17" height="9" rx="3" fill="#3A465F" />
+    <rect x="12" y="14" width="17" height="9" rx="3" fill="#3A465F" />
+    <path d="M-40 -11Q-40 -18 -31 -18L20 -18Q36 -16 41 -8L41 8Q36 16 20 18L-31 18Q-40 18 -40 11Z" fill="#0B1628" />
+    <path d="M6 -13L21 -10L21 10L6 13Z" fill="#CFD8E8" />
+    <path d="M-27 -11L-17 -12L-17 12L-27 11Z" fill="#CFD8E8" />
+    <rect x="-6" y="-9" width="9" height="18" rx="3" fill="#0B1628" opacity="0" />
+    <rect x="36" y="-14" width="5" height="7" rx="2" fill="#FFE08A" />
+    <rect x="36" y="7" width="5" height="7" rx="2" fill="#FFE08A" />
+    </g>
+    <path d="M256 216v40l28 20" fill="none" stroke="#06A273" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
