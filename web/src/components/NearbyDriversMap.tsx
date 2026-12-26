@@ -31,6 +31,27 @@ export function NearbyDriversMap({
   const userInteractedRef = useRef(false);
   const [gpsFixed, setGpsFixed] = useState(false);
 
+  // Celular: alterna entre a visão do mapa e a lista de motoristas
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches);
+  const [mobileView, setMobileView] = useState<'map' | 'list'>('map');
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const onChange = () => setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  const showMap = !isMobile || mobileView === 'map';
+  const showList = !isMobile || mobileView === 'list';
+  useEffect(() => {
+    if (!showMap) return;
+    const t = setTimeout(() => {
+      if (!mapInstanceRef.current) return;
+      mapInstanceRef.current.invalidateSize();
+      if (!userInteractedRef.current) fitMapToAllDriversRef.current(false, onlineDriversRef.current, userLocationRef.current);
+    }, 120);
+    return () => clearTimeout(t);
+  }, [showMap]);
+
   const [userLocation, setUserLocation] = useState<Coordinates>({ latitude: -19.8157, longitude: -43.9542 }); // Default BH
   const userLocationRef = useRef<Coordinates>(userLocation);
   userLocationRef.current = userLocation;
@@ -81,6 +102,11 @@ export function NearbyDriversMap({
   // Focar em um motorista específico e abrir o popup
   const focusOnDriver = (driverId: string, lat: number, lng: number) => {
     if (!mapInstanceRef.current) return;
+    if (!showMap) {
+      setMobileView('map');
+      setTimeout(() => focusOnDriver(driverId, lat, lng), 250);
+      return;
+    }
     mapInstanceRef.current.flyTo([lat, lng], 16, { duration: 1.0 });
     const marker = driverMarkersRef.current.get(driverId);
     if (marker) {
@@ -406,6 +432,11 @@ export function NearbyDriversMap({
 
   const driversListRef = useRef<HTMLDivElement | null>(null);
   const scrollToDriversList = () => {
+    if (isMobile) {
+      setMobileView('list');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     driversListRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
@@ -433,8 +464,39 @@ export function NearbyDriversMap({
         </div>
       </div>
 
+      {/* Celular: escolher entre Mapa e Lista de motoristas */}
+      {isMobile && (
+        <div role="tablist" aria-label="Visualização do radar" style={{ display: 'flex', gap: '6px', padding: '4px', borderRadius: '8px', background: 'rgba(100, 116, 139, 0.18)' }}>
+          {([
+            { id: 'map', label: 'Mapa' },
+            { id: 'list', label: `Lista (${onlineDrivers.length})` }
+          ] as const).map(t => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={mobileView === t.id}
+              onClick={() => setMobileView(t.id)}
+              style={{
+                flex: 1,
+                padding: '9px 10px',
+                borderRadius: '6px',
+                border: 'none',
+                cursor: 'pointer',
+                fontSize: '0.82rem',
+                fontWeight: 800,
+                background: mobileView === t.id ? '#058560' : 'transparent',
+                color: mobileView === t.id ? '#ffffff' : 'var(--text-secondary)'
+              }}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Mapa Interativo Estável com Controles de Auto-Zoom */}
-      <div className="glass-panel radar-map-container-card" style={{ padding: '0', overflow: 'hidden', position: 'relative', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+      <div className="glass-panel radar-map-container-card" style={{ display: showMap ? undefined : 'none', padding: '0', overflow: 'hidden', position: 'relative', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
         <div 
           ref={mapContainerRef} 
           className="radar-map-wrapper"
@@ -480,7 +542,7 @@ export function NearbyDriversMap({
       </div>
 
       {/* Lista de Motoristas Disponíveis */}
-      <div ref={driversListRef} style={{ scrollMarginTop: '80px' }}>
+      <div ref={driversListRef} style={{ scrollMarginTop: '80px', display: showList ? undefined : 'none' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
           <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
             <ShieldCheck size={20} color="#058560" />
