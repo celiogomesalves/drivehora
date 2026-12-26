@@ -2787,3 +2787,23 @@ html.theme-light .address-suggestion-item:hover {
 }
 .header-tab-btn .notif-circle { background: #6B7690; border-color: #6B7690; }
 .header-tab-btn .notif-circle.has-unread { background: #B3261E; border-color: #B3261E; }
+
+/* Indicador de motoristas visíveis com o mesmo formato do botão Enquadrar */
+.radar-floating-badge {
+  border: 1px solid rgba(11, 22, 40, 0.5);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  gap: 5px;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+}
+.radar-floating-btn { justify-content: center; box-sizing: border-box; }
+.radar-floating-badge-text strong { font-weight: 700 !important; }
+html.theme-light .radar-floating-badge {
+  border: 1px solid #0B1628 !important;
+  color: #0B1628 !important;
+  box-shadow: 0 4px 12px rgba(11, 22, 40, 0.15) !important;
+}

@@ -447,7 +447,7 @@ export function NearbyDriversMap({
           right: '12px',
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'flex-end',
+          alignItems: 'stretch',
           gap: '6px',
           zIndex: 500
         }}>
