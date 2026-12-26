@@ -45,6 +45,7 @@ export const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
   const [city, setCity] = useState(draft?.city || initialProfile?.city || '');
   const [state, setState] = useState(draft?.state || initialProfile?.state || '');
   const [isLoadingCep, setIsLoadingCep] = useState(false);
+  const [cepNotFound, setCepNotFound] = useState(false);
   const [cepSuccess, setCepSuccess] = useState(Boolean(draft?.street || initialProfile?.street));
   const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -74,6 +75,7 @@ export const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
     const formatted = formatCep(e.target.value);
     setCep(formatted);
     setCepSuccess(false);
+    setCepNotFound(false);
 
     const clean = formatted.replace(/\D/g, '');
     if (clean.length === 8) {
@@ -86,6 +88,14 @@ export const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
         setCity(result.localidade || '');
         setState(result.uf || '');
         setCepSuccess(true);
+      } else {
+        // CEP sem endereço: limpa os campos preenchidos e avisa
+        setStreet('');
+        setNeighborhood('');
+        setCity('');
+        setState('');
+        setComplement('');
+        setCepNotFound(true);
       }
     }
   };
@@ -252,9 +262,15 @@ export const ClientOnboarding: React.FC<ClientOnboardingProps> = ({
                 placeholder="00000-000"
                 maxLength={9}
                 required
+                style={cepNotFound ? { borderColor: '#B3261E' } : undefined}
               />
               <Search size={18} style={{ position: 'absolute', right: '14px', top: '13px', color: 'var(--text-muted)' }} />
             </div>
+            {cepNotFound && (
+              <div role="alert" style={{ marginTop: '6px', fontSize: '0.78rem', fontWeight: 600, color: '#B3261E' }}>
+                CEP não encontrado. Confira o número digitado; os campos de endereço foram limpos.
+              </div>
+            )}
           </div>
 
           {/* Campos Preenchidos Automaticamente */}

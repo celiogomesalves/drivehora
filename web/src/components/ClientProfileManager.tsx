@@ -95,6 +95,12 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
           numberInputRef.current?.focus();
         }, 80);
       } else {
+        // CEP sem endereço: limpa os campos preenchidos e avisa
+        setStreet('');
+        setNeighborhood('');
+        setCity('');
+        setState('');
+        setComplement('');
         setCepNotFound(true);
       }
     }
@@ -534,7 +540,7 @@ export const ClientProfileManager: React.FC<ClientProfileManagerProps> = ({
               </div>
               {cepNotFound && (
                 <p style={{ margin: '4px 0 0', fontSize: '0.7rem', color: '#B3261E' }}>
-                  CEP não encontrado. Preencha os campos abaixo manualmente.
+                  CEP não encontrado. Os campos de endereço foram limpos: confira o CEP ou preencha manualmente.
                 </p>
               )}
             </div>
