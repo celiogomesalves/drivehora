@@ -36,6 +36,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
   const [showTermsModal, setShowTermsModal] = useState(false);
   const [termsModalTab, setTermsModalTab] = useState<'terms' | 'privacy'>('terms');
   const [termsError, setTermsError] = useState(false);
+  const [formError, setFormError] = useState('');
 
   // Estado para detecção de sessão concorrente em outro aparelho
   const [concurrentSessionData, setConcurrentSessionData] = useState<{
@@ -82,6 +83,21 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
 
     // Buscar se o usuário já possui cadastro prévio no banco
     const existingProfile = await dbFindProfileByEmail(cleanEmail);
+
+    // Nome obrigatório: nenhum cadastro novo pode nascer sem nome real (nunca "Passageiro DriveHora")
+    if (!isAdmin) {
+      if (isSignUp && (fullName.trim().split(/\s+/).filter(Boolean).length < 2 || /^passageiro drivehora$/i.test(fullName.trim()))) {
+        setFormError('Informe seu nome completo (nome e sobrenome) para criar a conta.');
+        setIsLoading(false);
+        return;
+      }
+      if (!isSignUp && !existingProfile) {
+        setFormError('Este e-mail ainda não tem cadastro. Clique em "Cadastre-se gratuitamente" e informe seu nome completo.');
+        setIsLoading(false);
+        return;
+      }
+    }
+    setFormError('');
     const userId = existingProfile?.id || generateUserIdFromEmail(cleanEmail);
     const localToken = getLocalSessionToken();
     const deviceSignature = getFullDeviceSignature();
@@ -475,6 +491,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                 )}
               </label>
             </div>
+
+            {formError && (
+              <div role="alert" style={{ background: 'rgba(179,38,30,0.12)', border: '1px solid #B3261E', color: '#B3261E', borderRadius: '6px', padding: '10px 12px', fontSize: '0.82rem', fontWeight: 600 }}>
+                {formError}
+              </div>
+            )}
 
             <button
               type="submit"
