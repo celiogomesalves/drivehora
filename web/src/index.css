@@ -2740,3 +2740,33 @@ html.theme-light .address-suggestion-item:hover {
   padding: 2px 8px;
   border-radius: 4px;
 }
+
+/* Notificações: círculo com contador no celular */
+.notif-circle { display: none; }
+@media (max-width: 768px) {
+  .notif-desktop-content { display: none !important; }
+  .notif-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    border: 1px solid var(--border-color, rgba(128,128,128,0.4));
+    color: var(--text-primary);
+    box-sizing: border-box;
+  }
+  .notif-circle.has-unread {
+    background: #B3261E;
+    border-color: #B3261E;
+    color: #fff;
+  }
+  .header-tab-btn:has(.notif-circle) {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+}

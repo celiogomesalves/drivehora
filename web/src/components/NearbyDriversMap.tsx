@@ -28,6 +28,8 @@ export function NearbyDriversMap({
   const driverMarkersRef = useRef<Map<string, L.Marker>>(new Map());
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const hasInitialFittedRef = useRef(false);
+  const userInteractedRef = useRef(false);
+  const [gpsFixed, setGpsFixed] = useState(false);
 
   const [userLocation, setUserLocation] = useState<Coordinates>({ latitude: -19.8157, longitude: -43.9542 }); // Default BH
   const userLocationRef = useRef<Coordinates>(userLocation);
@@ -100,6 +102,7 @@ export function NearbyDriversMap({
       .then(coords => {
         setUserLocation(coords);
         userLocationRef.current = coords;
+        setGpsFixed(true);
         if (mapInstanceRef.current && !hasInitialFittedRef.current) {
           hasInitialFittedRef.current = true;
           fitMapToAllDriversRef.current(true, undefined, coords);
@@ -260,6 +263,30 @@ export function NearbyDriversMap({
       }
     };
   }, []); // Inicializa o mapa UMA ÚNICA VEZ no mount (sem destruir/recriar o mapa no GPS)
+
+  // 4.0 Se o passageiro mexer no mapa, para de reenquadrar sozinho
+  useEffect(() => {
+    const el = mapContainerRef.current;
+    if (!el) return;
+    const mark = () => { userInteractedRef.current = true; };
+    el.addEventListener('pointerdown', mark);
+    el.addEventListener('wheel', mark, { passive: true });
+    return () => {
+      el.removeEventListener('pointerdown', mark);
+      el.removeEventListener('wheel', mark);
+    };
+  }, []);
+
+  // 4.2 Enquadramento automático ao abrir o radar: reaplica quando chega o GPS ou muda o grupo de motoristas, até o passageiro mexer no mapa
+  const driversKey = onlineDrivers.map(d => d.id).sort().join(',');
+  useEffect(() => {
+    if (userInteractedRef.current || !mapInstanceRef.current) return;
+    const timer = setTimeout(() => {
+      if (userInteractedRef.current || !mapInstanceRef.current) return;
+      fitMapToAllDriversRef.current(true, onlineDriversRef.current, userLocationRef.current);
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [driversKey, gpsFixed]);
 
   // 4.1 Enquadramento automático garantido na primeira carga com motoristas
   useEffect(() => {

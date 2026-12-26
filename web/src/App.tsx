@@ -3143,20 +3143,25 @@ export function App() {
                 gap: '6px'
               }}
             >
-              <Bell size={14} />
-              <span className="hide-on-mobile">Notificações</span>
-              {unreadNotificationsCount > 0 && (
-                <span style={{
-                  background: '#B3261E',
-                  color: '#ffffff',
-                  fontSize: '0.65rem',
-                  fontWeight: 800,
-                  padding: '1px 6px',
-                  borderRadius: '4px'
-                }}>
-                  {unreadNotificationsCount}
-                </span>
-              )}
+              <span className="notif-desktop-content" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <Bell size={14} />
+                <span className="hide-on-mobile">Notificações</span>
+                {unreadNotificationsCount > 0 && (
+                  <span style={{
+                    background: '#B3261E',
+                    color: '#ffffff',
+                    fontSize: '0.65rem',
+                    fontWeight: 800,
+                    padding: '1px 6px',
+                    borderRadius: '4px'
+                  }}>
+                    {unreadNotificationsCount}
+                  </span>
+                )}
+              </span>
+              <span className={`notif-circle ${unreadNotificationsCount > 0 ? 'has-unread' : ''}`} aria-label={`${unreadNotificationsCount} notificações`}>
+                {unreadNotificationsCount > 0 ? (unreadNotificationsCount > 99 ? '99+' : unreadNotificationsCount) : <Bell size={14} />}
+              </span>
             </button>
 
             {/* Saldo Discreto do Passageiro com Toggle de Ocultar/Exibir (Eye) */}
