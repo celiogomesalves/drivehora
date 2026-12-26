@@ -2721,6 +2721,9 @@ export function App() {
             }
             setCurrentUser(user);
             setIsLoadingProfile(false);
+            // Recarrega já autenticado: todos os dados do app passam a ser lidos com a sessão do usuário
+            try { localStorage.setItem('drivehora_active_tab', user.role === 'driver' ? 'driver' : user.role === 'admin' ? 'admin' : 'client'); } catch {}
+            setTimeout(() => window.location.reload(), 200);
           }}
         />
         {forcedLogoutNotice && (

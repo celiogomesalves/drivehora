@@ -17,7 +17,7 @@ import {
 } from '../utils/sessionHelper';
 import { TermsAndPrivacyModal } from './TermsAndPrivacyModal';
 import { PasswordInput } from './PasswordInput';
-import { authLogin, authEnviarCodigo, authConfirmarCodigoDefinirSenha, authTraduzErro } from '../services/authService';
+import { authLogin, authSair, authEnviarCodigo, authConfirmarCodigoDefinirSenha, authTraduzErro } from '../services/authService';
 
 interface LoginPageProps {
   onLoginSuccess: (user: UserProfile) => void;
@@ -58,10 +58,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
 
     setLocalSessionToken(sessionToken);
     localStorage.setItem('drivehora_current_user', JSON.stringify(user));
-    setIsLoading(false);
-    onLoginSuccess(user);
 
-    // Salva no banco de dados em segundo plano com timeout para não atrasar a renderização da interface
+    // Grava a sessão no banco antes de abrir o app (o app recarrega logo depois do login)
     try {
       await Promise.allSettled([
         dbSaveProfile(user, { keepStoredRole: keepRole }),
@@ -70,6 +68,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
     } catch (e) {
       console.warn('Erro ao sincronizar sessão com o banco:', e);
     }
+    setIsLoading(false);
+    onLoginSuccess(user);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -93,9 +93,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
     }
     const isAdmin = isSuperAdminEmail(cleanEmail);
 
-    // Buscar se o usuário já possui cadastro prévio no banco
-    const existingProfile = await dbFindProfileByEmail(cleanEmail);
-
     // ETAPA 2: código recebido por e-mail + nova senha
     if (codeStep) {
       if (newPassword.length < 8) {
@@ -110,8 +107,16 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
         setIsLoading(false);
         return;
       }
+      // Já autenticado: agora o perfil pode ser lido
+      const profile = await dbFindProfileByEmail(cleanEmail);
+      if (!profile && codeStep.mode === 'recover' && !isAdmin) {
+        await authSair();
+        setFormError('Este e-mail ainda não tem cadastro. Clique em "Cadastre-se gratuitamente" e informe seu nome completo.');
+        setIsLoading(false);
+        return;
+      }
       setFormError('');
-      await finishLogin(cleanEmail, existingProfile, codeStep.mode === 'signup');
+      await finishLogin(cleanEmail, profile, !profile);
       setCodeStep(null); setCode(''); setNewPassword('');
       return;
     }
@@ -123,20 +128,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
         setIsLoading(false);
         return;
       }
-      if (existingProfile) {
-        setFormError('Este e-mail já tem cadastro. Volte para "Entrar" e use "Primeiro acesso ou esqueci minha senha".');
-        setIsLoading(false);
-        return;
-      }
     }
 
-    // ENTRAR: e-mail e senha de verdade
+    // ENTRAR: e-mail e senha de verdade (o perfil só é lido depois de autenticado)
     if (!isSignUp) {
-      if (!existingProfile && !isAdmin) {
-        setFormError('Este e-mail ainda não tem cadastro. Clique em "Cadastre-se gratuitamente" e informe seu nome completo.');
-        setIsLoading(false);
-        return;
-      }
       try {
         await authLogin(cleanEmail, password);
       } catch (err) {
@@ -144,14 +139,21 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
         setIsLoading(false);
         return;
       }
+      const profile = await dbFindProfileByEmail(cleanEmail);
+      if (!profile && !isAdmin) {
+        await authSair();
+        setFormError('Este e-mail ainda não tem cadastro. Clique em "Cadastre-se gratuitamente" e informe seu nome completo.');
+        setIsLoading(false);
+        return;
+      }
       setFormError('');
-      await finishLogin(cleanEmail, existingProfile, false);
+      await finishLogin(cleanEmail, profile, false);
       return;
     }
 
     // CADASTRO: confirma o e-mail por código antes de criar a senha
     try {
-      const userId = existingProfile?.id || generateUserIdFromEmail(cleanEmail);
+      const userId = generateUserIdFromEmail(cleanEmail);
       await authEnviarCodigo(userId, cleanEmail);
       setCodeStep({ userId, email: cleanEmail, mode: 'signup' });
       setFormError('');
@@ -161,19 +163,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
     setIsLoading(false);
   };
 
-  // PRIMEIRO ACESSO / ESQUECI A SENHA: manda o código para o e-mail do perfil existente
+  // PRIMEIRO ACESSO / ESQUECI A SENHA: manda o código para o e-mail (o cadastro é conferido depois do código)
   const handleRecover = async () => {
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail) { setFormError('Digite seu e-mail acima e clique de novo.'); return; }
     setIsLoading(true);
     try {
-      const profile = await dbFindProfileByEmail(cleanEmail);
-      if (!profile && !isSuperAdminEmail(cleanEmail)) {
-        setFormError('Este e-mail ainda não tem cadastro. Clique em "Cadastre-se gratuitamente".');
-        setIsLoading(false);
-        return;
-      }
-      const userId = profile?.id || generateUserIdFromEmail(cleanEmail);
+      const userId = generateUserIdFromEmail(cleanEmail);
       await authEnviarCodigo(userId, cleanEmail);
       setCodeStep({ userId, email: cleanEmail, mode: 'recover' });
       setFormError('');
@@ -193,7 +189,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
     const user: UserProfile = {
       id: userId,
       email: cleanEmail,
-      fullName: (fullName.trim() || existingProfile?.fullName) || (isAdmin ? 'Administrador DriveHora' : selectedRole === 'client' ? 'Passageiro DriveHora' : 'Motorista Parceiro'),
+      fullName: ((existingProfile?.fullName && existingProfile.fullName !== 'Passageiro DriveHora' ? existingProfile.fullName : '') || fullName.trim() || existingProfile?.fullName) || (isAdmin ? 'Administrador DriveHora' : selectedRole === 'client' ? 'Passageiro DriveHora' : 'Motorista Parceiro'),
       role: selectedRole === 'client' ? 'client' : (existingProfile?.role || (isAdmin ? 'driver' : selectedRole)),
       phone: (phone.trim() ? formatPhone(phone) : existingProfile?.phone) || '',
       isAdmin: isAdmin,
