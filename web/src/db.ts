@@ -71,6 +71,7 @@ const parseOrString = (str: string): string[] => {
 class AppwriteQueryBuilder {
   private col: string;
   private op: Op = 'select';
+  private ignoreDup = false;
   private filters: string[] = [];
   private orders: string[] = [];
   private limitCount: number | null = null;
@@ -156,8 +157,9 @@ class AppwriteQueryBuilder {
     return this;
   }
 
-  upsert(recordOrRecords: any, _opts?: any) {
+  upsert(recordOrRecords: any, opts?: any) {
     this.op = 'upsert';
+    this.ignoreDup = Boolean(opts?.ignoreDuplicates);
     this.payload = recordOrRecords;
     return this;
   }
@@ -283,7 +285,16 @@ class AppwriteQueryBuilder {
           const id = rec.id ? String(rec.id) : ID.unique();
           const data = this.toPayload(rec);
           let doc: any;
-          if (this.op === 'upsert') {
+          if (this.op === 'upsert' && this.ignoreDup) {
+            // ignoreDuplicates: só cria se ainda não existir; nunca sobrescreve o que já está salvo
+            try {
+              doc = await appwriteDatabases.getDocument(APPWRITE_DATABASE_ID, colId, id);
+            } catch (e: any) {
+              if (e?.code === 404 || /could not be found|not found/i.test(String(e?.message))) {
+                doc = await this.writeDoc('create', id, data);
+              } else throw e;
+            }
+          } else if (this.op === 'upsert') {
             try {
               doc = await this.writeDoc('update', id, data);
             } catch (e: any) {

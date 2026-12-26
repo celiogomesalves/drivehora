@@ -123,7 +123,7 @@ export const dbFindProfileByEmail = async (email: string): Promise<UserProfile |
 };
 
 // 1. Salvar ou atualizar Perfil de Usuário (E sincronizar automaticamente em clients ou drivers)
-export const dbSaveProfile = async (profile: UserProfile): Promise<{ success: boolean; error?: string }> => {
+export const dbSaveProfile = async (profile: UserProfile, opts?: { keepStoredRole?: boolean }): Promise<{ success: boolean; error?: string }> => {
   try {
     localStorage.setItem(`drivehora_profile_${profile.id}`, JSON.stringify(profile));
   } catch (e) {}
@@ -140,6 +140,8 @@ export const dbSaveProfile = async (profile: UserProfile): Promise<{ success: bo
         avatar_url: profile.avatarUrl,
         updated_at: new Date().toISOString()
       };
+      // Login numa aba diferente (ex.: motorista entrando como passageiro) não pode trocar o papel gravado
+      if (opts?.keepStoredRole) delete upsertData.role;
 
       if (profile.activeSessionToken) {
         upsertData.active_session_token = profile.activeSessionToken;
@@ -160,7 +162,7 @@ export const dbSaveProfile = async (profile: UserProfile): Promise<{ success: bo
           user_id: profile.id,
           phone: profile.phone || '',
           is_profile_complete: true
-        }), 8000);
+        }, { onConflict: 'id', ignoreDuplicates: true }), 8000);
       } else if (profile.role === 'driver') {
         // APENAS cria a linha se ainda não existir — NUNCA sobrescreve o verification_status
         // pois ele é gerenciado exclusivamente pelo Admin

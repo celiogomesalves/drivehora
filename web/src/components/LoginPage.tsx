@@ -48,9 +48,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
   const [concurrentSessionData, setConcurrentSessionData] = useState<{
     user: UserProfile;
     existingDevice: string;
+    keepRole: boolean;
   } | null>(null);
 
-  const completeLogin = async (user: UserProfile, sessionToken: string, deviceName: string) => {
+  const completeLogin = async (user: UserProfile, sessionToken: string, deviceName: string, keepRole = false) => {
     user.activeSessionToken = sessionToken;
     user.activeDeviceName = deviceName;
     user.lastActiveAt = new Date().toISOString();
@@ -63,7 +64,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
     // Salva no banco de dados em segundo plano com timeout para não atrasar a renderização da interface
     try {
       await Promise.allSettled([
-        dbSaveProfile(user),
+        dbSaveProfile(user, { keepStoredRole: keepRole }),
         dbUpdateUserSession(user.id, sessionToken, deviceName)
       ]);
     } catch (e) {
@@ -219,13 +220,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
       setIsLoading(false);
       setConcurrentSessionData({
         user,
-        existingDevice: formatDeviceName(existingProfile?.activeDeviceName)
+        existingDevice: formatDeviceName(existingProfile?.activeDeviceName),
+        keepRole: Boolean(existingProfile)
       });
       return;
     }
 
     // Se for o mesmo aparelho, sessão expirada ou novo login, segue o login direto e renova a sessão
-    await completeLogin(user, localToken, deviceSignature);
+    await completeLogin(user, localToken, deviceSignature, Boolean(existingProfile));
   };
 
   // Forçar desconexão do outro aparelho e assumir acesso neste dispositivo
@@ -245,7 +247,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
 
     const sessionUser = concurrentSessionData.user;
     setConcurrentSessionData(null);
-    await completeLogin(sessionUser, newToken, deviceSignature);
+    await completeLogin(sessionUser, newToken, deviceSignature, concurrentSessionData.keepRole);
   };
 
   return (
