@@ -868,7 +868,8 @@ export function App() {
         secretKey: activeConf.secretKey,
         publicKey: activeConf.publicKey
       });
-      setGatewayOperational(res.operational);
+      // Em ambiente de testes (sandbox) a falha do gateway não bloqueia motoristas nem passageiros; em produção bloqueia
+      setGatewayOperational(res.operational || activeConf.environment !== 'production');
       setGatewayHealthMsg(res.message);
       return res;
     } catch {
