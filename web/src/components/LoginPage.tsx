@@ -16,6 +16,7 @@ import {
   isSameDevice, isSessionInactive 
 } from '../utils/sessionHelper';
 import { TermsAndPrivacyModal } from './TermsAndPrivacyModal';
+import { authLogin, authEnviarCodigo, authConfirmarCodigoDefinirSenha, authTraduzErro } from '../services/authService';
 
 interface LoginPageProps {
   onLoginSuccess: (user: UserProfile) => void;
@@ -37,6 +38,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
   const [termsModalTab, setTermsModalTab] = useState<'terms' | 'privacy'>('terms');
   const [termsError, setTermsError] = useState(false);
   const [formError, setFormError] = useState('');
+  // Passo do código por e-mail (cadastro, primeiro acesso ou esqueci a senha)
+  const [codeStep, setCodeStep] = useState<null | { userId: string; email: string; mode: 'signup' | 'recover' }>(null);
+  const [code, setCode] = useState('');
+  const [newPassword, setNewPassword] = useState('');
 
   // Estado para detecção de sessão concorrente em outro aparelho
   const [concurrentSessionData, setConcurrentSessionData] = useState<{
@@ -78,26 +83,107 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
     setTermsError(false);
     setIsLoading(true);
 
-    const cleanEmail = email.trim().toLowerCase() || (selectedRole === 'client' ? 'passageiro@drivehora.com' : 'motorista@drivehora.com');
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail) {
+      setFormError('Informe seu e-mail.');
+      setIsLoading(false);
+      return;
+    }
     const isAdmin = isSuperAdminEmail(cleanEmail);
 
     // Buscar se o usuário já possui cadastro prévio no banco
     const existingProfile = await dbFindProfileByEmail(cleanEmail);
 
+    // ETAPA 2: código recebido por e-mail + nova senha
+    if (codeStep) {
+      if (newPassword.length < 8) {
+        setFormError('A senha precisa ter no mínimo 8 caracteres.');
+        setIsLoading(false);
+        return;
+      }
+      try {
+        await authConfirmarCodigoDefinirSenha(codeStep.userId, code, newPassword, codeStep.mode === 'signup' ? fullName.trim() : undefined);
+      } catch (err) {
+        setFormError(authTraduzErro(err));
+        setIsLoading(false);
+        return;
+      }
+      setFormError('');
+      await finishLogin(cleanEmail, existingProfile, codeStep.mode === 'signup');
+      setCodeStep(null); setCode(''); setNewPassword('');
+      return;
+    }
+
     // Nome obrigatório: nenhum cadastro novo pode nascer sem nome real (nunca "Passageiro DriveHora")
-    if (!isAdmin) {
-      if (isSignUp && (fullName.trim().split(/\s+/).filter(Boolean).length < 2 || /^passageiro drivehora$/i.test(fullName.trim()))) {
+    if (isSignUp && !isAdmin) {
+      if (fullName.trim().split(/\s+/).filter(Boolean).length < 2 || /^passageiro drivehora$/i.test(fullName.trim())) {
         setFormError('Informe seu nome completo (nome e sobrenome) para criar a conta.');
         setIsLoading(false);
         return;
       }
-      if (!isSignUp && !existingProfile) {
-        setFormError('Este e-mail ainda não tem cadastro. Clique em "Cadastre-se gratuitamente" e informe seu nome completo.');
+      if (existingProfile) {
+        setFormError('Este e-mail já tem cadastro. Volte para "Entrar" e use "Primeiro acesso ou esqueci minha senha".');
         setIsLoading(false);
         return;
       }
     }
-    setFormError('');
+
+    // ENTRAR: e-mail e senha de verdade
+    if (!isSignUp) {
+      if (!existingProfile && !isAdmin) {
+        setFormError('Este e-mail ainda não tem cadastro. Clique em "Cadastre-se gratuitamente" e informe seu nome completo.');
+        setIsLoading(false);
+        return;
+      }
+      try {
+        await authLogin(cleanEmail, password);
+      } catch (err) {
+        setFormError(authTraduzErro(err) + ' Se este é seu primeiro acesso ou você esqueceu a senha, use o link abaixo.');
+        setIsLoading(false);
+        return;
+      }
+      setFormError('');
+      await finishLogin(cleanEmail, existingProfile, false);
+      return;
+    }
+
+    // CADASTRO: confirma o e-mail por código antes de criar a senha
+    try {
+      const userId = existingProfile?.id || generateUserIdFromEmail(cleanEmail);
+      await authEnviarCodigo(userId, cleanEmail);
+      setCodeStep({ userId, email: cleanEmail, mode: 'signup' });
+      setFormError('');
+    } catch (err) {
+      setFormError(authTraduzErro(err));
+    }
+    setIsLoading(false);
+  };
+
+  // PRIMEIRO ACESSO / ESQUECI A SENHA: manda o código para o e-mail do perfil existente
+  const handleRecover = async () => {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail) { setFormError('Digite seu e-mail acima e clique de novo.'); return; }
+    setIsLoading(true);
+    try {
+      const profile = await dbFindProfileByEmail(cleanEmail);
+      if (!profile && !isSuperAdminEmail(cleanEmail)) {
+        setFormError('Este e-mail ainda não tem cadastro. Clique em "Cadastre-se gratuitamente".');
+        setIsLoading(false);
+        return;
+      }
+      const userId = profile?.id || generateUserIdFromEmail(cleanEmail);
+      await authEnviarCodigo(userId, cleanEmail);
+      setCodeStep({ userId, email: cleanEmail, mode: 'recover' });
+      setFormError('');
+    } catch (err) {
+      setFormError(authTraduzErro(err));
+    }
+    setIsLoading(false);
+  };
+
+  // Depois de autenticado: monta o perfil, confere sessão única e conclui o login
+  const finishLogin = async (cleanEmail: string, existingProfile: any, isNewSignUp: boolean) => {
+    const isAdmin = isSuperAdminEmail(cleanEmail);
     const userId = existingProfile?.id || generateUserIdFromEmail(cleanEmail);
     const localToken = getLocalSessionToken();
     const deviceSignature = getFullDeviceSignature();
@@ -125,7 +211,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
       !isSameDevice(existingProfile?.activeDeviceName) &&
       !isSessionInactive(existingProfile?.lastActiveAt, 15) &&
       existingProfile.activeSessionToken !== localToken &&
-      !isSignUp
+      !isNewSignUp
     );
 
     if (isAnotherDevice) {
@@ -388,27 +474,84 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
                   style={{ paddingLeft: '38px' }}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  disabled={!!codeStep}
                   placeholder="seu.email@exemplo.com"
                   required
                 />
               </div>
             </div>
 
-            <div className="input-group">
-              <label>Senha</label>
-              <div style={{ position: 'relative' }}>
-                <Lock size={18} style={{ position: 'absolute', left: '12px', top: '13px', color: 'var(--text-muted)' }} />
-                <input
-                  type="password"
-                  className="custom-input"
-                  style={{ paddingLeft: '38px' }}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  required
-                />
+            {codeStep ? (
+              <>
+                <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+                  Enviamos um código de 6 dígitos para <strong>{codeStep.email}</strong>. Digite o código e crie sua senha.
+                </div>
+                <div className="input-group">
+                  <label>Código recebido por e-mail</label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    className="custom-input"
+                    value={code}
+                    onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    placeholder="000000"
+                    maxLength={6}
+                    required
+                  />
+                </div>
+                <div className="input-group">
+                  <label>Crie sua senha (mínimo 8 caracteres)</label>
+                  <div style={{ position: 'relative' }}>
+                    <Lock size={18} style={{ position: 'absolute', left: '12px', top: '13px', color: 'var(--text-muted)' }} />
+                    <input
+                      type="password"
+                      autoComplete="new-password"
+                      className="custom-input"
+                      style={{ paddingLeft: '38px' }}
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      placeholder="••••••••"
+                      minLength={8}
+                      required
+                    />
+                  </div>
+                </div>
+                <button type="button" onClick={() => { setCodeStep(null); setCode(''); setNewPassword(''); setFormError(''); }}
+                  style={{ background: 'none', border: 'none', color: 'var(--text-muted)', fontSize: '0.8rem', cursor: 'pointer', textDecoration: 'underline', padding: 0, textAlign: 'left' }}>
+                  Voltar
+                </button>
+              </>
+            ) : (
+              <div className="input-group">
+                <label>Senha</label>
+                <div style={{ position: 'relative' }}>
+                  <Lock size={18} style={{ position: 'absolute', left: '12px', top: '13px', color: 'var(--text-muted)' }} />
+                  <input
+                    type="password"
+                    autoComplete={isSignUp ? 'new-password' : 'current-password'}
+                    className="custom-input"
+                    style={{ paddingLeft: '38px' }}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    required={!isSignUp}
+                    disabled={isSignUp}
+                  />
+                </div>
+                {isSignUp && (
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '4px' }}>
+                    Você criará a senha no próximo passo, depois de confirmar o e-mail.
+                  </div>
+                )}
+                {!isSignUp && (
+                  <button type="button" onClick={handleRecover} disabled={isLoading}
+                    style={{ background: 'none', border: 'none', color: 'var(--verde, #058560)', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', textDecoration: 'underline', padding: 0, marginTop: '6px', textAlign: 'left' }}>
+                    Primeiro acesso ou esqueci minha senha
+                  </button>
+                )}
               </div>
-            </div>
+            )}
 
             {/* Aceite Obrigatório dos Termos de Uso e LGPD */}
             <div style={{
@@ -505,7 +648,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess, theme = 'd
               style={{ width: '100%', padding: '14px', marginTop: '6px', fontSize: '1rem' }}
             >
               <LogIn size={18} />
-              <span>{isSignUp ? 'Criar Conta' : 'Entrar no Sistema'}</span>
+              <span>{codeStep ? 'Confirmar e entrar' : (isSignUp ? 'Enviar código por e-mail' : 'Entrar no Sistema')}</span>
             </button>
           </form>
 

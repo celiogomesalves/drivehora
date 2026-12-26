@@ -15,6 +15,7 @@ import { getDb, getDbCredentials, saveDbCredentials, initGlobalDbConfig } from '
 import type { UserProfile, ClientProfile, DriverProfile, DriverPublicProfile } from './types/auth';
 import { isSuperAdminEmail, CURRENT_TERMS_VERSION } from './types/auth';
 import { LoginPage } from './components/LoginPage';
+import { authTemSessao, authSair } from './services/authService';
 import { DriveHoraLogo } from './components/DriveHoraLogo';
 import { ClientOnboarding } from './components/ClientOnboarding';
 import { DriverOnboarding } from './components/DriverOnboarding';
@@ -100,6 +101,24 @@ export function App() {
       return null;
     }
   });
+
+  // Sessão real: se o login salvo no aparelho não tem sessão válida no servidor, volta para a tela de login
+  useEffect(() => {
+    if (!currentUser) return;
+    let cancelado = false;
+    authTemSessao().then((ok) => {
+      if (cancelado || ok) return;
+      clearLocalSessionToken();
+      localStorage.removeItem('drivehora_current_user');
+      setCurrentUser(null);
+      setClientProfile(null);
+      setDriverProfile(null);
+      setIsDriverOnline(false);
+      setIsLoadingProfile(false);
+    });
+    return () => { cancelado = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser?.id]);
 
   const isUserAdmin = Boolean(currentUser?.isAdmin || currentUser?.role === 'admin' || isSuperAdminEmail(currentUser?.email));
 
@@ -1794,6 +1813,7 @@ export function App() {
       }
     }
     clearLocalSessionToken();
+    authSair();
     localStorage.removeItem('drivehora_current_user');
     setCurrentUser(null);
     setClientProfile(null);
